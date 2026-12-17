@@ -1,0 +1,21 @@
+{
+  "name": "ml-sketchbook",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Interactive machine learning sketches. Watch the from-scratch code run.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @ml-sketchbook/web",
+    "build": "npm run build -w @ml-sketchbook/web",
+    "test": "npm run test -w @ml-sketchbook/core",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "fixtures": "python3 notebooks/export_fixtures.py"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}

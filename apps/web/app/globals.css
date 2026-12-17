@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-ink text-paper font-sans antialiased;
+}
+
+/* The construction grid: the "sketch" is the geometry underneath everything. */
+.bg-grid {
+  background-color: theme("colors.ink");
+  background-image: linear-gradient(theme("colors.grid") 1px, transparent 1px),
+    linear-gradient(90deg, theme("colors.grid") 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Labels drawn inside SVG figures get a halo so lines never run through them. */
+.svg-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  paint-order: stroke;
+  stroke: theme("colors.ink");
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+input[type="range"] {
+  accent-color: theme("colors.lime");
+}
+
+:focus-visible {
+  outline: 2px solid theme("colors.lime");
+  outline-offset: 2px;
+}
