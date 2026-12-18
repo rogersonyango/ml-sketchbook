@@ -1,33 +1,30 @@
-import { DESCEND_LISTING, type DescentEvent } from "@ml-sketchbook/core";
-import { fmtVec } from "@/lib/format";
+interface Props {
+  lines: readonly string[];
+  /** 1-based line to light up, or null. */
+  active: number | null;
+  /** What that line just did, shown under the listing. */
+  note: string;
+  /** Use the warning colour (the run broke). */
+  warn?: boolean;
+}
 
-/** The algorithm, with the line that produced the current event lit up and its value underneath. */
-export function CodeListing({ event }: { event: DescentEvent }) {
-  const warn = event.phase === "diverged";
-  const note =
-    event.phase === "grad" && event.g
-      ? `g = ${fmtVec(event.g)}`
-      : event.phase === "update"
-        ? `θ = ${fmtVec(event.theta)}`
-        : warn
-          ? "θ ran off to infinity"
-          : "θ₀ is where we start";
-
+/** An algorithm's listing, with the line that produced the current step lit up and its result underneath. */
+export function CodeListing({ lines, active, note, warn = false }: Props) {
   return (
-    <div className="overflow-hidden rounded-xl border border-rule bg-code font-mono text-[13px]">
+    <div className="overflow-hidden rounded-xl border border-rule bg-code font-mono text-[12.5px]">
       <pre className="m-0 overflow-x-auto py-4 leading-[1.8] text-body">
         <code>
-          {DESCEND_LISTING.map((text, i) => {
+          {lines.map((text, i) => {
             const n = i + 1;
-            const active = n === event.line;
+            const on = n === active;
             return (
               <span
                 key={n}
                 className={`block whitespace-pre border-l-[3px] pl-[13px] pr-4 ${
-                  active ? (warn ? "border-warn bg-warn/10 text-paper" : "border-lime bg-lime/10 text-paper") : "border-transparent"
+                  on ? (warn ? "border-warn bg-warn/10 text-paper" : "border-lime bg-lime/10 text-paper") : "border-transparent"
                 }`}
               >
-                <span className={`mr-3 inline-block w-4 text-right ${active ? (warn ? "text-warn" : "text-lime") : "text-muted"}`}>{n}</span>
+                <span className={`mr-2.5 inline-block w-4 text-right ${on ? (warn ? "text-warn" : "text-lime") : "text-muted"}`}>{n}</span>
                 {text}
               </span>
             );
@@ -35,7 +32,7 @@ export function CodeListing({ event }: { event: DescentEvent }) {
         </code>
       </pre>
       <div className={`border-t border-rule px-4 py-2.5 ${warn ? "text-warn" : "text-lime"}`}>
-        <span className="text-muted">{event.line ? `line ${event.line} · ` : "start · "}</span>
+        <span className="text-muted">{active ? `line ${active} · ` : "start · "}</span>
         {note}
       </div>
     </div>

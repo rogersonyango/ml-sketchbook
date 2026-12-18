@@ -23,8 +23,8 @@ export interface SketchEntry {
 
 export const sketches: SketchEntry[] = [
   { number: "01", title: "Gradient descent", slug: "gradient-descent", status: "live" },
-  { number: "02", title: "K-means", slug: "k-means", status: "next" },
-  { number: "03", title: "PCA", slug: "pca", status: "planned" },
+  { number: "02", title: "K-means", slug: "k-means", status: "live" },
+  { number: "03", title: "PCA", slug: "pca", status: "next" },
   { number: "04", title: "Decision trees", slug: "decision-trees", status: "planned" },
   { number: "05", title: "Attention", slug: "attention", status: "planned" },
 ];

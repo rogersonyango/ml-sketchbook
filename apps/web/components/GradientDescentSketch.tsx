@@ -1,11 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { descentEvents, narrowValley, narrowerValley, norm, type Vec2 } from "@ml-sketchbook/core";
+import {
+  DESCEND_LISTING,
+  descentEvents,
+  narrowValley,
+  narrowerValley,
+  norm,
+  type DescentEvent,
+  type Vec2,
+} from "@ml-sketchbook/core";
 import { DescentFigure } from "./DescentFigure";
 import { CodeListing } from "./CodeListing";
 import { usePlayer } from "./usePlayer";
-import { fmt } from "@/lib/format";
+import { fmt, fmtVec } from "@/lib/format";
 
 const STEPS = 40;
 const DEFAULT_START: Vec2 = [-2.5, 0.9];
@@ -24,6 +32,19 @@ const PRESETS: { label: string; detail: string; objective: ObjectiveKey; eta: nu
   { label: "Narrower valley", detail: "x² + 20y²", objective: "narrower", eta: 0.04 },
 ];
 
+
+function describe(event: DescentEvent): string {
+  switch (event.phase) {
+    case "grad":
+      return `g = ${fmtVec(event.g ?? [0, 0])}`;
+    case "update":
+      return `θ = ${fmtVec(event.theta)}`;
+    case "diverged":
+      return "θ ran off to infinity";
+    default:
+      return "θ₀ is where we start";
+  }
+}
 
 export function GradientDescentSketch() {
   const [objectiveKey, setObjectiveKey] = useState<ObjectiveKey>("narrow");
@@ -163,7 +184,7 @@ export function GradientDescentSketch() {
           </div>
         </div>
 
-        <CodeListing event={event} />
+        <CodeListing lines={DESCEND_LISTING} active={event.line} note={describe(event)} warn={event.phase === "diverged"} />
       </aside>
     </div>
   );

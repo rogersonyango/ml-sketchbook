@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { LogoMark } from "@/components/Logo";
+import { SketchHeader } from "@/components/SketchHeader";
 import { GradientDescentSketch } from "@/components/GradientDescentSketch";
 import { site } from "@/lib/site";
 
@@ -15,21 +14,7 @@ export default function GradientDescentPage() {
   return (
     <div className="bg-grid min-h-screen">
       <div className="mx-auto max-w-[1240px] px-6 pb-16 sm:px-8">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-rule py-5 font-mono text-[13px]">
-          <div className="flex items-center gap-3">
-            <Link href="/" aria-label={`${site.name} home`}>
-              <LogoMark size={24} construction={false} />
-            </Link>
-            <Link href="/" className="text-body hover:text-lime">{site.name}</Link>
-            <span className="text-muted">/</span>
-            <span className="text-paper">01 · Gradient descent</span>
-          </div>
-          <nav className="flex flex-wrap gap-5">
-            <a href={site.notebookUrl(NOTEBOOK)} className="text-body hover:text-lime">Notebook ↗</a>
-            <a href={site.colabUrl(NOTEBOOK)} className="text-body hover:text-lime">Open in Colab ↗</a>
-            <a href={`${site.repoUrl}/blob/main/packages/core/src/gradient-descent.ts`} className="text-body hover:text-lime">Source ↗</a>
-          </nav>
-        </header>
+        <SketchHeader number="01" title="Gradient descent" notebook={NOTEBOOK} source="packages/core/src/gradient-descent.ts" />
 
         <h1 className="mb-1.5 mt-7 font-display text-[40px] font-bold tracking-[-0.03em]">Gradient descent</h1>
         <p className="mb-6 mt-0 max-w-[640px] text-base leading-[1.55] text-body">
