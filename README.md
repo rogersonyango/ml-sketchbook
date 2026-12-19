@@ -10,7 +10,7 @@ Interactive machine learning sketches. Each algorithm is a figure you can push a
 ```
 apps/web/          Next.js 14 site (App Router, Tailwind)
 packages/core/     The algorithms, in TypeScript, as step generators
-  src/             gradient-descent.ts, kmeans.ts, datasets.ts, objectives.ts, vec.ts
+  src/             gradient-descent.ts, kmeans.ts, pca.ts, datasets.ts, objectives.ts, vec.ts
   test/            unit tests + parity tests against the notebooks
 notebooks/         NumPy implementations, one per sketch
 fixtures/          Runs exported by the notebooks, read by the parity tests

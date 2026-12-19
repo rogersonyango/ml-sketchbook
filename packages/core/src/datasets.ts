@@ -1,4 +1,5 @@
 import kmeansFixtures from "../../../fixtures/kmeans.json";
+import pcaFixtures from "../../../fixtures/pca.json";
 import type { Vec2 } from "./vec";
 
 /**
@@ -19,3 +20,15 @@ export const kmeansStarts: Record<string, { dataset: DatasetName; init: Vec2[] }
     { dataset: c.dataset === "stretched" ? "stretched" : "threeBlobs", init: c.init as unknown as Vec2[] },
   ]),
 );
+
+export const pcaDatasets = pcaFixtures.datasets as unknown as Record<"tilted" | "round" | "unscaled" | "outlier", Vec2[]>;
+export type PCADatasetName = keyof typeof pcaDatasets;
+
+/** The runs the PCA notebook made: which data, where v starts, and whether it standardised. */
+export const pcaStarts: Record<string, { dataset: PCADatasetName; startAngle: number; standardise: boolean }> =
+  Object.fromEntries(
+    pcaFixtures.cases.map((c) => [
+      c.name,
+      { dataset: c.dataset as PCADatasetName, startAngle: c.start_angle, standardise: c.standardise },
+    ]),
+  );
