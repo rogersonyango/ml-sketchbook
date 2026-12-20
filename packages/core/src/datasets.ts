@@ -1,5 +1,7 @@
 import kmeansFixtures from "../../../fixtures/kmeans.json";
 import pcaFixtures from "../../../fixtures/pca.json";
+import treeFixtures from "../../../fixtures/decision_tree.json";
+import type { Labelled } from "./decision-tree";
 import type { Vec2 } from "./vec";
 
 /**
@@ -32,3 +34,13 @@ export const pcaStarts: Record<string, { dataset: PCADatasetName; startAngle: nu
       { dataset: c.dataset as PCADatasetName, startAngle: c.start_angle, standardise: c.standardise },
     ]),
   );
+
+export type TreeDatasetName = "regions" | "diagonal";
+
+/** Each decision tree dataset comes with a separate test set, to measure overfitting. */
+export const treeDatasets = treeFixtures.datasets as unknown as Record<TreeDatasetName, { train: Labelled; test: Labelled }>;
+
+/** The runs the decision tree notebook made: which data and how deep. */
+export const treeStarts: Record<string, { dataset: TreeDatasetName; maxDepth: number }> = Object.fromEntries(
+  treeFixtures.cases.map((c) => [c.name, { dataset: c.dataset as TreeDatasetName, maxDepth: c.max_depth }]),
+);

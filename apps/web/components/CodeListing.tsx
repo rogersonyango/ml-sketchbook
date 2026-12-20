@@ -6,10 +6,12 @@ interface Props {
   note: string;
   /** Use the warning colour (the run broke). */
   warn?: boolean;
+  /** Shown in place of "line N" when no line is active. */
+  idle?: string;
 }
 
 /** An algorithm's listing, with the line that produced the current step lit up and its result underneath. */
-export function CodeListing({ lines, active, note, warn = false }: Props) {
+export function CodeListing({ lines, active, note, warn = false, idle = "start" }: Props) {
   return (
     <div className="overflow-hidden rounded-xl border border-rule bg-code font-mono text-[12.5px]">
       <pre className="m-0 overflow-x-auto py-4 leading-[1.8] text-body">
@@ -32,7 +34,7 @@ export function CodeListing({ lines, active, note, warn = false }: Props) {
         </code>
       </pre>
       <div className={`border-t border-rule px-4 py-2.5 ${warn ? "text-warn" : "text-lime"}`}>
-        <span className="text-muted">{active ? `line ${active} · ` : "start · "}</span>
+        <span className="text-muted">{active ? `line ${active} · ` : `${idle} · `}</span>
         {note}
       </div>
     </div>
