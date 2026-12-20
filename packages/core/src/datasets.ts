@@ -1,6 +1,7 @@
 import kmeansFixtures from "../../../fixtures/kmeans.json";
 import pcaFixtures from "../../../fixtures/pca.json";
 import treeFixtures from "../../../fixtures/decision_tree.json";
+import attentionFixtures from "../../../fixtures/attention.json";
 import type { Labelled } from "./decision-tree";
 import type { Vec2 } from "./vec";
 
@@ -43,4 +44,18 @@ export const treeDatasets = treeFixtures.datasets as unknown as Record<TreeDatas
 /** The runs the decision tree notebook made: which data and how deep. */
 export const treeStarts: Record<string, { dataset: TreeDatasetName; maxDepth: number }> = Object.fromEntries(
   treeFixtures.cases.map((c) => [c.name, { dataset: c.dataset as TreeDatasetName, maxDepth: c.max_depth }]),
+);
+
+/** Sketch 05's sentence and its hand-placed 2D word vectors. A toy: real models learn far bigger vectors. */
+export const attentionTokens: string[] = attentionFixtures.tokens;
+
+/** The runs the attention notebook made, by name. */
+export const attentionStarts: Record<
+  string,
+  { embeddings: Vec2[]; positions: boolean; degrees: number; scale: number; causal: boolean }
+> = Object.fromEntries(
+  attentionFixtures.cases.map((c) => [
+    c.name,
+    { embeddings: c.embeddings as unknown as Vec2[], positions: c.positions, degrees: c.degrees, scale: c.scale, causal: c.causal },
+  ]),
 );

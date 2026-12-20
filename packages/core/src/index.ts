@@ -5,3 +5,4 @@ export * from "./kmeans";
 export * from "./datasets";
 export * from "./pca";
 export * from "./decision-tree";
+export * from "./attention";
