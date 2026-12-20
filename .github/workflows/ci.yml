@@ -23,8 +23,10 @@ jobs:
       - run: npm run build
 
   notebooks:
-    # Reruns every notebook and fails if the fixtures it writes differ from the
-    # ones committed, so a notebook change can't slip in without updating them.
+    # Reruns every notebook and fails if the fixtures it writes no longer match
+    # the committed ones, so a notebook change can't slip in without updating
+    # them. Floats are compared with a tolerance: BLAS sums in a CPU-dependent
+    # order, so the last digit can differ between machines.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,5 +34,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r notebooks/requirements.txt
+      - run: cp -r fixtures "$RUNNER_TEMP/committed-fixtures"
       - run: python notebooks/export_fixtures.py
-      - run: git diff --exit-code fixtures/
+      - run: python notebooks/check_fixtures.py "$RUNNER_TEMP/committed-fixtures" fixtures
