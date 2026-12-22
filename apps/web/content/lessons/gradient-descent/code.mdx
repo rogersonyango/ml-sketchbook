@@ -1,0 +1,19 @@
+## The loop
+
+This is the code in the sketch's panel, and the line that lights up as the figure moves:
+
+<Listing name="descend" highlight={[3, 4]} />
+
+**Line 3** asks the function for its gradient at the current point. For this valley it's just `[2x, 16y]`, written out by hand in `objectives.ts`.
+
+**Line 4** is the whole algorithm: move θ against the gradient, scaled by η.
+
+**Line 5** hands back each new point. The function is a generator, so the sketch can pull one step at a time and draw it, which is how the step buttons and the scrubber work.
+
+## Why a generator
+
+Writing the loop as `function*` keeps the maths separate from the drawing. The core package knows nothing about SVG or React; the sketch asks for the next step when it's ready to draw it. The same generator runs in the tests, where its steps are compared with the notebook's.
+
+## What the sketch adds
+
+The page wraps this loop in `descentEvents`, which records the gradient, the loss and which line ran at every step. That record is what drives the readouts and the code highlight. If a step's numbers blow up, the run stops early and is marked as diverged, which is the warning you see after "Step too big".

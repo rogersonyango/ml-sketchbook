@@ -8,7 +8,10 @@ Interactive machine learning sketches. Each algorithm is a figure you can push a
 ## Project layout
 
 ```
-apps/web/          Next.js 14 site (App Router, Tailwind)
+apps/web/          Next.js 14 site (App Router, Tailwind, MDX)
+  app/             pages: home, sketches, paths, glossary, insights, resources, progress
+  content/         lesson tabs (lessons/<sketch>/*.mdx) and Insights posts (insights/*.mdx)
+  lib/             sketch, path, glossary and quiz data, and the browser progress store
 packages/core/     The algorithms, in TypeScript, as step generators
   src/             gradient-descent.ts, kmeans.ts, pca.ts, decision-tree.ts, attention.ts, datasets.ts, objectives.ts, vec.ts
   test/            unit tests + parity tests against the notebooks
@@ -40,7 +43,8 @@ npm test
 
 1. **Notebook first.** Write the algorithm in plain NumPy in `notebooks/NN_name.ipynb`, plot it, check it against anything known in closed form, and export a few runs to `fixtures/name.json`.
 2. **Core next.** Write the same algorithm in `packages/core/src` as a generator that yields an event per meaningful step, each pointing at a line of a short listing. Add a parity test that replays the fixtures.
-3. **Figure last.** Draw the events in `apps/web`, wire up the controls and the "break it" presets.
+3. **Figure next.** Draw the events in `apps/web`, wire up the controls and the "break it" presets.
+4. **Lesson last.** Add the sketch to `apps/web/lib/site.ts`, write its Intuition, Maths and Code tabs in `apps/web/content/lessons/<slug>/`, its quiz in `lib/quizzes.ts`, and any new terms in `lib/glossary.ts`.
 
 
 ## Contributing

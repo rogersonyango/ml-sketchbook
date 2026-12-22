@@ -1,0 +1,33 @@
+## Centre, then summarise
+
+With n points, subtract the mean from each to get the centred data X, one point per row. The covariance matrix is
+
+<Formula note="for 2D data, C is 2 × 2">C = Xᵀ X / (n − 1)</Formula>
+
+Its diagonal holds each feature's variance; the off-diagonal entry is their covariance. If the points lean up and to the right, the covariance is positive.
+
+## Eigenvectors
+
+An <Term id="eigenvector" /> of C is a direction that C only stretches, without turning:
+
+<Formula>C v = λ v</Formula>
+
+The stretch factor λ is the variance of the data along v. A 2 × 2 covariance matrix has two eigenvectors at right angles. The one with the bigger λ, call it λ₁, is the first principal component.
+
+## Why repeated multiplying finds it
+
+Write any starting direction as a mix of the two eigenvectors, v = a·u₁ + b·u₂. Multiplying by C k times gives
+
+<Formula>Cᵏ v = a·λ₁ᵏ·u₁ + b·λ₂ᵏ·u₂</Formula>
+
+Since λ₁ &gt; λ₂, the first part grows faster, and after rescaling, the second part fades away at a rate of (λ₂ / λ₁) per step. That ratio is why the round cloud is slow: when λ₂ is close to λ₁, there's almost nothing to choose between the two directions.
+
+The only start that fails is one with a = 0 exactly, at right angles to the answer. In floating point, that essentially never happens.
+
+## How much it keeps
+
+The share of the total spread captured by the first component is
+
+<Formula>λ₁ / (λ₁ + λ₂)</Formula>
+
+Close to 1 means one number per point loses very little. Close to ½ means you're throwing away half the picture.

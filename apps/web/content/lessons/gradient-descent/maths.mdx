@@ -1,0 +1,32 @@
+## The update
+
+Every step moves θ against the gradient, scaled by η:
+
+<Formula>θ ← θ − η · ∇f(θ)</Formula>
+
+## This valley
+
+The sketch uses
+
+<Formula note="∇f(x, y) = (2x, 16y)">f(x, y) = x² + 8y²</Formula>
+
+Each coordinate gets its own update, so the steps split into two separate stories:
+
+<Formula>x ← x − η · 2x = (1 − 2η) · x</Formula>
+<Formula>y ← y − η · 16y = (1 − 16η) · y</Formula>
+
+Every step multiplies x by (1 − 2η) and y by (1 − 16η).
+
+## When it settles, and when it breaks
+
+A number shrinks under repeated multiplication only if the multiplier is between −1 and 1. For y, that means
+
+<Formula note="1 − 16η > −1  ⇔  η < 1/8">−1 &lt; 1 − 16η &lt; 1</Formula>
+
+So the largest stable step is η = 1/8 = 0.125. At η = 0.10, y is multiplied by −0.6 each step: it flips side and shrinks, which is the zig-zag. At η = 0.14 the multiplier is −1.24, so each bounce is a quarter bigger than the last.
+
+Along x the multiplier is 1 − 2η = 0.8 at η = 0.10. It's safe, but slow: each step only removes a fifth of the remaining distance. The steep direction caps η, and the shallow direction pays for it. That's the cost of a high <Term id="condition-number" />.
+
+## In general
+
+For any bowl a·x² + b·y², gradient descent is stable for η &lt; 1 / max(a, b). Real loss functions aren't perfect bowls, but near a minimum they look like one, which is why the same trade-off shows up when training real models.

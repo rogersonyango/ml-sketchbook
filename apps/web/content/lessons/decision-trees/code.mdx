@@ -1,0 +1,19 @@
+## Growing a tree
+
+<Listing name="tree" highlight={[2, 4, 5, 6, 7]} />
+
+**Line 2** is the stopping rule. A group that's already pure, or that has reached the maximum depth, becomes a leaf.
+
+**Line 3** makes the leaf predict the majority class of its points.
+
+**Line 4** searches for the best question, as described in the maths tab: sort by each feature, try every midpoint, keep the lowest weighted Gini.
+
+**Line 5** handles the case where no question makes things better. The group becomes a leaf even though it's mixed.
+
+**Lines 6 and 7** grow the two halves, one level deeper. Points below the threshold go left. The tree is grown depth-first, left before right, which is the order the sketch animates it in.
+
+## Exact thresholds
+
+Thresholds are midpoints between data values, so they're easy to compare exactly. The tests regrow the notebook's trees and check every node, down to the exact threshold, and the notebook checks its trees against scikit-learn's accuracy and leaf count.
+
+The sort used in the search is stable, and a new question has to beat the best so far strictly. Both rules matter when two questions tie: without them, NumPy and TypeScript could pick different questions and grow different trees.

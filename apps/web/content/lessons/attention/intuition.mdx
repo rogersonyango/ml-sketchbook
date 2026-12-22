@@ -1,0 +1,29 @@
+## Every word looks at every word
+
+In "the cat sat on the mat", the word "sat" makes more sense once you know what sat. Attention gives each word a way to look at the others and pull in what's useful.
+
+Each word starts as a vector, its <Term id="embedding" />. For every word, attention:
+
+1. **Scores** how well its query lines up with every word's key.
+2. **Turns the scores into weights** with <Term id="softmax" />, so they're positive and add up to 1.
+3. **Mixes** the words' values together in those proportions.
+
+The result is a new vector for each word that carries some of its context. <Term id="query-key-value">Query, key and value</Term> are just three roles the same words play.
+
+In the sketch, the blue arrows are the words (here they double as keys and values), and the lime arrow is the focused word's query. The arcs over the sentence show where that word's attention goes; the matrix shows every word at once.
+
+<TryIt>click a word to focus it, then turn the W_q rotation slider. Its query swings round, and its attention moves to whichever keys it now points along.</TryIt>
+
+These vectors are hand-placed 2D toys, so the pictures stay readable. Real models learn vectors with hundreds of dimensions. The mechanism is the real one; the numbers are made up.
+
+## Breaking it
+
+<TryIt>press "Position-blind". The two "the"s get exactly the same attention, and shuffling the sentence changes nothing.</TryIt>
+
+Attention only compares vectors. It never sees where a word sits, so identical words are indistinguishable. Adding a different vector for each position, a <Term id="positional-encoding" />, gives it word order. Tick "Add positions" to see the two "the"s come apart.
+
+<TryIt>press "Too sharp". Bigger scores make softmax pile nearly all the weight onto a single word, so each word stops blending in any context.</TryIt>
+
+<TryIt>press "Keys too alike". When the keys point in almost the same direction, every score is about the same and attention spreads out evenly, so it tells each word nothing.</TryIt>
+
+Finally, tick "Causal mask". Each word can now only look at itself and the words before it. That's the <Term id="causal-mask" /> GPT-style models use, so that while writing a sentence they can't peek at words that haven't been written yet.

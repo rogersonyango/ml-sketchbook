@@ -1,0 +1,33 @@
+## Scores
+
+Stack the queries into a matrix Q and the keys into K, one word per row. Every score is a <Term id="dot-product" /> of one query with one key:
+
+<Formula note="d is the length of each vector: 2 here">S = Q Kᵀ / √d</Formula>
+
+Row i of S holds word i's score for every word. Dividing by √d keeps the scores from growing just because the vectors are long. In real models with hundreds of dimensions, that matters a lot.
+
+In this sketch, the keys and values are the word vectors themselves, and each query is the word vector transformed by a 2 × 2 matrix:
+
+<Formula note="W_q rotates and stretches; the sliders set its angle and size">qᵢ = W_q · xᵢ</Formula>
+
+## Softmax, row by row
+
+Each row of scores becomes a row of weights:
+
+<Formula>Aᵢⱼ = exp(Sᵢⱼ) / Σₖ exp(Sᵢₖ)</Formula>
+
+The exponential is what makes big scores win big. Scale all the scores up and the biggest one takes almost all the weight; scale them down and the weights even out. The code subtracts each row's largest score before taking exponentials. That changes nothing mathematically and stops the numbers overflowing.
+
+## Mixing
+
+<Formula>O = A V</Formula>
+
+Each output row is a weighted average of the value vectors, using that word's weights.
+
+## The mask
+
+The causal mask sets Sᵢⱼ = −∞ for every j &gt; i before softmax. Since exp(−∞) = 0, those weights are exactly 0, and each word only mixes itself and the words before it.
+
+## Why positions matter
+
+Swap two words and their rows and columns in S swap too, but every number stays the same. Attention treats the sentence as a bag of words. Adding a position vector pᵢ to each xᵢ breaks that symmetry: now the same word at a different place gets a different vector.

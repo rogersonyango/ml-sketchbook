@@ -1,0 +1,27 @@
+## Twenty questions
+
+A decision tree classifies a point by asking it yes-or-no questions, like "is x below 4.5?". Each answer sends the point down one branch, until it reaches a <Term id="leaf" />, which gives the prediction.
+
+In the sketch, each line on the plot is one question, cutting its region in two. The shaded boxes are leaves, coloured by the class they predict. The tree below the plot grows in step with it.
+
+<TryIt>hover a node in the tree to see which part of the plot it's responsible for. Click the plot to add points and watch the tree change.</TryIt>
+
+## Picking a question
+
+To grow a tree, try every question you could ask: every threshold on x, and every threshold on y. Keep the one that leaves both halves as unmixed as possible. Then do the same again inside each half.
+
+"Unmixed" is measured with <Term id="gini">Gini impurity</Term>: 0 when every point in a group has the same class, 0.5 for an even mix of two classes. A good question sends mostly one class each way.
+
+The tree stops splitting a group when it's already pure, when it reaches the depth limit, or when no question improves things.
+
+## Breaking it
+
+Depth is the dial between saying too little and saying too much.
+
+<TryIt>press "Too shallow". One question can't describe this data, so the tree is wrong a lot, on the training points and the new ones alike.</TryIt>
+
+<TryIt>press "No depth limit". The tree keeps splitting until every leaf is pure, carving out tiny boxes around single points. Some of those points are just noise.</TryIt>
+
+That second one is <Term id="overfitting" />. In the notebook, a depth-3 tree gets 91.8% of the <Term id="test-set" /> right. With no limit, it gets 100% of the training data right and only 86.5% of the test data: it learned the noise along with the pattern.
+
+<TryIt>press "Diagonal boundary". Every question cuts straight across or straight up, so a sloping boundary becomes a staircase. More depth just means smaller steps.</TryIt>

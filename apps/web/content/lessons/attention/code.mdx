@@ -1,0 +1,21 @@
+## The whole thing
+
+<Listing name="attention" highlight={[2, 3, 4, 5]} />
+
+**Line 2** computes every score at once: each query dotted with each key, divided by √d. The sketch’s “scores” step shows this matrix before anything else happens to it.
+
+**Line 3** only runs with the causal mask on. It hides the future by setting those scores to −∞. In the saved fixtures, those entries are written as `null`, because JSON has no way to write infinity.
+
+**Line 4** applies softmax along each row, after subtracting the row's largest score so the exponentials can't overflow.
+
+**Line 5** mixes the value vectors with the weights.
+
+## How the sketch builds it
+
+`attention()` returns every intermediate matrix, the raw scores, the masked scores, the weights and the outputs, plus a list of steps tied to the listing's lines. The step buttons walk through that list, which is how the matrix view can show the scores before and after masking.
+
+`positionVectors` makes the position vectors added when "Add positions" is ticked, and `queryMatrix` turns the rotation and stretch sliders into W_q.
+
+## Checked against loops, and PyTorch
+
+The notebook computes the same thing with matrix operations, checks it against a plain loop version, and checks it against PyTorch if you have it installed. It also shows the shuffle result: without positions, shuffling the words just shuffles the output rows. The tests compare every score, weight and output here with the notebook's.

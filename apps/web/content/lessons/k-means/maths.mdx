@@ -1,0 +1,27 @@
+## What it minimises
+
+With centres μ₁ … μₖ, and each point xᵢ assigned to cluster cᵢ, k-means tries to make the inertia small:
+
+<Formula>J = Σᵢ ‖xᵢ − μ_cᵢ‖²</Formula>
+
+## The two steps
+
+**Assign.** Give each point the label of its nearest centre:
+
+<Formula>cᵢ ← argminₖ ‖xᵢ − μₖ‖²</Formula>
+
+With the centres fixed, this is the best possible labelling, so J can't go up.
+
+**Update.** Move each centre to the mean of its points:
+
+<Formula note="Sₖ is the set of points labelled k, and the sum runs over them">μₖ ← (1 / |Sₖ|) · Σ xᵢ</Formula>
+
+With the labels fixed, the mean is the point that minimises the total squared distance to a group, so again J can't go up.
+
+## Why that guarantees it stops
+
+J never increases, and there are finitely many ways to label n points with k labels. So after a finite number of rounds, the labels stop changing and the loop ends. Nothing in that argument says the final J is the smallest possible. Finding the best grouping in general is a much harder problem, which is why k-means settles for a fast, local answer.
+
+## A detail: empty clusters
+
+If a centre ends up with no points, its mean is undefined. The code here leaves that centre where it is. Libraries handle it in different ways, such as re-seeding it at a far-away point.

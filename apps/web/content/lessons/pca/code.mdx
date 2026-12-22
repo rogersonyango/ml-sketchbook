@@ -1,0 +1,19 @@
+## The steps
+
+<Listing name="pca" highlight={[2, 3, 6, 9]} />
+
+**Line 2** centres the data. With standardising switched on, each feature is also divided by its standard deviation here.
+
+**Line 3** builds the covariance matrix. For 2D points that's three sums, of x², xy and y², each divided by n − 1.
+
+**Line 4** makes the starting direction length 1, so its size never matters.
+
+**Line 6** is the power iteration step: multiply by C, then divide by the length.
+
+**Line 5** decides when to stop: once v moves by less than a tiny tolerance in a step, or after 60 steps, whichever comes first. One detail: v and −v describe the same line, so the comparison allows for a flip of sign.
+
+**Line 9** projects every point onto v. Those scores are what the strip under the plot shows.
+
+## Checked three ways
+
+The notebook runs the same steps, then compares the answer with NumPy's eigenvector solver and with scikit-learn's `PCA`. The tests replay the notebook's runs here, direction by direction. PCA's fixtures use a slightly looser tolerance than the other sketches, because the matrix arithmetic can round differently on different CPUs.

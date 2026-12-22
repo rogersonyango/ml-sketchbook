@@ -7,7 +7,7 @@ import type { Config } from "tailwindcss";
  *   warn  = divergence and "you broke it"
  */
 const config: Config = {
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  content: ["./app/**/*.{ts,tsx,mdx}", "./components/**/*.{ts,tsx}", "./content/**/*.{ts,tsx,mdx}", "./mdx-components.tsx"],
   theme: {
     extend: {
       colors: {

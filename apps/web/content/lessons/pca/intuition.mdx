@@ -1,0 +1,25 @@
+## The long axis
+
+Some data is spread out much more in one direction than in any other. Principal component analysis, PCA, finds that direction. It's called the first <Term id="principal-component" />, and if you had to describe each point with a single number, how far along that direction it sits is the best number to keep.
+
+In the sketch, the cross is the mean of the points, the dashed ellipse sums up how they spread, and the lime arrow is the current guess at the direction, v. Faint lines show where v has been.
+
+## Finding it by multiplying
+
+First, centre the data so its mean is at the origin. Then summarise its spread in a <Term id="covariance">covariance matrix</Term>, C: a small table of how much each feature varies, and how much the two vary together.
+
+Now start with any direction and multiply it by C, again and again, rescaling to length 1 each time. C stretches every direction, but it stretches the long axis most. So each multiply tips v further towards that axis, until it stops turning. This is <Term id="power-iteration" />.
+
+<TryIt>drag the arrow's tip to start it pointing somewhere else, then press play. Wherever it starts, it swings round to the same line.</TryIt>
+
+At the end, every point drops onto v. That's the <Term id="projection" />: your 2D data, squeezed into one number per point, keeping as much of the spread as one number can.
+
+## Breaking it
+
+PCA follows the spread, wherever the spread comes from.
+
+<TryIt>press "One outlier". A single stray point drags the direction away from where most of the data lies.</TryIt>
+
+<TryIt>press "Unscaled features". With x in centimetres and y in metres, x's numbers are a hundred times bigger, so PCA decides x is where the spread is. <Term id="standardisation">Standardising</Term> each feature first puts them on equal terms.</TryIt>
+
+<TryIt>press "Round cloud". When the data is spread about equally in every direction, there is no long axis to find. v barely settles, and wherever it lands is about as good as anywhere else.</TryIt>

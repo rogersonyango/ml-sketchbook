@@ -1,0 +1,21 @@
+## The loop
+
+<Listing name="kmeans" highlight={[3, 4, 5]} />
+
+**Line 3** is the assign step. `nearest` measures the squared distance from every point to every centre and keeps the closest. Squared distance is enough: it picks the same winner as distance, without a square root.
+
+**Line 4** is the update step. `means` averages the points in each group. A group with no points keeps its old centre.
+
+**Line 5** is the stopping test. If the new centres are the same as the old ones, nothing will ever change again, so the loop ends.
+
+**Line 7** hands back the labels and centres after each round, so the sketch can draw them one round at a time.
+
+## Starting points
+
+`randomInit` picks k different points from the data as starting centres. It uses a seeded random number generator, so the same seed always gives the same start, and a run you like can be repeated.
+
+The notebook's datasets and starting centres are saved in the fixtures, so the tests replay exactly the runs the notebook made. The datasets come from seeded random draws in NumPy, which is why the notebook pins its NumPy version: a different version could draw different points.
+
+## Checked against scikit-learn
+
+The notebook runs the same loop, then checks the answer against scikit-learn's `KMeans`. The TypeScript tests replay the notebook's runs and compare every label, round by round.

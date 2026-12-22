@@ -1,0 +1,30 @@
+## Two moves, repeated
+
+K-means sorts points into k groups, or <Term id="cluster">clusters</Term>, without being told what the groups are. It only ever makes two moves:
+
+1. **Assign.** Every point joins its nearest centre.
+2. **Update.** Every centre moves to the middle of its points, their <Term id="centroid" />.
+
+Then it repeats, until a round of assigning changes nothing.
+
+In the sketch, the numbered circles are the centres and the shading shows which centre is nearest to each part of the plane. Thin lines join each point to its centre. The dashed trails show where each centre has been.
+
+<TryIt>drag the rings to choose where the centres start, then press play. Watch how far they travel in the first two steps, and how little after that.</TryIt>
+
+## Why it always stops
+
+Both moves can only make the total squared distance from points to their centres smaller. That total is the <Term id="inertia" />. Since there are only so many ways to split a set of points, and every round lowers the inertia or leaves it alone, k-means can't go round in circles. It has to stop.
+
+## Why it can stop in the wrong place
+
+"Stops" isn't the same as "finds the best grouping". If two centres start inside the same blob, they can split it between them while a third centre covers two blobs on its own. No single move improves that, so k-means stays put: a <Term id="local-optimum" />.
+
+<TryIt>press "Bad start". All three centres begin along the top and settle on a split that's clearly wrong.</TryIt>
+
+The notebook measures how often this happens from random starts: about one in five end worse than the best answer. The usual fix is to run k-means several times from different starts and keep the run with the lowest inertia.
+
+## What k-means assumes
+
+Nearest-centre boundaries are straight lines halfway between centres. That works for round blobs of similar size, and badly for long, stretched ones.
+
+<TryIt>press "Stretched clusters", then "Too many clusters". K-means always returns exactly k groups, whether or not the data has them.</TryIt>

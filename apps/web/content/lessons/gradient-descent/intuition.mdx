@@ -1,0 +1,25 @@
+## A hillside in the fog
+
+Imagine standing on a hillside in thick fog. You can't see the bottom, but you can feel which way the ground slopes under your feet. Take a step downhill, feel again, step again. That's the whole algorithm.
+
+In the sketch, the rings are heights on a map, and lower is better. They're contours of a <Term id="loss-function" />, the number training tries to make small. The lime path is you, and each dot is one step.
+
+## The slope, and the stride
+
+At every point, the <Term id="gradient" /> says which way is steepest uphill. Gradient descent steps the opposite way. The <Term id="learning-rate" /> η sets how long the stride is.
+
+<TryIt>drag the white ring to start somewhere else. Wherever you start, the path ends at the centre.</TryIt>
+
+## Why it zig-zags
+
+This valley is eight times steeper across than along. The slope points mostly at the steep sides, not along the floor, so a step that makes real progress along the valley overshoots across it. The path bounces from side to side while it creeps towards the middle.
+
+The bigger that ratio between the steepest and flattest directions, the worse the bouncing. That ratio is the <Term id="condition-number" />.
+
+<TryIt>press "Narrower valley". At twenty times steeper across, η has to be small to stay stable, so progress along the floor slows to a crawl.</TryIt>
+
+## Breaking it
+
+A small stride is safe but slow. Too big, and each bounce overshoots further than the last: the path <Term id="divergence">diverges</Term> and leaves the map.
+
+<TryIt>press "Step too big", then "Step too small". Somewhere between them is the largest η that still settles. The maths tab works out exactly where.</TryIt>

@@ -1,0 +1,23 @@
+## Gini impurity
+
+For a group where a fraction p₀ of the points are class 0 and p₁ are class 1:
+
+<Formula note="0 when the group is pure, 0.5 at a 50/50 mix">G = 1 − (p₀² + p₁²)</Formula>
+
+One way to read it: pick two points from the group at random, with replacement. G is the chance they belong to different classes.
+
+## Scoring a split
+
+A question splits n points into a left group of n_L and a right group of n_R. Its score is the average impurity of the two halves, weighted by size:
+
+<Formula>score = (n_L · G_L + n_R · G_R) / n</Formula>
+
+The tree keeps the question with the lowest score, but only if it's strictly lower than the impurity of the group before splitting. Otherwise the group becomes a leaf.
+
+## Which thresholds to try
+
+Between any two neighbouring values of x, every threshold splits the points the same way. So it's enough to sort the points by x and try the midpoint between each neighbouring pair, then do the same for y. For n points that's at most n − 1 thresholds per feature.
+
+## Why depth matters
+
+A tree of depth d has at most 2ᵈ leaves. With no limit, it can give every training point its own leaf and score 100% on them, whatever the labels are. That's why training accuracy alone says nothing about how well a tree will do on new data, and why the notebook holds back a <Term id="test-set" /> to check.
