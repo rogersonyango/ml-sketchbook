@@ -25,6 +25,7 @@ const columns = [
     links: [
       { href: "/about", label: "About" },
       { href: "/contribute", label: "Contribute" },
+      { href: "/privacy", label: "Privacy" },
       { href: site.repoUrl, label: "GitHub ↗" },
     ],
   },

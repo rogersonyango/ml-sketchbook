@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { AccountPanel } from "./AccountPanel";
 import { SketchThumb } from "./SketchThumb";
 import { buttonPrimary } from "./ui";
-import { doneCount, hasStarted, isDone, progress, upNext, useProgress } from "@/lib/progress";
+import { doneCount, hasStarted, isDone, upNext, useProgress } from "@/lib/progress";
 import { tabLabel } from "@/lib/lesson-tabs";
 import { getSketch, sketches } from "@/lib/site";
 
@@ -32,6 +33,9 @@ export function ProgressView() {
         <Link href="/sketches/gradient-descent" className={buttonPrimary}>
           Start with gradient descent →
         </Link>
+        <div className="w-full max-w-[560px]">
+          <AccountPanel />
+        </div>
       </div>
     );
   }
@@ -104,21 +108,7 @@ export function ProgressView() {
             ))
           )}
         </section>
-        <section className="rounded-xl bg-well p-5 sm:p-6">
-          <h2 className="mb-3 mt-0 font-display text-[18px] font-semibold">Saved in this browser</h2>
-          <p className="m-0 text-[15px] leading-[1.6] text-body">
-            Your progress lives in this browser only. Accounts are on the way, so you can keep it on any device.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              if (window.confirm("Clear all progress saved in this browser? This can't be undone.")) progress.reset();
-            }}
-            className="mt-4 min-h-[40px] rounded-lg border border-edge px-4 text-[14px] text-body hover:border-warn hover:text-warn"
-          >
-            Clear progress
-          </button>
-        </section>
+        <AccountPanel />
       </div>
     </div>
   );

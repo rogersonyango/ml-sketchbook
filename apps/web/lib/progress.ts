@@ -2,36 +2,27 @@
 
 import { useSyncExternalStore } from "react";
 import { mainPath } from "./paths";
+import { emptyProgress, parseProgress, type Progress, type SketchProgress } from "./progress-model";
 import { sketches } from "./site";
+
+export type { Progress, SketchProgress } from "./progress-model";
 
 /**
  * Progress is kept in this browser's localStorage, so the site works fully without an account.
- * When accounts arrive, this is the record that gets merged into the account on sign-in.
+ * When someone is signed in, ProgressSync copies every change to their account as well.
  */
-export interface SketchProgress {
-  /** When the lesson was last opened (ms since epoch). */
-  visitedAt: number;
-  /** The lesson tab open most recently. */
-  tab?: string;
-  /** Best quiz result. */
-  quiz?: { correct: number; total: number };
-  /** When it was marked as done. */
-  doneAt?: number;
-}
-
-export interface Progress {
-  v: 1;
-  sketches: Record<string, SketchProgress>;
-  /** The sketch opened most recently. */
-  last?: string;
-}
-
 const KEY = "ml-sketchbook:progress";
 const EVENT = "ml-sketchbook:progress";
-const empty: Progress = { v: 1, sketches: {} };
+
+/** What changed, for anything listening (ProgressSync). */
+export type ProgressChange =
+  | { kind: "sketch"; slug: string; record: SketchProgress }
+  | { kind: "reset" }
+  /** Replaced wholesale from the account, or cleared on sign-out: nothing to send back. */
+  | { kind: "replaced" };
 
 let cachedRaw: string | null | undefined;
-let cached: Progress = empty;
+let cached: Progress = emptyProgress;
 
 function readRaw(): string | null {
   try {
@@ -41,39 +32,34 @@ function readRaw(): string | null {
   }
 }
 
-function parse(raw: string | null): Progress {
-  if (!raw) return empty;
-  try {
-    const p = JSON.parse(raw) as Progress;
-    if (p && p.v === 1 && typeof p.sketches === "object") return p;
-  } catch {
-    // Fall through: a corrupt record is treated as no progress.
-  }
-  return empty;
-}
-
 export function readProgress(): Progress {
   const raw = readRaw();
   if (raw !== cachedRaw) {
     cachedRaw = raw;
-    cached = parse(raw);
+    let parsed: Progress | null = null;
+    try {
+      parsed = raw ? parseProgress(JSON.parse(raw)) : null;
+    } catch {
+      // A corrupt record is treated as no progress.
+    }
+    cached = parsed ?? emptyProgress;
   }
   return cached;
 }
 
-function write(p: Progress) {
+function write(p: Progress, change: ProgressChange) {
   try {
     window.localStorage.setItem(KEY, JSON.stringify(p));
   } catch {
     // Storage can be full or blocked (private modes). Progress just won't persist.
   }
-  window.dispatchEvent(new Event(EVENT));
+  window.dispatchEvent(new CustomEvent<ProgressChange>(EVENT, { detail: change }));
 }
 
 function update(slug: string, change: (s: SketchProgress) => SketchProgress, setLast = false) {
   const p = readProgress();
-  const current = p.sketches[slug] ?? { visitedAt: Date.now() };
-  write({ ...p, sketches: { ...p.sketches, [slug]: change(current) }, last: setLast ? slug : p.last });
+  const record = change(p.sketches[slug] ?? { visitedAt: Date.now() });
+  write({ ...p, sketches: { ...p.sketches, [slug]: record }, last: setLast ? slug : p.last }, { kind: "sketch", slug, record });
 }
 
 export const progress = {
@@ -84,9 +70,23 @@ export const progress = {
       const best = s.quiz && s.quiz.correct >= correct ? s.quiz : { correct, total };
       return { ...s, quiz: best, doneAt: s.doneAt ?? Date.now() };
     }),
-  setDone: (slug: string, done: boolean) => update(slug, (s) => ({ ...s, doneAt: done ? Date.now() : undefined })),
-  reset: () => write(empty),
+  setDone: (slug: string, done: boolean) =>
+    update(slug, (s) => {
+      const { doneAt: _ignored, ...rest } = s;
+      return done ? { ...rest, doneAt: Date.now() } : rest;
+    }),
+  /** Clear everything (and, when signed in, the account's copy too). */
+  reset: () => write(emptyProgress, { kind: "reset" }),
+  /** Replace this browser's copy without sending anything to the account. */
+  replaceLocal: (p: Progress) => write(p, { kind: "replaced" }),
 };
+
+/** Listen for changes made in this tab. */
+export function onProgressChange(listener: (change: ProgressChange) => void) {
+  const handler = (e: Event) => listener((e as CustomEvent<ProgressChange>).detail);
+  window.addEventListener(EVENT, handler);
+  return () => window.removeEventListener(EVENT, handler);
+}
 
 function subscribe(onChange: () => void) {
   const onStorage = (e: StorageEvent) => {

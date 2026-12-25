@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LogoMark } from "./Logo";
 import { SearchBox } from "./SearchBox";
+import { AccountButton } from "./AccountButton";
 import { nav, site } from "@/lib/site";
 
 function isActive(pathname: string, href: string) {
@@ -41,12 +42,7 @@ export function SiteHeader() {
 
         <div className="ml-auto hidden items-center gap-3 lg:flex">
           <SearchBox className="w-[230px] xl:w-[260px]" />
-          <Link
-            href="/progress"
-            className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-lg bg-lime px-4 text-[14px] font-semibold text-ink hover:bg-paper hover:text-ink"
-          >
-            Your progress
-          </Link>
+          <AccountButton />
         </div>
 
         <button
@@ -82,12 +78,9 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <Link
-            href="/progress"
-            className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-lime text-[15px] font-semibold text-ink"
-          >
-            Your progress
-          </Link>
+          <div className="mt-4">
+            <AccountButton block />
+          </div>
         </div>
       )}
     </header>

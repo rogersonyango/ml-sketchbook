@@ -10,12 +10,12 @@
   "scripts": {
     "dev": "npm run dev -w @ml-sketchbook/web",
     "build": "npm run build -w @ml-sketchbook/web",
-    "test": "npm run test -w @ml-sketchbook/core",
+    "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "fixtures": "python3 notebooks/export_fixtures.py"
   },
   "engines": {
-    "node": ">=18.17"
+    "node": "^20.19 || ^22.12 || >=24"
   }
 }
