@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Container, PageHeader } from "@/components/ui";
 import { formatDate, publishedPosts } from "@/lib/insights";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/insights",
   title: "Insights",
   description: "Notes on building the sketches, and the things they show about machine learning.",
-};
+});
 
 export default function InsightsPage() {
   const posts = publishedPosts();

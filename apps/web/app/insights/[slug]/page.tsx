@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui";
 import { formatDate, getPost, publishedPosts } from "@/lib/insights";
+import { JsonLd, absolute, pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -12,7 +14,9 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const post = getPost(params.slug);
-  return post ? { title: post.title, description: post.summary } : {};
+  return post
+    ? pageMetadata({ path: `/insights/${post.slug}`, title: post.title, description: post.summary, type: "article", index: !post.draft })
+    : {};
 }
 
 export default async function PostPage({ params }: { params: { slug: string } }) {
@@ -21,6 +25,18 @@ export default async function PostPage({ params }: { params: { slug: string } })
   const { default: Body } = await post.load();
   return (
     <Container className="pb-24 pt-12">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.summary,
+          datePublished: post.date,
+          url: absolute(`/insights/${post.slug}`),
+          author: { "@type": "Person", name: "Rogers Onyango", url: "https://github.com/rogersonyango" },
+          publisher: { "@type": "Organization", name: site.name, url: absolute("/") },
+        }}
+      />
       <article className="mx-auto max-w-[700px]">
         <Link href="/insights" className="font-mono text-[13px] text-body hover:text-lime">
           ← Insights

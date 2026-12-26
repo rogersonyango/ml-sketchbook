@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container, PageHeader } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/privacy",
   title: "Privacy",
   description: "What ML Sketchbook stores about you, and how to delete it.",
-};
+});
 
 const p = "my-4 text-[17px] leading-[1.7] text-body";
 const h2 = "mb-3 mt-12 font-display text-[24px] font-semibold text-paper";
@@ -31,6 +33,11 @@ export default function PrivacyPage() {
           <p className={p}>
             You can delete your account at any time from the progress page. That removes your account and all your saved
             progress.
+          </p>
+          <h2 className={h2}>Visit counts</h2>
+          <p className={p}>
+            The site counts page views with Vercel Web Analytics, which uses no cookies and stores no personal information.
+            It tells us which pages are read, not who reads them.
           </p>
           <h2 className={h2}>Questions</h2>
           <p className={p}>

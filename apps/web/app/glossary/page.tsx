@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Container, PageHeader } from "@/components/ui";
 import { glossary } from "@/lib/glossary";
 import { getSketch } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/glossary",
   title: "Glossary",
   description: "Plain definitions of the machine learning terms used in the sketches.",
-};
+});
 
 export default function GlossaryPage() {
   const terms = [...glossary].sort((a, b) => a.term.localeCompare(b.term));

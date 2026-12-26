@@ -7,7 +7,7 @@ const paper = "#ECEAE4";
 
 function Descent() {
   return (
-    <>
+    <g>
       <g fill="none" stroke={blue}>
         {[33, 67, 100, 133, 167].map((rx, i) => (
           <ellipse key={rx} cx="200" cy="95" rx={rx} ry={rx * 0.355} strokeOpacity={0.85 - i * 0.16} />
@@ -15,7 +15,7 @@ function Descent() {
       </g>
       <polyline points="33,40 67,136 93,78 115,113 132,92 145,105 156,97 165,101 172,99" fill="none" stroke={lime} strokeWidth="2.5" />
       <circle cx="33" cy="40" r="5" fill="#121315" stroke={paper} strokeWidth="2" />
-    </>
+    </g>
   );
 }
 
@@ -26,7 +26,7 @@ function KMeans() {
     [pink, [[220, 156], [228, 146], [176, 166], [180, 157], [206, 168], [198, 162]]],
   ];
   return (
-    <>
+    <g>
       {groups.map(([c, pts]) => (
         <g key={c} fill={c}>
           {pts.map(([x, y]) => (
@@ -39,7 +39,7 @@ function KMeans() {
         <path d="M264 58 l9 9 m0 -9 l-9 9" />
         <path d="M196 152 l9 9 m0 -9 l-9 9" />
       </g>
-    </>
+    </g>
   );
 }
 
@@ -49,7 +49,7 @@ function PCA() {
     [211, 105], [238, 93], [295, 52], [311, 30], [108, 160], [194, 110],
   ];
   return (
-    <>
+    <g>
       <ellipse cx="200" cy="95" rx="140" ry="44" transform="rotate(-28 200 95)" fill={blue} fillOpacity="0.06" stroke={blue} strokeOpacity="0.5" strokeDasharray="5 5" />
       <g fill={blue}>
         {pts.map(([x, y]) => (
@@ -58,13 +58,13 @@ function PCA() {
       </g>
       <line x1="200" y1="95" x2="300" y2="42" stroke={lime} strokeWidth="3" />
       <circle cx="300" cy="42" r="5" fill={lime} />
-    </>
+    </g>
   );
 }
 
 function Tree() {
   return (
-    <>
+    <g>
       <rect x="40" y="20" width="140" height="90" fill={lime} fillOpacity="0.14" />
       <rect x="180" y="20" width="180" height="150" fill={blue} fillOpacity="0.13" />
       <rect x="40" y="110" width="140" height="60" fill={blue} fillOpacity="0.13" />
@@ -87,7 +87,7 @@ function Tree() {
         <circle cx="90" cy="140" r="4" />
         <circle cx="330" cy="140" r="4" />
       </g>
-    </>
+    </g>
   );
 }
 
@@ -117,6 +117,17 @@ const pictures: Record<string, () => JSX.Element> = {
   "decision-trees": Tree,
   attention: Attention,
 };
+
+/** The bare drawing at a fixed size, for places without CSS (social cards). */
+export function SketchPicture({ slug, width, height }: { slug: string; width: number; height: number }) {
+  const Picture = pictures[slug];
+  return (
+    <svg viewBox="0 0 400 190" width={width} height={height}>
+      {/* Called directly: the social-card renderer only understands plain SVG elements. */}
+      {Picture ? Picture() : null}
+    </svg>
+  );
+}
 
 export function SketchThumb({ slug, className = "", dim = false }: { slug: string; className?: string; dim?: boolean }) {
   const Picture = pictures[slug];

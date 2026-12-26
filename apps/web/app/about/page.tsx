@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Container, PageHeader } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
   title: "About",
   description: "What ML Sketchbook is, how it's built, and who makes it.",
-};
+});
 
 const p = "my-4 text-[17px] leading-[1.7] text-body";
 const h2 = "mb-3 mt-12 font-display text-[24px] font-semibold text-paper";

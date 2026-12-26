@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { RouteMap } from "@/components/RouteMap";
 import { PathList } from "@/components/PathList";
 import { Container, PageHeader } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/paths",
   title: "Paths",
   description: "Three routes through the sketches, depending on where you want to end up.",
-};
+});
 
 export default function PathsPage() {
   return (

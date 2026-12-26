@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ProgressView } from "@/components/ProgressView";
 import { Container, PageHeader } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/progress",
   title: "Your progress",
   description: "What you've finished, where you stopped, and what to break next.",
-  robots: { index: false },
-};
+  index: false,
+});
 
 export default function ProgressPage() {
   return (

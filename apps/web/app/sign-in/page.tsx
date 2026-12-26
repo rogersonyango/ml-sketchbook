@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { SignInButtons } from "@/components/SignInButtons";
 import { Container, buttonSecondary } from "@/components/ui";
 import { accountsEnabled, enabledProviders } from "@/lib/server/env";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/sign-in",
   title: "Sign in",
   description: "Sign in to keep your progress on any device.",
-  robots: { index: false },
-};
+  index: false,
+});
 
 export default function SignInPage() {
   const enabled = accountsEnabled();

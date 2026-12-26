@@ -12,10 +12,16 @@ import { AccountsProvider } from "@/components/AccountsProvider";
 import { ProgressSync } from "@/components/ProgressSync";
 import { accountsEnabled, enabledProviders } from "@/lib/server/env";
 import { site } from "@/lib/site";
+import { siteUrl } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: `${site.name} · ${site.tagline}`, template: `%s · ${site.name}` },
   description: site.description,
+  applicationName: site.name,
+  openGraph: { siteName: site.name, type: "website", locale: "en_GB" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -36,6 +42,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SiteFooter />
         {accounts.enabled && <ProgressSync />}
+        {/* Page-view counts. The script is served by Vercel, so it only loads on a Vercel deployment. */}
+        {process.env.VERCEL === "1" && <Analytics />}
         </AccountsProvider>
       </body>
     </html>

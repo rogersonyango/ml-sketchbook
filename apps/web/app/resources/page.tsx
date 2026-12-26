@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Container, PageHeader } from "@/components/ui";
 import { site, sketches } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/resources",
   title: "Resources",
   description: "The NumPy notebook behind every sketch, the glossary, and further reading.",
-};
+});
 
 const reading = [
   {

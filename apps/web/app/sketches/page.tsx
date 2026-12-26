@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { SketchGrid } from "@/components/SketchGrid";
 import { Container, PageHeader } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/sketches",
   title: "Sketches",
   description: "Every interactive machine learning sketch, each built from scratch and checked against a NumPy notebook.",
-};
+});
 
 export default function SketchesPage() {
   return (

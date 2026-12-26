@@ -3,10 +3,23 @@ import { SketchGrid } from "@/components/SketchGrid";
 import { CodeCompare } from "@/components/CodeCompare";
 import { HowItWorks, InsightsAndResources, OpenSourceBand, PathCards } from "@/components/HomeSections";
 import { Container, SectionHeading } from "@/components/ui";
+import { JsonLd, absolute, pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+export const metadata = pageMetadata({ path: "/", description: site.description });
 
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: site.name,
+          description: site.description,
+          url: absolute("/"),
+        }}
+      />
       <div className="bg-grid">
         <Container>
           <HomeHero />

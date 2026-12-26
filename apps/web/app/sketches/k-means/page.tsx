@@ -2,13 +2,21 @@ import type { Metadata } from "next";
 import { LessonLayout } from "@/components/LessonLayout";
 import { KMeansSketch } from "@/components/KMeansSketch";
 import { getSketch } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import Intuition from "@/content/lessons/k-means/intuition.mdx";
 import Maths from "@/content/lessons/k-means/maths.mdx";
 import Code from "@/content/lessons/k-means/code.mdx";
 
 const sketch = getSketch("k-means");
 
-export const metadata: Metadata = { title: sketch.title, description: sketch.description };
+export const metadata: Metadata = pageMetadata({
+  path: `/sketches/${sketch.slug}`,
+  title: sketch.title,
+  description: sketch.description,
+  type: "article",
+  image: `/sketches/${sketch.slug}/opengraph-image`,
+  imageAlt: `${sketch.title}: an interactive sketch on ML Sketchbook`,
+});
 
 export default function Page() {
   return (

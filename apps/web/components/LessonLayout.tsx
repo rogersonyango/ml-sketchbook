@@ -8,6 +8,7 @@ import { lessonTabs } from "@/lib/lesson-tabs";
 import { pathsThrough } from "@/lib/paths";
 import { quizzes } from "@/lib/quizzes";
 import { getSketch, nextSketch, prevSketch, site } from "@/lib/site";
+import { JsonLd, absolute } from "@/lib/seo";
 
 interface Props {
   slug: string;
@@ -55,6 +56,22 @@ export function LessonLayout({ slug, title, lede, sketch, intuition, maths, code
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "LearningResource",
+          name: title ?? s.title,
+          description: s.description,
+          url: absolute(`/sketches/${slug}`),
+          learningResourceType: ["Interactive simulation", "Lesson", "Quiz"],
+          educationalLevel: "Beginner",
+          inLanguage: "en",
+          isAccessibleForFree: true,
+          teaches: terms.map((t) => t.term),
+          isPartOf: { "@type": "WebSite", name: site.name, url: absolute("/") },
+          license: "https://opensource.org/licenses/MIT",
+        }}
+      />
       <div className="bg-grid">
         <div className="mx-auto max-w-[1240px] px-6 pb-10 sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3 py-4 font-mono text-[13px]">

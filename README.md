@@ -40,18 +40,12 @@ npm run fixtures
 npm test
 ```
 
-## Accounts (optional)
+## Deploying
 
-The site works fully without accounts: progress is saved in the browser. With accounts set up, people can sign in with GitHub or Google and their progress follows them between devices. Anything they did before signing in is merged into their account.
+The site is a standard Next.js app: on Vercel, import the repository and set the root directory to `apps/web`.
 
-1. **Database.** Create a Prisma Postgres database in the [Prisma Console](https://console.prisma.io). From its Connect page, copy the pooled connection string (`DATABASE_URL`) and the direct one (`DIRECT_URL`).
-2. **Settings.** Copy `apps/web/.env.example` to `apps/web/.env` and fill it in. Generate `BETTER_AUTH_SECRET` with `openssl rand -base64 32`.
-3. **Tables.** Run `npm run db:migrate -w @ml-sketchbook/web`.
-4. **GitHub sign-in.** GitHub → Settings → Developer settings → OAuth Apps → New OAuth App. Callback URL: `http://localhost:3000/api/auth/callback/github`. GitHub allows one callback URL per app, so make a second app for production with your real domain.
-5. **Google sign-in.** Google Cloud Console → APIs & Services → Credentials → Create credentials → OAuth client ID → Web application. Add `http://localhost:3000/api/auth/callback/google` and your production equivalent as authorised redirect URIs.
-6. **Production.** Add the same variables to your host (for example Vercel → Project → Settings → Environment Variables), with `BETTER_AUTH_URL` set to the live address, then redeploy.
-
-A provider with no keys simply isn't offered, and with no database or secret the Sign in button doesn't appear at all.
+- **Social cards and SEO.** Every page gets a canonical link and a share card, and `/sitemap.xml` and `/robots.txt` are generated. They use `SITE_URL`, which on Vercel defaults to the project's production domain.
+- **Visit counts.** Turn on Web Analytics in the Vercel project. It counts page views without cookies, and only loads on Vercel.
 
 ## How a sketch is built
 

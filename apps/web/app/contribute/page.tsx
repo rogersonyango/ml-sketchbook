@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container, PageHeader, buttonPrimary, buttonSecondary } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/contribute",
   title: "Contribute",
   description: "Suggest the next sketch, fix something, or build one yourself.",
-};
+});
 
 const steps = [
   { name: "Notebook", text: "Write the algorithm in NumPy, from scratch, in notebooks/. Save a few runs as JSON in fixtures/." },
