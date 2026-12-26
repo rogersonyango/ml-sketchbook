@@ -29,7 +29,7 @@ export function SentenceArcs({ tokens, run, phase, focus, onFocus }: SentencePro
         {weights?.map((w, j) => {
           if (w < 0.005) return null;
           if (j === focus) {
-            return <circle key={j} cx={cx(j)} cy={86} r={14} fill="none" stroke="#C3EE4F" strokeOpacity={0.35 + 0.65 * w} strokeWidth={1 + 9 * w} />;
+            return <circle key={j} cx={cx(j)} cy={86} r={14} fill="none" stroke="rgb(var(--lime))" strokeOpacity={0.35 + 0.65 * w} strokeWidth={1 + 9 * w} />;
           }
           const h = 26 + 14 * Math.abs(j - focus);
           return (
@@ -37,7 +37,7 @@ export function SentenceArcs({ tokens, run, phase, focus, onFocus }: SentencePro
               key={j}
               d={`M${cx(focus)} 100 Q${(cx(focus) + cx(j)) / 2} ${100 - 2 * h} ${cx(j)} 100`}
               fill="none"
-              stroke="#C3EE4F"
+              stroke="rgb(var(--lime))"
               strokeOpacity={0.35 + 0.65 * w}
               strokeWidth={1 + 9 * w}
               strokeLinecap="round"
@@ -100,7 +100,7 @@ export function VectorPlane({ tokens, run, phase, focus, onMove }: PlaneProps) {
       viewBox={`0 0 ${PW} ${PH}`}
       className={`block h-auto w-full select-none touch-none ${drag !== null ? "cursor-grabbing" : ""}`}
       role="img"
-      aria-label={`Word vectors. The query for "${tokens[focus]}" is the lime arrow.${onMove ? " Drag any word's arrow tip to move it." : ""}`}
+      aria-label={`Word vectors. The query for "${tokens[focus]}" is the arrow labelled query.${onMove ? " Drag any word's arrow tip to move it." : ""}`}
       onPointerMove={(e) => {
         if (drag === null || !onMove) return;
         const ctm = svgRef.current?.getScreenCTM();
@@ -113,14 +113,14 @@ export function VectorPlane({ tokens, run, phase, focus, onMove }: PlaneProps) {
     >
       <defs>
         <marker id="head-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill="#79AFD3" />
+          <path d="M0 0 L10 5 L0 10 z" fill="rgb(var(--blue))" />
         </marker>
         <marker id="head-lime" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill="#C3EE4F" />
+          <path d="M0 0 L10 5 L0 10 z" fill="rgb(var(--lime))" />
         </marker>
       </defs>
-      <line x1={0} y1={oy} x2={PW} y2={oy} stroke="#4A4C50" strokeDasharray="4 6" />
-      <line x1={ox} y1={0} x2={ox} y2={PH} stroke="#4A4C50" strokeDasharray="4 6" />
+      <line x1={0} y1={oy} x2={PW} y2={oy} stroke="rgb(var(--construct))" strokeDasharray="4 6" />
+      <line x1={ox} y1={0} x2={ox} y2={PH} stroke="rgb(var(--construct))" strokeDasharray="4 6" />
 
       {run.X.map((k, j) => {
         const [x, y] = toPx(k);
@@ -132,8 +132,8 @@ export function VectorPlane({ tokens, run, phase, focus, onMove }: PlaneProps) {
         const ly = y + (len > 1 ? ((y - oy) / len) * 16 : 0);
         return (
           <g key={j}>
-            <line x1={ox} y1={oy} x2={x} y2={y} stroke="#79AFD3" strokeOpacity={opacity} strokeWidth={w === null ? 2 : 1.5 + 4 * w} markerEnd="url(#head-blue)" />
-            <text x={lx} y={ly + 4} textAnchor="middle" fontSize={14} fill="#ECEAE4" fillOpacity={masked ? 0.35 : 1} className="svg-label" fontFamily="Inter, sans-serif">
+            <line x1={ox} y1={oy} x2={x} y2={y} stroke="rgb(var(--blue))" strokeOpacity={opacity} strokeWidth={w === null ? 2 : 1.5 + 4 * w} markerEnd="url(#head-blue)" />
+            <text x={lx} y={ly + 4} textAnchor="middle" fontSize={14} fill="rgb(var(--paper))" fillOpacity={masked ? 0.35 : 1} className="svg-label" fontFamily="Inter, sans-serif">
               {tokens[j]}
               {scores && scores[j] !== -Infinity ? ` ${scores[j].toFixed(1)}` : ""}
             </text>
@@ -141,16 +141,16 @@ export function VectorPlane({ tokens, run, phase, focus, onMove }: PlaneProps) {
         );
       })}
 
-      <line x1={ox} y1={oy} x2={toPx(q)[0]} y2={toPx(q)[1]} stroke="#C3EE4F" strokeWidth={3} markerEnd="url(#head-lime)" />
-      <text x={toPx(q)[0] + 8} y={toPx(q)[1] - 8} fontSize={13} fill="#C3EE4F" className="svg-label">
+      <line x1={ox} y1={oy} x2={toPx(q)[0]} y2={toPx(q)[1]} stroke="rgb(var(--lime))" strokeWidth={3} markerEnd="url(#head-lime)" />
+      <text x={toPx(q)[0] + 8} y={toPx(q)[1] - 8} fontSize={13} fill="rgb(var(--lime))" className="svg-label">
         query · {tokens[focus]}
       </text>
 
       {phase === "output" && (
         <g>
-          <line x1={ox} y1={oy} x2={toPx(o)[0]} y2={toPx(o)[1]} stroke="#ECEAE4" strokeWidth={1.5} strokeDasharray="4 4" />
-          <rect x={toPx(o)[0] - 7} y={toPx(o)[1] - 7} width={14} height={14} transform={`rotate(45 ${toPx(o)[0]} ${toPx(o)[1]})`} fill="#ECEAE4" />
-          <text x={toPx(o)[0] + 12} y={toPx(o)[1] + 18} fontSize={12} fill="#ECEAE4" className="svg-label">
+          <line x1={ox} y1={oy} x2={toPx(o)[0]} y2={toPx(o)[1]} stroke="rgb(var(--paper))" strokeWidth={1.5} strokeDasharray="4 4" />
+          <rect x={toPx(o)[0] - 7} y={toPx(o)[1] - 7} width={14} height={14} transform={`rotate(45 ${toPx(o)[0]} ${toPx(o)[1]})`} fill="rgb(var(--paper))" />
+          <text x={toPx(o)[0] + 12} y={toPx(o)[1] + 18} fontSize={12} fill="rgb(var(--paper))" className="svg-label">
             output
           </text>
         </g>
@@ -236,11 +236,11 @@ export function AttentionMatrix({ tokens, run, phase, focus, onFocus }: MatrixPr
                     className={`h-[30px] rounded text-center ${i === focus ? "outline outline-1 outline-lime/60" : ""}`}
                     style={{
                       background: masked
-                        ? "repeating-linear-gradient(45deg, #1A1B1E 0 4px, #26282C 4px 8px)"
+                        ? "repeating-linear-gradient(45deg, rgb(var(--well)) 0 4px, rgb(var(--rule)) 4px 8px)"
                         : showWeights
-                          ? `rgba(195, 238, 79, ${shade})`
-                          : `rgba(121, 175, 211, ${shade})`,
-                      color: shade > 0.45 ? "#131416" : "#BDBAB2",
+                          ? `rgb(var(--lime) / ${shade})`
+                          : `rgb(var(--blue) / ${shade})`,
+                      color: shade > 0.45 ? "rgb(var(--on-accent))" : "rgb(var(--body))",
                     }}
                   >
                     {masked ? "" : showWeights ? Math.round(w * 100) : showScores && s !== -Infinity ? s.toFixed(1) : "·"}

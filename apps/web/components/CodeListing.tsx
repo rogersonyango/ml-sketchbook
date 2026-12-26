@@ -23,7 +23,7 @@ export function CodeListing({ lines, active, note, warn = false, idle = "start" 
               <span
                 key={n}
                 className={`block whitespace-pre border-l-[3px] pl-[13px] pr-4 ${
-                  on ? (warn ? "border-warn bg-warn/10 text-paper" : "border-lime bg-lime/10 text-paper") : "border-transparent"
+                  on ? (warn ? "border-warn bg-warn/10 text-paper" : "border-lime bg-markbg text-paper") : "border-transparent"
                 }`}
               >
                 <span className={`mr-2.5 inline-block w-4 text-right ${on ? (warn ? "text-warn" : "text-lime") : "text-muted"}`}>{n}</span>

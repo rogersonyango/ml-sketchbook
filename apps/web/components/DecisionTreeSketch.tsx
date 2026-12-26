@@ -137,7 +137,7 @@ export function DecisionTreeSketch() {
         <div className="border-t border-rule px-1.5 pt-3">
           <div className="mb-1 flex justify-between font-mono text-[11px] text-muted">
             <span>the tree · left is yes, right is no</span>
-            <span>blue · lime counts</span>
+            <span>counts: class 0 · class 1</span>
           </div>
           <div className="flex justify-center overflow-x-auto">
             <TreeDiagram nodes={nodes} current={event.nodeId} highlight={highlight} onHighlight={setHighlight} />

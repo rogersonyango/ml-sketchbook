@@ -33,7 +33,7 @@ export function PathList() {
                     )}
                     <span
                       className="relative mt-0.5 h-5 w-5 shrink-0 rounded-full border-[3px]"
-                      style={{ borderColor: path.colour, background: d ? path.colour : "#131416" }}
+                      style={{ borderColor: path.colour, background: d ? path.colour : "rgb(var(--ink))" }}
                       aria-hidden="true"
                     />
                     <Link href={`/sketches/${slug}`} className="flex flex-col text-paper hover:text-lime">

@@ -65,7 +65,7 @@ export function LessonTabs({ slug, panels }: { slug: string; panels: LessonPanel
               tabIndex={on ? 0 : -1}
               onClick={() => select(p.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`-mb-px min-h-[46px] shrink-0 whitespace-nowrap border-b-2 px-4 text-[15px] ${on ? "border-lime font-medium text-paper" : "border-transparent text-muted hover:text-paper"}`}
+              className={`-mb-px min-h-[46px] shrink-0 whitespace-nowrap border-b-2 px-4 text-[15px] ${on ? "border-mark font-medium text-paper" : "border-transparent text-muted hover:text-paper"}`}
             >
               {p.label}
             </button>

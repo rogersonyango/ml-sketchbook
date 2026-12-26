@@ -13,6 +13,7 @@ import { ProgressSync } from "@/components/ProgressSync";
 import { accountsEnabled, enabledProviders } from "@/lib/server/env";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/seo";
+import { themeScript } from "@/lib/theme";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
@@ -27,7 +28,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const accounts = { enabled: accountsEnabled(), providers: enabledProviders() };
   return (
-    <html lang="en" className={GeistSans.variable}>
+    // suppressHydrationWarning: the theme script sets data-theme before React loads.
+    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-screen flex-col">
         <AccountsProvider value={accounts}>
         <a

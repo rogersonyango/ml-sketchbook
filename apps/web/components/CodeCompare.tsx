@@ -21,7 +21,7 @@ function Listing({ file, href, lines, active }: { file: string; href: string; li
           {lines.map((line, i) => (
             <span
               key={i}
-              className={`block whitespace-pre px-4 ${i + 1 === active ? "border-l-[3px] border-lime bg-lime/10 pl-[13px] text-paper" : ""}`}
+              className={`block whitespace-pre px-4 ${i + 1 === active ? "border-l-[3px] border-lime bg-markbg pl-[13px] text-paper" : ""}`}
             >
               {line || " "}
             </span>

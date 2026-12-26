@@ -6,7 +6,7 @@ import { isDone, upNext, useProgress, hasStarted } from "@/lib/progress";
 import { paths, stations } from "@/lib/paths";
 import { sketches } from "@/lib/site";
 
-const ink = "#131416";
+const ink = "rgb(var(--ink))";
 
 /** The route map: each learning path is a coloured line, each sketch a stop. Stops show this browser's progress. */
 export function RouteMap() {
@@ -24,10 +24,10 @@ export function RouteMap() {
             {[...paths].reverse().map((path) => (
               <polyline key={path.id} points={path.line.map(([x, y]) => `${x},${y}`).join(" ")} stroke={path.colour} />
             ))}
-            <line x1={last[0]} y1={last[1]} x2={last[0] + 150} y2={last[1]} stroke="#4A4C50" strokeDasharray="2 16" />
+            <line x1={last[0]} y1={last[1]} x2={last[0] + 150} y2={last[1]} stroke="rgb(var(--construct))" strokeDasharray="2 16" />
           </g>
-          <circle cx={last[0] + 160} cy={last[1]} r="12" fill={ink} stroke="#4A4C50" strokeWidth="3" strokeDasharray="4 4" />
-          <text x={last[0] + 160} y={last[1] + 44} textAnchor="middle" fontSize="14" fill="#8F8C85" fontFamily="Inter, sans-serif">
+          <circle cx={last[0] + 160} cy={last[1]} r="12" fill={ink} stroke="rgb(var(--construct))" strokeWidth="3" strokeDasharray="4 4" />
+          <text x={last[0] + 160} y={last[1] + 44} textAnchor="middle" fontSize="14" fill="rgb(var(--muted))" fontFamily="Inter, sans-serif">
             More soon
           </text>
 
@@ -44,11 +44,11 @@ export function RouteMap() {
               >
                 {isHere ? (
                   <>
-                    <circle cx={x} cy={y} r="21" fill={ink} stroke="#C3EE4F" strokeWidth="5" />
-                    <circle cx={x} cy={y} r="7" fill="#C3EE4F" />
+                    <circle cx={x} cy={y} r="21" fill={ink} stroke="rgb(var(--lime))" strokeWidth="5" />
+                    <circle cx={x} cy={y} r="7" fill="rgb(var(--lime))" />
                   </>
                 ) : (
-                  <circle cx={x} cy={y} r="17" fill={done ? "#C3EE4F" : ink} stroke={done ? ink : "#ECEAE4"} strokeWidth="4" />
+                  <circle cx={x} cy={y} r="17" fill={done ? "rgb(var(--lime))" : ink} stroke={done ? ink : "rgb(var(--paper))"} strokeWidth="4" />
                 )}
                 <text
                   x={x}
@@ -56,7 +56,7 @@ export function RouteMap() {
                   textAnchor="middle"
                   fontSize="16"
                   fontWeight="600"
-                  fill="#ECEAE4"
+                  fill="rgb(var(--paper))"
                   fontFamily="Inter, sans-serif"
                   className="svg-label"
                   style={{ fontFamily: "Inter, sans-serif" }}
@@ -64,7 +64,7 @@ export function RouteMap() {
                   {s.title}
                 </text>
                 {(done || isHere) && (
-                  <text x={x} y={y - 38} textAnchor="middle" fontSize="13" fill={isHere ? "#C3EE4F" : "#8F8C85"} className="svg-label">
+                  <text x={x} y={y - 38} textAnchor="middle" fontSize="13" fill={isHere ? "rgb(var(--lime))" : "rgb(var(--muted))"} className="svg-label">
                     {isHere ? "you are here" : "done"}
                   </text>
                 )}

@@ -54,7 +54,7 @@ export function Listing({ name, highlight = [] }: { name: keyof typeof listings;
           const n = i + 1;
           const on = highlight.includes(n);
           return (
-            <span key={n} className={`block whitespace-pre px-4 ${on ? "border-l-[3px] border-lime bg-lime/10 pl-[13px] text-paper" : ""}`}>
+            <span key={n} className={`block whitespace-pre px-4 ${on ? "border-l-[3px] border-lime bg-markbg pl-[13px] text-paper" : ""}`}>
               <span className={`mr-4 inline-block w-4 text-right ${on ? "text-lime" : "text-construct"}`}>{n}</span>
               {line}
             </span>

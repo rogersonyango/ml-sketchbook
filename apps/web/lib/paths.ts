@@ -4,6 +4,7 @@ export interface LearningPath {
   name: string;
   /** One line for cards. */
   blurb: string;
+  /** A CSS colour; follows the light/dark theme. */
   colour: string;
   /** Sketch slugs, in the order to take them. */
   stops: string[];
@@ -25,7 +26,7 @@ export const paths: LearningPath[] = [
     id: "foundations",
     name: "Foundations",
     blurb: "All five sketches, in order.",
-    colour: "#C3EE4F",
+    colour: "rgb(var(--lime))",
     stops: ["gradient-descent", "k-means", "pca", "decision-trees", "attention"],
     line: [
       [100, 190],
@@ -36,7 +37,7 @@ export const paths: LearningPath[] = [
     id: "structure",
     name: "Finding structure",
     blurb: "K-means and PCA: patterns without labels.",
-    colour: "#79AFD3",
+    colour: "rgb(var(--blue))",
     stops: ["k-means", "pca"],
     line: [
       [300, 174],
@@ -47,7 +48,7 @@ export const paths: LearningPath[] = [
     id: "transformers",
     name: "Towards transformers",
     blurb: "Gradient descent, then attention.",
-    colour: "#E38BA8",
+    colour: "rgb(var(--pink))",
     stops: ["gradient-descent", "attention"],
     line: [
       [100, 206],

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { LogoMark } from "./Logo";
 import { SearchBox } from "./SearchBox";
 import { AccountButton } from "./AccountButton";
+import { ThemeToggle } from "./ThemeToggle";
 import { nav, site } from "@/lib/site";
 
 function isActive(pathname: string, href: string) {
@@ -42,6 +43,7 @@ export function SiteHeader() {
 
         <div className="ml-auto hidden items-center gap-3 lg:flex">
           <SearchBox className="w-[230px] xl:w-[260px]" />
+          <ThemeToggle />
           <AccountButton />
         </div>
 
@@ -78,7 +80,8 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <div className="mt-4">
+          <div className="mt-4 flex flex-col gap-2.5">
+            <ThemeToggle withLabel />
             <AccountButton block />
           </div>
         </div>

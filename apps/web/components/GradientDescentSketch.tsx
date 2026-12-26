@@ -140,7 +140,7 @@ export function GradientDescentSketch() {
             value={eta}
             onChange={(e) => setEta(Number(e.target.value))}
             className="w-full"
-            style={unstable ? { accentColor: "#E8875B" } : undefined}
+            style={unstable ? { accentColor: "rgb(var(--warn))" } : undefined}
           />
           <p className={`m-0 text-[13px] leading-snug ${unstable ? "text-warn" : "text-muted"}`}>
             {unstable

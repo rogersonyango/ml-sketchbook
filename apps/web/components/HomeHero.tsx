@@ -28,7 +28,7 @@ function FirstVisitHero() {
           <br />
           learn.
           <br />
-          <span className="text-lime">Experiment.</span>
+          <span className="hl text-lime">Experiment.</span>
         </h1>
         <p className="m-0 max-w-[480px] text-[19px] leading-[1.55] text-body">
           Interactive machine learning sketches. Drag the points, change the learning rate and watch the from-scratch code
@@ -60,7 +60,7 @@ function WelcomeBackHero() {
         <h1 className="m-0 font-display text-[48px] font-bold leading-none tracking-tightest sm:text-[64px]">
           Welcome back.
           <br />
-          <span className="text-lime">You&apos;ve done them all.</span>
+          <span className="hl text-lime">You&apos;ve done them all.</span>
         </h1>
         <p className="m-0 max-w-[520px] text-[18px] leading-[1.6] text-body">
           Every sketch in Foundations is finished. Go back and break something, or tell us what the next sketch should be.
@@ -87,7 +87,7 @@ function WelcomeBackHero() {
         <h1 className="m-0 font-display text-[48px] font-bold leading-none tracking-tightest sm:text-[60px]">
           Welcome back.
           <br />
-          <span className="text-lime">Keep experimenting.</span>
+          <span className="hl text-lime">Keep experimenting.</span>
         </h1>
         <div className="flex max-w-[480px] flex-col gap-4 rounded-xl border border-edge bg-panel p-[22px]">
           <div className="flex items-baseline justify-between gap-3 font-mono text-[12px] text-muted">

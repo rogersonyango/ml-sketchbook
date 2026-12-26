@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import type { Labelled, TreeNode, Vec2 } from "@ml-sketchbook/core";
 
-export const CLASS_COLOURS = ["#79AFD3", "#C3EE4F"] as const;
+export const CLASS_COLOURS = ["rgb(var(--blue))", "rgb(var(--lime))"] as const;
 const FEATURE = ["x", "y"] as const;
 
 /* ───────────────────────── The plot ───────────────────────── */
@@ -68,7 +68,7 @@ export function TreePlot({ nodes, current, highlight, train, test, onAdd, onRemo
             const [x1, y1] = feature === 0 ? toPx([threshold, n.box.y0]) : toPx([n.box.x0, threshold]);
             const [x2, y2] = feature === 0 ? toPx([threshold, n.box.y1]) : toPx([n.box.x1, threshold]);
             const now = n.id === current;
-            return <line key={n.id} x1={x1} y1={y1} x2={x2} y2={y2} stroke={now ? "#C3EE4F" : "#ECEAE4"} strokeOpacity={now ? 1 : 0.55} strokeWidth={now ? 3 : 1.5} />;
+            return <line key={n.id} x1={x1} y1={y1} x2={x2} y2={y2} stroke={now ? "rgb(var(--lime))" : "rgb(var(--paper))"} strokeOpacity={now ? 1 : 0.55} strokeWidth={now ? 3 : 1.5} />;
           })}
 
         {test?.X.map((p, i) => <Mark key={`t${i}`} p={p} cls={test.y[i]} hollow />)}
@@ -90,8 +90,8 @@ export function TreePlot({ nodes, current, highlight, train, test, onAdd, onRemo
       ))}
 
       <g pointerEvents="none">
-        {cur && <rect {...boxPx(cur)} fill="none" stroke="#C3EE4F" strokeWidth={2} strokeDasharray="6 4" />}
-        {hi && hi.id !== cur?.id && <rect {...boxPx(hi)} fill="#ECEAE4" fillOpacity={0.06} stroke="#ECEAE4" strokeWidth={2} />}
+        {cur && <rect {...boxPx(cur)} fill="none" stroke="rgb(var(--lime))" strokeWidth={2} strokeDasharray="6 4" />}
+        {hi && hi.id !== cur?.id && <rect {...boxPx(hi)} fill="rgb(var(--paper))" fillOpacity={0.06} stroke="rgb(var(--paper))" strokeWidth={2} />}
       </g>
     </svg>
   );
@@ -152,15 +152,15 @@ export function TreeDiagram({ nodes, current, highlight, onHighlight }: DiagramP
     >
       {nodes.map((n) =>
         n.parent === null ? null : (
-          <line key={`e${n.id}`} x1={at(n.parent).cx} y1={at(n.parent).cy} x2={at(n.id).cx} y2={at(n.id).cy} stroke="#4A4C50" strokeWidth={1.5} />
+          <line key={`e${n.id}`} x1={at(n.parent).cx} y1={at(n.parent).cy} x2={at(n.id).cx} y2={at(n.id).cy} stroke="rgb(var(--construct))" strokeWidth={1.5} />
         ),
       )}
       {nodes.map((n) => {
         const { cx, cy } = at(n.id);
         const isCurrent = n.id === current;
         const isHi = n.id === highlight;
-        const fill = n.status === "leaf" ? CLASS_COLOURS[n.prediction] : "#1A1B1E";
-        const stroke = isCurrent ? "#C3EE4F" : isHi ? "#ECEAE4" : n.status === "pending" ? "#4A4C50" : "#333539";
+        const fill = n.status === "leaf" ? CLASS_COLOURS[n.prediction] : "rgb(var(--well))";
+        const stroke = isCurrent ? "rgb(var(--lime))" : isHi ? "rgb(var(--paper))" : n.status === "pending" ? "rgb(var(--construct))" : "rgb(var(--edge))";
         const label =
           n.status === "split"
             ? `Question: is ${FEATURE[n.split!.feature]} below ${n.split!.threshold.toFixed(2)}? ${n.counts[0] + n.counts[1]} points.`
@@ -184,10 +184,10 @@ export function TreeDiagram({ nodes, current, highlight, onHighlight }: DiagramP
             ) : (
               <>
                 <rect x={cx - NW / 2} y={cy - NH / 2} width={NW} height={NH} rx={8} fill={fill} fillOpacity={n.status === "leaf" ? 0.22 : 1} stroke={stroke} strokeWidth={isCurrent || isHi ? 2.5 : 1.5} strokeDasharray={n.status === "pending" ? "4 3" : undefined} />
-                <text x={cx} y={cy - 3} textAnchor="middle" fontSize={12} fill="#ECEAE4" fontFamily="JetBrains Mono, monospace">
+                <text x={cx} y={cy - 3} textAnchor="middle" fontSize={12} fill="rgb(var(--paper))" fontFamily="JetBrains Mono, monospace">
                   {n.status === "split" ? `${FEATURE[n.split!.feature]} < ${n.split!.threshold.toFixed(2)}` : n.status === "leaf" ? `class ${n.prediction}` : "…"}
                 </text>
-                <text x={cx} y={cy + 12} textAnchor="middle" fontSize={10.5} fill="#BDBAB2" fontFamily="JetBrains Mono, monospace">
+                <text x={cx} y={cy + 12} textAnchor="middle" fontSize={10.5} fill="rgb(var(--body))" fontFamily="JetBrains Mono, monospace">
                   {n.counts[0]} · {n.counts[1]}
                 </text>
               </>

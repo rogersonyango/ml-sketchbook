@@ -76,8 +76,8 @@ export function DescentFigure({ objective, events, index, eta, onMoveStart, labe
       </defs>
 
       <g clipPath="url(#plot-area)">
-        <line x1={0} y1={cy} x2={W} y2={cy} stroke="#4A4C50" strokeDasharray="4 6" />
-        <line x1={cx} y1={0} x2={cx} y2={H} stroke="#4A4C50" strokeDasharray="4 6" />
+        <line x1={0} y1={cy} x2={W} y2={cy} stroke="rgb(var(--construct))" strokeDasharray="4 6" />
+        <line x1={cx} y1={0} x2={cx} y2={H} stroke="rgb(var(--construct))" strokeDasharray="4 6" />
         {LEVELS.map((c, i) => (
           <ellipse
             key={c}
@@ -86,7 +86,7 @@ export function DescentFigure({ objective, events, index, eta, onMoveStart, labe
             rx={Math.sqrt(c / a) * PX}
             ry={Math.sqrt(c / b) * PX}
             fill="none"
-            stroke="#79AFD3"
+            stroke="rgb(var(--blue))"
             strokeOpacity={Math.max(0.12, 0.85 - i * 0.1)}
           />
         ))}
@@ -94,22 +94,22 @@ export function DescentFigure({ objective, events, index, eta, onMoveStart, labe
         <polyline
           points={path.map((t) => toPx(t).join(",")).join(" ")}
           fill="none"
-          stroke="#C3EE4F"
+          stroke="rgb(var(--lime))"
           strokeWidth={2.5}
           strokeLinejoin="round"
         />
         {path.slice(1, -1).map((t, i) => {
           const [x, y] = toPx(t);
-          return <circle key={i} cx={x} cy={y} r={3.5} fill="#C3EE4F" />;
+          return <circle key={i} cx={x} cy={y} r={3.5} fill="rgb(var(--lime))" />;
         })}
 
         {preview && (
-          <line x1={px} y1={py} x2={preview[0]} y2={preview[1]} stroke="#C3EE4F" strokeWidth={1.5} strokeDasharray="4 4" />
+          <line x1={px} y1={py} x2={preview[0]} y2={preview[1]} stroke="rgb(var(--lime))" strokeWidth={1.5} strokeDasharray="4 4" />
         )}
       </g>
 
-      <path d={`M${cx - 5} ${cy} H${cx + 5} M${cx} ${cy - 5} V${cy + 5}`} stroke="#ECEAE4" strokeWidth={1.5} />
-      {index > 0 && <circle cx={px} cy={py} r={7} fill="#131416" stroke="#C3EE4F" strokeWidth={3} />}
+      <path d={`M${cx - 5} ${cy} H${cx + 5} M${cx} ${cy - 5} V${cy + 5}`} stroke="rgb(var(--paper))" strokeWidth={1.5} />
+      {index > 0 && <circle cx={px} cy={py} r={7} fill="rgb(var(--ink))" stroke="rgb(var(--lime))" strokeWidth={3} />}
 
       <g
         role={onMoveStart ? "slider" : undefined}
@@ -138,13 +138,13 @@ export function DescentFigure({ objective, events, index, eta, onMoveStart, labe
         }}
       >
         <circle cx={sx} cy={sy} r={22} fill="transparent" />
-        <circle cx={sx} cy={sy} r={7} fill="#131416" stroke="#ECEAE4" strokeWidth={2.5} />
+        <circle cx={sx} cy={sy} r={7} fill="rgb(var(--ink))" stroke="rgb(var(--paper))" strokeWidth={2.5} />
       </g>
 
       {labels && (
-        <g fontSize={12} fill="#BDBAB2" className="svg-label">
+        <g fontSize={12} fill="rgb(var(--body))" className="svg-label">
           <text x={Math.min(sx + 14, W - 150)} y={Math.min(sy + 18, H - 8)}>θ₀ · drag me</text>
-          <text x={cx + 10} y={cy + 20} fill="#ECEAE4">minimum</text>
+          <text x={cx + 10} y={cy + 20} fill="rgb(var(--paper))">minimum</text>
         </g>
       )}
     </svg>

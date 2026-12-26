@@ -77,7 +77,7 @@ export function ProgressView() {
                   s.slug === next ? "border border-lime bg-panel" : entry ? "border border-rule bg-panel hover:border-construct" : "border border-dashed border-edge hover:border-construct"
                 }`}
               >
-                <div className={entry ? "bg-[#121315]" : ""}>
+                <div className={entry ? "bg-figbg" : ""}>
                   <SketchThumb slug={s.slug} dim={!entry} />
                 </div>
                 <div className="flex flex-col gap-1 px-3.5 pb-3.5 pt-3">

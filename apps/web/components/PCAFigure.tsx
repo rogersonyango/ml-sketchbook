@@ -85,8 +85,8 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
       <g aria-hidden="true">
         {!before && (
           <>
-            <line x1={0} y1={oy} x2={W} y2={oy} stroke="#4A4C50" strokeDasharray="4 6" />
-            <line x1={ox} y1={0} x2={ox} y2={H} stroke="#4A4C50" strokeDasharray="4 6" />
+            <line x1={0} y1={oy} x2={W} y2={oy} stroke="rgb(var(--construct))" strokeDasharray="4 6" />
+            <line x1={ox} y1={0} x2={ox} y2={H} stroke="rgb(var(--construct))" strokeDasharray="4 6" />
           </>
         )}
 
@@ -97,9 +97,9 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
             rx={ell.rx * PX}
             ry={ell.ry * PX}
             transform={`rotate(${-ell.angle} ${ox} ${oy})`}
-            fill="#79AFD3"
+            fill="rgb(var(--blue))"
             fillOpacity={0.06}
-            stroke="#79AFD3"
+            stroke="rgb(var(--blue))"
             strokeOpacity={0.5}
             strokeDasharray="5 5"
           />
@@ -111,7 +111,7 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
             y1={tip(v, -8)[1]}
             x2={tip(v, 8)[0]}
             y2={tip(v, 8)[1]}
-            stroke="#C3EE4F"
+            stroke="rgb(var(--lime))"
             strokeOpacity={projecting ? 0.7 : 0.25}
             strokeWidth={projecting ? 1.5 : 1}
           />
@@ -126,15 +126,15 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
             const [px, py] = toPx(p);
             return (
               <g key={i}>
-                <line x1={px} y1={py} x2={fx} y2={fy} stroke="#ECEAE4" strokeOpacity={0.25} />
-                <circle cx={fx} cy={fy} r={3} fill="#C3EE4F" />
+                <line x1={px} y1={py} x2={fx} y2={fy} stroke="rgb(var(--paper))" strokeOpacity={0.25} />
+                <circle cx={fx} cy={fy} r={3} fill="rgb(var(--lime))" />
               </g>
             );
           })}
 
         {pathSoFar.slice(0, -1).map((u, i) => {
           const [x, y] = tip(u);
-          return <line key={i} x1={ox} y1={oy} x2={x} y2={y} stroke="#C3EE4F" strokeOpacity={0.12 + (0.4 * (i + 1)) / pathSoFar.length} strokeWidth={1.5} />;
+          return <line key={i} x1={ox} y1={oy} x2={x} y2={y} stroke="rgb(var(--lime))" strokeOpacity={0.12 + (0.4 * (i + 1)) / pathSoFar.length} strokeWidth={1.5} />;
         })}
       </g>
 
@@ -151,18 +151,18 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
             }}
           >
             <circle cx={x} cy={y} r={10} fill="transparent" />
-            <circle cx={x} cy={y} r={4} fill="#79AFD3" fillOpacity={projecting ? 0.55 : 0.95} />
+            <circle cx={x} cy={y} r={4} fill="rgb(var(--blue))" fillOpacity={projecting ? 0.55 : 0.95} />
           </g>
         );
       })}
 
-      {!before && <path d={`M${ox - 6} ${oy} H${ox + 6} M${ox} ${oy - 6} V${oy + 6}`} stroke="#ECEAE4" strokeWidth={2} aria-hidden="true" />}
+      {!before && <path d={`M${ox - 6} ${oy} H${ox + 6} M${ox} ${oy - 6} V${oy + 6}`} stroke="rgb(var(--paper))" strokeWidth={2} aria-hidden="true" />}
 
       {v && (
         <g aria-hidden="true">
-          <line x1={ox} y1={oy} x2={tip(v)[0]} y2={tip(v)[1]} stroke="#C3EE4F" strokeWidth={3} />
-          <circle cx={tip(v)[0]} cy={tip(v)[1]} r={5} fill="#C3EE4F" />
-          <text x={tip(v, ARROW + 0.35)[0]} y={tip(v, ARROW + 0.35)[1] + 4} textAnchor="middle" fontSize={13} fill="#C3EE4F" className="svg-label">
+          <line x1={ox} y1={oy} x2={tip(v)[0]} y2={tip(v)[1]} stroke="rgb(var(--lime))" strokeWidth={3} />
+          <circle cx={tip(v)[0]} cy={tip(v)[1]} r={5} fill="rgb(var(--lime))" />
+          <text x={tip(v, ARROW + 0.35)[0]} y={tip(v, ARROW + 0.35)[1] + 4} textAnchor="middle" fontSize={13} fill="rgb(var(--lime))" className="svg-label">
             v
           </text>
         </g>
@@ -189,10 +189,10 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
             onMoveStart((Math.atan2(start[1], start[0]) * 180) / Math.PI + (e.shiftKey ? 3 * d : d));
           }}
         >
-          <line x1={ox} y1={oy} x2={tip(start)[0]} y2={tip(start)[1]} stroke="#ECEAE4" strokeOpacity={0.35} strokeDasharray="3 4" />
+          <line x1={ox} y1={oy} x2={tip(start)[0]} y2={tip(start)[1]} stroke="rgb(var(--paper))" strokeOpacity={0.35} strokeDasharray="3 4" />
           <circle cx={tip(start)[0]} cy={tip(start)[1]} r={20} fill="transparent" />
-          <circle cx={tip(start)[0]} cy={tip(start)[1]} r={7} fill="#131416" stroke="#ECEAE4" strokeWidth={2.5} />
-          <text x={tip(start)[0] + 12} y={tip(start)[1] - 10} fontSize={12} fill="#BDBAB2" className="svg-label">
+          <circle cx={tip(start)[0]} cy={tip(start)[1]} r={7} fill="rgb(var(--ink))" stroke="rgb(var(--paper))" strokeWidth={2.5} />
+          <text x={tip(start)[0] + 12} y={tip(start)[1] - 10} fontSize={12} fill="rgb(var(--body))" className="svg-label">
             v₀ · drag
           </text>
         </g>
@@ -207,12 +207,12 @@ export function ScoreStrip({ scores, ariaLabel }: { scores: readonly number[]; a
   const half = (W - 40) / 2;
   return (
     <svg viewBox={`0 0 ${W} 48`} className="block h-auto w-full" role="img" aria-label={ariaLabel}>
-      <line x1={20} y1={24} x2={W - 20} y2={24} stroke="#4A4C50" />
-      <line x1={W / 2} y1={16} x2={W / 2} y2={32} stroke="#ECEAE4" strokeWidth={1.5} />
+      <line x1={20} y1={24} x2={W - 20} y2={24} stroke="rgb(var(--construct))" />
+      <line x1={W / 2} y1={16} x2={W / 2} y2={32} stroke="rgb(var(--paper))" strokeWidth={1.5} />
       {scores.map((s, i) => (
-        <circle key={i} cx={W / 2 + (s / max) * half} cy={24} r={4} fill="#C3EE4F" fillOpacity={0.75} />
+        <circle key={i} cx={W / 2 + (s / max) * half} cy={24} r={4} fill="rgb(var(--lime))" fillOpacity={0.75} />
       ))}
-      <text x={20} y={44} fontSize={11} fill="#8F8C85" fontFamily="JetBrains Mono, monospace">
+      <text x={20} y={44} fontSize={11} fill="rgb(var(--muted))" fontFamily="JetBrains Mono, monospace">
         each point, as one number along v
       </text>
     </svg>

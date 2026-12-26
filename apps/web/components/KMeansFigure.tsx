@@ -13,8 +13,8 @@ const CELL = 16; // px; size of the shaded "territory" cells
  * Cluster colours: told apart by lightness as well as hue, so they still read
  * for most colour-blind viewers. The number on each centroid is the backup.
  */
-export const CLUSTER_COLOURS = ["#C3EE4F", "#79AFD3", "#E38BA8", "#ECEAE4", "#A493E0", "#5FC2A8"];
-const UNASSIGNED = "#6F6D67";
+export const CLUSTER_COLOURS = [1, 2, 3, 4, 5, 6].map((i) => `rgb(var(--cat${i}))`);
+const UNASSIGNED = "rgb(var(--muted))";
 
 const toPx = ([x, y]: Vec2): [number, number] => [x * PX, H - y * PX];
 const clamp = ([x, y]: Vec2): Vec2 => [Math.min(9.8, Math.max(0.2, x)), Math.min(5.8, Math.max(0.2, y))];
@@ -111,14 +111,14 @@ export function KMeansFigure({ points, events, index, init, onMoveStart, ariaLab
           event.previous?.map((prev, j) => {
             const [x1, y1] = toPx(prev);
             const [x2, y2] = toPx(event.centroids[j]);
-            return <line key={j} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#ECEAE4" strokeWidth={2} />;
+            return <line key={j} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgb(var(--paper))" strokeWidth={2} />;
           })}
 
         {event.centroids.map((c, j) => {
           const [x, y] = toPx(c);
           return (
             <g key={j}>
-              <circle cx={x} cy={y} r={11} fill="#131416" stroke={CLUSTER_COLOURS[j]} strokeWidth={3} />
+              <circle cx={x} cy={y} r={11} fill="rgb(var(--ink))" stroke={CLUSTER_COLOURS[j]} strokeWidth={3} />
               <text x={x} y={y + 4} textAnchor="middle" fontSize={11} fontWeight={600} fill={CLUSTER_COLOURS[j]} fontFamily="JetBrains Mono, monospace">
                 {j + 1}
               </text>
@@ -154,7 +154,7 @@ export function KMeansFigure({ points, events, index, init, onMoveStart, ariaLab
             }}
           >
             <circle cx={x} cy={y} r={20} fill="transparent" />
-            {!atStart && <circle cx={x} cy={y} r={6} fill="#131416" stroke="#ECEAE4" strokeWidth={2} />}
+            {!atStart && <circle cx={x} cy={y} r={6} fill="rgb(var(--ink))" stroke="rgb(var(--paper))" strokeWidth={2} />}
           </g>
         );
       })}

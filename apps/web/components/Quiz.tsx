@@ -34,7 +34,7 @@ export function Quiz({ slug, questions }: { slug: string; questions: QuizQuestio
                   choice === null
                     ? "border-edge hover:border-construct"
                     : isAnswer
-                      ? "border-lime bg-lime/[0.07]"
+                      ? "border-lime bg-markbg"
                       : isPicked
                         ? "border-warn bg-warn/[0.07]"
                         : "border-rule opacity-60";

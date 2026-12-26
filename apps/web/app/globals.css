@@ -2,8 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Colours are RGB channels, so Tailwind's opacity modifiers work (bg-lime/10).
+ * Dark is the default; <html data-theme="light"> switches to the Highlighter palette.
+ */
 :root {
   color-scheme: dark;
+  --ink: 19 20 22;
+  --panel: 22 23 25;
+  --code: 15 16 18;
+  --well: 26 27 30;
+  --grid: 29 31 34;
+  --rule: 38 40 44;
+  --edge: 51 53 57;
+  --construct: 74 76 80;
+  --paper: 236 234 228;
+  --body: 189 186 178;
+  --muted: 143 140 133;
+  --lime: 195 238 79;
+  --blue: 121 175 211;
+  --warn: 232 135 91;
+  --pink: 227 139 168;
+  --figbg: 18 19 21;
+  /* Text on a full-strength accent fill. */
+  --on-accent: 19 20 22;
+  --mark: 195 238 79;
+  --mark-a: 0.1;
+  /* K-means clusters. */
+  --cat1: 195 238 79;
+  --cat2: 121 175 211;
+  --cat3: 227 139 168;
+  --cat4: 236 234 228;
+  --cat5: 164 147 224;
+  --cat6: 95 194 168;
+  --purple: 164 147 224;
+  --teal: 95 194 168;
+}
+
+/* Highlighter: nearly black and white; lime only as a marker pen. */
+[data-theme="light"] {
+  color-scheme: light;
+  --ink: 238 238 234;
+  --panel: 250 250 248;
+  --code: 250 250 248;
+  --well: 228 228 223;
+  --grid: 226 226 220;
+  --rule: 217 217 210;
+  --edge: 196 196 188;
+  --construct: 163 163 155;
+  --paper: 20 20 22;
+  --body: 58 59 63;
+  --muted: 101 102 107;
+  --lime: 20 20 22;
+  --blue: 62 110 155;
+  --warn: 180 71 26;
+  --pink: 194 85 122;
+  --figbg: 250 250 248;
+  --on-accent: 250 250 248;
+  --mark: 195 238 79;
+  --mark-a: 0.6;
+  --cat1: 20 20 22;
+  --cat2: 62 110 155;
+  --cat3: 194 85 122;
+  --cat4: 150 150 142;
+  --cat5: 123 104 200;
+  --cat6: 47 143 120;
+  --purple: 123 104 200;
+  --teal: 47 143 120;
 }
 
 body {
@@ -12,26 +77,39 @@ body {
 
 /* The construction grid: the "sketch" is the geometry underneath everything. */
 .bg-grid {
-  background-color: theme("colors.ink");
-  background-image: linear-gradient(theme("colors.grid") 1px, transparent 1px),
-    linear-gradient(90deg, theme("colors.grid") 1px, transparent 1px);
+  background-color: rgb(var(--ink));
+  background-image: linear-gradient(rgb(var(--grid)) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid)) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* A key word: lime in dark mode, underlined with the highlighter in light. */
+[data-theme="light"] .hl {
+  background: linear-gradient(transparent 58%, rgb(var(--mark)) 58%, rgb(var(--mark)) 92%, transparent 92%);
 }
 
 /* Labels drawn inside SVG figures get a halo so lines never run through them. */
 .svg-label {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   paint-order: stroke;
-  stroke: theme("colors.ink");
+  stroke: rgb(var(--ink));
   stroke-width: 5px;
   stroke-linejoin: round;
 }
 
 input[type="range"] {
-  accent-color: theme("colors.lime");
+  accent-color: rgb(var(--lime));
 }
 
 :focus-visible {
-  outline: 2px solid theme("colors.lime");
+  outline: 2px solid rgb(var(--lime));
   outline-offset: 2px;
+}
+
+/* In light mode an accent link is ink like the text around it, so it gets a highlighter underline. */
+[data-theme="light"] a.text-lime {
+  text-decoration-line: underline;
+  text-decoration-color: rgb(var(--mark));
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
 }

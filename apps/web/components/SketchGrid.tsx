@@ -37,7 +37,7 @@ export function SketchGrid({ suggestCard = true }: { suggestCard?: boolean }) {
               href={`/sketches/${s.slug}`}
               className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-rule bg-panel text-paper hover:border-construct hover:text-paper"
             >
-              <div className="bg-[#121315]">
+              <div className="bg-figbg">
                 <SketchThumb slug={s.slug} />
               </div>
               <div className="flex flex-col gap-1.5 px-[18px] pb-[18px] pt-4">
