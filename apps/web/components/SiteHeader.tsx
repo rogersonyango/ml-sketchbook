@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LogoMark } from "./Logo";
+import { Logo } from "./Logo";
 import { SearchBox } from "./SearchBox";
 import { AccountButton } from "./AccountButton";
 import { ThemeToggle } from "./ThemeToggle";
-import { nav, site } from "@/lib/site";
+import { nav } from "@/lib/site";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -24,8 +24,7 @@ export function SiteHeader() {
     <header className="relative z-40 border-b border-rule bg-ink/90 backdrop-blur">
       <div className="mx-auto flex max-w-[1240px] items-center gap-6 px-6 py-4 sm:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-paper hover:text-paper">
-          <LogoMark size={26} />
-          <span className="font-display text-[18px] font-semibold tracking-[-0.01em]">{site.name}</span>
+          <Logo size={26} className="text-[18px]" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-6 text-[15px] lg:flex">

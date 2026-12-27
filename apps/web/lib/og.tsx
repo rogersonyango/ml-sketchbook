@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import { darkLogoPalette, logoSvg } from "@/components/Logo";
 import { SketchPicture } from "@/components/SketchThumb";
 import { getSketch, site } from "./site";
 
@@ -29,20 +30,8 @@ const paper = "#ECEAE4";
 const body = "#BDBAB2";
 const muted = "#8F8C85";
 
-function Logo() {
-  return (
-    <svg width="34" height="34" viewBox="0 0 30 30">
-      <line x1="3" y1="27" x2="27" y2="3" stroke="#4A4C50" strokeWidth="1" />
-      <line x1="3" y1="27" x2="27" y2="27" stroke="#4A4C50" strokeWidth="1" />
-      <path d="M3 27 Q 27 27 27 3" fill="none" stroke={lime} strokeWidth="3" />
-      <circle cx="3" cy="27" r="2.6" fill={paper} />
-      <circle cx="27" cy="27" r="2.6" fill={paper} />
-      <circle cx="27" cy="3" r="2.6" fill={paper} />
-    </svg>
-  );
-}
-
-function Card({ eyebrow, title, subtitle, picture }: { eyebrow?: string; title: string[]; subtitle: string; picture: string }) {
+/** Shows a sketch's picture on the right, or the large logo when there's no picture. */
+function Card({ eyebrow, title, subtitle, picture }: { eyebrow?: string; title: string[]; subtitle: string; picture?: string }) {
   return (
     <div
       style={{
@@ -77,25 +66,30 @@ function Card({ eyebrow, title, subtitle, picture }: { eyebrow?: string; title: 
           ))}
           <div style={{ fontFamily: "Inter", fontSize: 29, lineHeight: 1.4, color: body, marginTop: 26 }}>{subtitle}</div>
         </div>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            marginLeft: "auto",
-            width: 500,
-            height: 330,
-            borderRadius: 18,
-            border: "1px solid #26282C",
-            background: "#121315",
-          }}
-        >
-          <SketchPicture slug={picture} width={480} height={228} />
-        </div>
+        {picture ? (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              marginLeft: "auto",
+              width: 500,
+              height: 330,
+              borderRadius: 18,
+              border: "1px solid #26282C",
+              background: "#121315",
+            }}
+          >
+            <SketchPicture slug={picture} width={480} height={228} />
+          </div>
+        ) : (
+          <div style={{ display: "flex", marginLeft: "auto" }}>{logoSvg(400, darkLogoPalette)}</div>
+        )}
       </div>
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Logo />
-        <div style={{ fontFamily: "Geist", fontWeight: 700, fontSize: 30, marginLeft: 14 }}>{site.name}</div>
+        {/* The mark spells "ML", so the word beside it is only "Sketchbook". Without the small mark, the name is written out. */}
+        {picture && <div style={{ display: "flex", marginRight: 15 }}>{logoSvg(44, darkLogoPalette)}</div>}
+        <div style={{ fontFamily: "Geist", fontWeight: 700, fontSize: 30 }}>{picture ? "Sketchbook" : site.name}</div>
         {eyebrow && <div style={{ fontFamily: "Mono", fontSize: 20, color: muted, marginLeft: "auto" }}>{site.tagline}</div>}
       </div>
     </div>
@@ -115,7 +109,6 @@ export async function homeCard() {
     <Card
       title={["Don\u2019t just learn.", "Experiment."]}
       subtitle="Interactive machine learning sketches, with the from-scratch code running beside them."
-      picture="gradient-descent"
     />,
     { ...ogSize, fonts: await fonts() },
   );

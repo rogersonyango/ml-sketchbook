@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogoMark } from "./Logo";
+import { Logo } from "./Logo";
 import { site } from "@/lib/site";
 
 const columns = [
@@ -37,8 +37,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-12 sm:px-8 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="flex flex-col gap-3">
           <Link href="/" className="flex items-center gap-2.5 text-paper hover:text-paper">
-            <LogoMark size={24} />
-            <span className="font-display text-[17px] font-semibold">{site.name}</span>
+            <Logo size={24} className="text-[17px]" />
           </Link>
           <p className="m-0 text-[14px] text-muted">{site.tagline}</p>
           <p className="m-0 text-[13px] text-muted">Open source, MIT licensed.</p>
