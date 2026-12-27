@@ -58,7 +58,7 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "It always finds the same answer as a good start",
       ],
       answer: 0,
-      explanation: "That's a local optimum. In the notebook, about one in five random starts ends worse. The usual fix is several starts, keeping the lowest inertia.",
+      explanation: "That's a local optimum. In the notebook, about one in four random starts ends worse. The usual fix is several starts, keeping the lowest inertia.",
     },
     {
       prompt: "On long, stretched clusters, k-means often cuts them the wrong way. Why?",

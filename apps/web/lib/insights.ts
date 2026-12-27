@@ -17,9 +17,9 @@ export interface Post {
 const posts: Post[] = [
   {
     slug: "why-k-means-gets-stuck",
-    title: "Why one in five K-means runs gets the wrong answer",
+    title: "Why K-means gets stuck",
     date: "2027-01-01",
-    summary: "[One-line summary of the post]",
+    summary: "I ran it from ten thousand random starts. About one in four went wrong, and nearly all of those went wrong the same way.",
     draft: true,
     load: () => import("@/content/insights/why-k-means-gets-stuck.mdx"),
   },

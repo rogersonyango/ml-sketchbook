@@ -28,7 +28,7 @@ const PRESETS = [
     label: "Bad start",
     detail: "all three up top",
     explain:
-      "It still converges, just to the wrong answer: two centres split the left blob and one gets both on the right. Each step only looks at the nearest centre, so it can't climb out. About 1 in 5 random starts ends up somewhere like this.",
+      "It still converges, just to the wrong answer: two centres split the left blob and one gets both on the right. Each step only looks at the nearest centre, so it can't climb out. About 1 in 4 random starts ends up somewhere like this.",
   },
   {
     key: "too-many",

@@ -1,13 +1,68 @@
-{/* DRAFT. Leave draft: true in lib/insights.ts until this is written. */}
+{/* DRAFT. Leave draft: true in lib/insights.ts until you're happy with it. */}
+{/* Optional: open with a line or two of your own, such as when you first met K-means or what you expected it to do. The post works without it. */}
 
-[Your opening: what made you notice this.]
+K-means splits data into groups, and it's one of the first algorithms most people meet. It's also easy to trust too much. Run it twice on the same data and you can get two different answers, both delivered with the same confidence.
 
-## What the notebook found
+So I ran it ten thousand times on the data from [the K-means sketch](/sketches/k-means): 150 points in three blobs that anyone could circle by eye. Each run began from three of the points, picked at random. **2,357 of them, about one in four, ended with the wrong groups.**
 
-The K-means notebook runs the algorithm from many random starts, and about one in five of them settles on a worse answer than the best one.
+## How it works, in two moves
 
-[Explain why, in your words. The K-means sketch's "Bad start" preset shows it happening.]
+You tell K-means how many groups you want, and it puts down that many <Term id="centroid">centres</Term>. Then it repeats two moves:
 
-## What people do about it
+1. Every point joins its nearest centre.
+2. Every centre moves to the middle of its points.
 
-[k-means++ starts, running several times and keeping the lowest inertia, and so on.]
+When nothing changes any more, it stops. To score the result, add up the squared distance from every point to its centre. That total is the <Term id="inertia" />, and lower is better. On this data the best answer scores 74.87. The stuck runs score about 280.
+
+## Two runs, same data
+
+<KMeansOutcomes />
+
+The first run looks like the worse start. All three centres begin inside the same blob, and nobody is anywhere near the other two. It works anyway.
+
+The second looks more spread out, and it's the one that fails. Two centres split the left blob between them, and the third is left to cover both blobs on the right.
+
+## What the stuck runs have in common
+
+I went back through all ten thousand and checked where each one began.
+
+- **Two or more centres on the left:** 2,339 of 2,568 runs got stuck.
+- **One or none on the left:** 18 of 7,432 got stuck.
+- **One centre in each blob:** none of 2,259 got stuck.
+
+So 99% of the failures began the same way, with too many centres on the left.
+
+The left blob is special because it's on its own. If two centres start there, most or all of the points on the right are nearer to the third centre, so it takes them. The two on the left might win a few of those points early on, but not enough to pull either of them across, and by the end they've lost them all.
+
+The other two blobs are close together, which makes crowding there easier to fix. If nobody starts on the left, the left blob's points still have to join someone. They pick whichever centre is nearest, and that centre gets pulled over to them.
+
+## Why it can't fix itself
+
+To escape, one of the two left-hand centres would have to cross the gap. But a centre only ever moves to the middle of the points it already has, and by then all of its points are on the left. A person would look at the whole picture and send one over. K-means never looks at the whole picture. It only asks each point which centre is nearest.
+
+This is a <Term id="local-optimum" />: neither of its two moves can improve the score, even though a much better answer exists. And nothing warns you. A stuck run stops in the normal way, just like a good one.
+
+<TryIt>open [the sketch](/sketches/k-means) and press "Bad start". Then drag two of the rings from the left over to the right, and it finds all three blobs. Move only one, and it stays stuck.</TryIt>
+
+## What to do about it
+
+**Run it more than once.** Keep the run with the lowest inertia. I split the ten thousand runs into groups of five and kept the best of each. Only 1 group in 2,000 was still stuck.
+
+**Choose the starts more carefully.** A method called k-means++ picks the first centre at random, then favours points far from the centres it already has. That makes it less likely that two centres land in the same blob. With one plain k-means++ start per run, stuck runs fell from 24% to 6.6%.
+
+If you use scikit-learn, you already get a stronger version of k-means++, which tries a few candidates for each centre and keeps the best. With the default settings, 20 of 10,000 runs got stuck here. That's rare, but it isn't never, and the default is a single run. Asking for more costs one argument:
+
+```python
+from sklearn.cluster import KMeans
+
+model = KMeans(n_clusters=3, n_init=10).fit(points)
+print(model.inertia_)  # compare this between runs
+```
+
+## What this doesn't show
+
+These numbers belong to this data: three blobs, one of them off on its own. Move the blobs and the one in four will change. What carries over is the cause. If a group is far from the rest and starts with too many centres, they have no reason to leave.
+
+Lower inertia isn't always the grouping you wanted, either. On long, stretched clusters, K-means can find its best score and still cut them the wrong way. More runs won't help there, because it isn't stuck. It's answering a different question from the one you had in mind.
+
+Every number here comes from [the notebook](https://github.com/rogersonyango/ml-sketchbook/blob/main/notebooks/02_kmeans.ipynb), so you can run it again, or swap in your own data and see how often it gets stuck.
