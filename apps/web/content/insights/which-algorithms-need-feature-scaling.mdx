@@ -1,0 +1,104 @@
+import { ScalingExplorer } from "@/components/insights/ScalingExplorer";
+import { Table } from "@/components/insights/Table";
+
+{/* DRAFT. Leave draft: true in lib/insights.ts until you're happy with it. */}
+
+**The short answer:** scale your features if the algorithm measures distances, looks for directions of spread, penalises large coefficients, or learns by gradient descent. Don't bother if it's built from decision trees.
+
+<Table
+  head={["Algorithm", "Scale first?", "Why"]}
+  rows={[
+    ["k-nearest neighbours", "Yes", "Compares distances"],
+    ["K-means", "Yes", "Compares distances"],
+    ["SVM", "Yes", "Uses distances or dot products"],
+    ["PCA", "Yes, unless every feature has the same unit", "Follows the largest spread"],
+    ["Neural networks", "Yes", "Learn by gradient descent"],
+    ["Ridge, lasso", "Yes", "Penalise large coefficients"],
+    ["Logistic regression", "Yes", "Usually has a penalty, and converges much faster"],
+    ["Linear regression, no penalty", "No, for predictions", "The coefficients adjust"],
+    ["Naive Bayes (Gaussian)", "No", "Looks at one feature at a time"],
+    ["Decision trees", "No", "Only the order of the values matters"],
+    ["Random forests, gradient boosting", "No", "Built from trees"],
+  ]}
+/>
+
+## What goes wrong without it
+
+Take two measurements of a wine. Its flavanoids run from about 0.3 to 5. Its proline runs from 278 to 1,680. To an algorithm that adds up differences, a gap of 100 in proline is enormous and a gap of 3 in flavanoids is nothing, although 3 is more than half of the whole flavanoid range.
+
+The algorithm doesn't know about units. It only sees which numbers are bigger.
+
+## See what changes
+
+<ScalingExplorer />
+
+Begin with k-nearest neighbours. In the raw plot the regions are flat stripes, because the model is only looking at proline. Scaled, it uses both measurements, and accuracy goes from 70% to 90%. SVM does the same.
+
+Now pick the decision tree. The two plots are identical.
+
+## Tested on the full data
+
+This is the wine dataset that comes with scikit-learn: 178 wines from three growers, with 13 measurements each. Each number is the average accuracy over 50 train and test splits, using default settings.
+
+<Table
+  head={["Algorithm", "Raw", "Scaled"]}
+  rows={[
+    ["SVM (RBF kernel)", "68.3%", "98.1%"],
+    ["k-nearest neighbours", "70.6%", "96.2%"],
+    ["Neural network", "94.5%", "97.7%"],
+    ["Logistic regression", "95.1%", "98.0%"],
+    ["Naive Bayes (Gaussian)", "97.1%", "97.1%"],
+    ["Decision tree", "90.5%", "90.5%"],
+    ["Random forest", "98.0%", "98.0%"],
+    ["Gradient boosting", "97.2%", "97.2%"],
+  ]}
+  caption="Same data, same splits. Only the scaling is different."
+/>
+
+## The ones that need it
+
+**k-nearest neighbours and SVM** have the most to lose. On raw data they're close to using a single feature out of 13.
+
+**K-means** has the same problem. Asked for three clusters, its match with the three growers went from 0.37 on raw data to 0.90 on scaled data, where 1 is perfect and 0 is chance.
+
+**PCA** looks for the direction with the most spread, and on raw data that's simply the feature with the biggest numbers. Its first component held 99.8% of the variance, which looks like a wonderful result. It was just proline. Scaled, the first component held 36%, shared between many features.
+
+**Neural networks and logistic regression** often still work on raw data, only slowly. Logistic regression needed 3,140 steps to converge on raw data and 15 on scaled data. If you've seen scikit-learn warn that it failed to converge, try this before raising `max_iter`.
+
+**Ridge and lasso** charge a price for large coefficients. Measure a length in kilometres rather than metres and its coefficient gets 1,000 times bigger, so its penalty goes up too. So the units decide which features get squeezed.
+
+## The ones that don't
+
+**Trees** ask questions like "is proline above 755?". Multiply every proline value by ten and the question becomes "is it above 7,550?", with the same wines on each side. Random forests and gradient boosting are made of trees, so the same goes for them.
+
+**Gaussian naive Bayes** works out an average and a spread for each feature separately, which is a kind of scaling in itself.
+
+**Plain linear regression** gives the same predictions either way, because the coefficients change to make up for the units. You might still scale if you want to compare the coefficients with each other.
+
+## How to do it without cheating
+
+The scaler has to learn its averages from the training data only. If you scale everything first and split afterwards, information about the test set leaks into training. A pipeline handles this for you:
+
+```python
+from sklearn.model_selection import cross_val_score
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+model = make_pipeline(StandardScaler(), KNeighborsClassifier())
+print(cross_val_score(model, X, y).mean())
+```
+
+`StandardScaler` gives each feature an average of 0 and a spread of 1, and it's a good default. If you have extreme outliers, try `RobustScaler`, which uses the median instead.
+
+## When not to scale
+
+If all your features are in the same unit, their sizes may mean something. With monthly spending in ten categories, scaling says that a small category matters as much as rent. That might be what you want, but decide it on purpose.
+
+<TryIt>open [the PCA sketch](/sketches/pca) and press "Unscaled features". Then tick "Standardise features first" and watch the main direction swing round.</TryIt>
+
+## What this test doesn't show
+
+This is one small dataset with one feature far larger than the rest, so the gaps here are big. On data where the ranges are already similar, scaling will change much less. The table at the top still holds, because it comes from how each algorithm works and not from this data.
+
+Every number here comes from [this notebook](https://github.com/rogersonyango/ml-sketchbook/blob/main/notebooks/insights/feature_scaling.ipynb). Swap in your own data and see which rows move.

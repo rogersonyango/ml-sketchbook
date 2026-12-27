@@ -7,6 +7,8 @@ import type { MDXContent } from "mdx/types";
 export interface Post {
   slug: string;
   title: string;
+  /** Title for search results, when people search in different words from the headline. */
+  searchTitle?: string;
   /** ISO date, e.g. "2027-01-15". */
   date: string;
   summary: string;
@@ -24,12 +26,31 @@ const posts: Post[] = [
     load: () => import("@/content/insights/why-k-means-gets-stuck.mdx"),
   },
   {
-    slug: "typescript-numpy-parity",
-    title: "Making TypeScript and NumPy agree to twelve decimal places",
+    slug: "why-attention-divides-by-sqrt-dk",
+    title: "Why does attention divide by √dₖ?",
+    searchTitle: "Why does attention divide by sqrt(d_k)?",
     date: "2027-01-01",
-    summary: "[One-line summary of the post]",
+    summary: "Without the square root of d_k, softmax puts nearly all its weight on one word and stops learning. See it happen with a slider.",
     draft: true,
-    load: () => import("@/content/insights/typescript-numpy-parity.mdx"),
+    load: () => import("@/content/insights/why-attention-divides-by-sqrt-dk.mdx"),
+  },
+  {
+    slug: "elbow-method-no-clear-elbow",
+    title: "The elbow method has no clear elbow. Now what?",
+    searchTitle: "Elbow method with no clear elbow: how to choose k",
+    date: "2027-01-01",
+    summary: "Four ways to choose the number of clusters for K-means, tested on data where the right answer is known, including data with no clusters.",
+    draft: true,
+    load: () => import("@/content/insights/elbow-method-no-clear-elbow.mdx"),
+  },
+  {
+    slug: "which-algorithms-need-feature-scaling",
+    title: "Which machine learning algorithms need feature scaling?",
+    searchTitle: "Which ML algorithms need feature scaling? A tested list",
+    date: "2027-01-01",
+    summary: "k-NN, SVM, K-means and PCA do. Trees don't. Each one tested with and without scaling, with pictures of what changes.",
+    draft: true,
+    load: () => import("@/content/insights/which-algorithms-need-feature-scaling.mdx"),
   },
 ];
 

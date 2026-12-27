@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const post = getPost(params.slug);
   return post
-    ? pageMetadata({ path: `/insights/${post.slug}`, title: post.title, description: post.summary, type: "article", index: !post.draft })
+    ? pageMetadata({ path: `/insights/${post.slug}`, title: post.searchTitle ?? post.title, description: post.summary, type: "article", index: !post.draft })
     : {};
 }
 

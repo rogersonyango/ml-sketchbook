@@ -1,0 +1,99 @@
+import { ElbowExplorer } from "@/components/insights/ElbowExplorer";
+import { Table } from "@/components/insights/Table";
+
+{/* DRAFT. Leave draft: true in lib/insights.ts until you're happy with it. */}
+
+You plotted the inertia for each k, looked for the bend, and found a smooth curve instead. You haven't done anything wrong. **On many datasets, there is no elbow to find.**
+
+**What to do instead:**
+
+1. Check that there are any groups at all, by comparing your data with random data (the gap statistic).
+2. Use a score that has a peak, such as Calinski–Harabasz, to narrow k down to one or two values.
+3. Look at the clusters for those values, and keep the ones that are useful for your problem.
+
+The rest of this post tests that advice on data where the right answer is known.
+
+## Why the elbow goes missing
+
+<Term id="inertia">Inertia</Term> is the total squared distance from each point to its cluster's centre. Add a cluster and it goes down, because every point can now be nearer to a centre. It goes down when the new cluster is real, and it goes down when it isn't.
+
+The elbow method hopes for a sudden change: steep while you're adding real groups, then flat. You get that when the groups are far apart. When they overlap, the curve just bends slowly.
+
+## Try it on three datasets
+
+<ElbowExplorer />
+
+Start with "Four clear groups", where everything agrees. Then compare the inertia curves for "Five overlapping groups" and "No groups". They're nearly the same shape, although one has five groups in it and the other has none.
+
+## Any curve has an elbow, if you insist
+
+Some tools find the elbow for you. A common rule draws a straight line from the first point of the curve to the last, and picks the k that's furthest below it. That rule always gives an answer, and the answer depends on where you stopped plotting.
+
+This is what it said for the data with no groups:
+
+<Table
+  head={["Plot k up to", "The elbow is at"]}
+  rows={[
+    ["6", "2"],
+    ["10", "3"],
+    ["20", "5"],
+    ["30", "6"],
+  ]}
+/>
+
+It's the same data every time. In a 2022 paper called [Stop using the elbow criterion for k-means](https://arxiv.org/abs/2212.12189), Erich Schubert makes a similar case, and asks teachers to stop teaching the method.
+
+## How the alternatives did
+
+- **Silhouette** asks whether each point is closer to its own cluster than to the next one.
+- **Calinski–Harabasz** compares how far apart the clusters are with how spread out each one is inside.
+- **The gap statistic** scatters the same number of points at random over the same area, clusters those too, and measures how much tighter your real clusters are.
+
+Each kind of data was drawn 100 times with new random points. The table shows how often each method got the number of groups right.
+
+<Table
+  head={["Method", "Four clear groups", "Five overlapping groups", "No groups"]}
+  rows={[
+    ["Elbow, by the line rule", "100", "0", "can't say"],
+    ["Silhouette", "100", "16", "can't say"],
+    ["Calinski–Harabasz", "100", "83", "can't say"],
+    ["Gap statistic, usual rule", "100", "0", "87"],
+    ["Gap statistic, highest point", "100", "100", "35"],
+  ]}
+  caption="Correct answers out of 100. “Can't say” means the method has no way to answer that there's only one group."
+/>
+
+When the groups are clear, use anything. The rest is where it gets interesting.
+
+**Silhouette likes big, obvious splits.** On the overlapping data it said 2 in 84 of the 100 draws. That isn't silly, since the points do fall into a left half and a right half, but it isn't the five groups that made them.
+
+**The gap statistic depends on how you read it.** The usual rule takes the first k that's about as good as the next one. On the overlapping data the curve usually goes flat around k = 2, so the rule stops and never sees the jump at 5. The highest point of the curve was at 5 every single time.
+
+**The highest point has its own problem.** With no groups, the curve is flat, and its highest point is luck. So look at the whole curve. If it hardly rises above where it started, there may be nothing to find. Here it rose by 0.13 at most with no groups, and by between 0.08 and 0.41 with five. Those ranges touch, so a small rise can't settle it.
+
+## In code
+
+scikit-learn has the first two scores built in:
+
+```python
+from sklearn.cluster import KMeans
+from sklearn.metrics import calinski_harabasz_score, silhouette_score
+
+for k in range(2, 11):
+    labels = KMeans(k, n_init=10, random_state=0).fit_predict(X)
+    print(k, round(silhouette_score(X, labels), 2), round(calinski_harabasz_score(X, labels)))
+```
+
+It has no gap statistic, but it takes about ten lines to write. There's one in [the notebook](https://github.com/rogersonyango/ml-sketchbook/blob/main/notebooks/insights/elbow_method.ipynb).
+
+Two things to do first: put your features on the same scale if they're in different units, and set `n_init` to 10 or so. A single unlucky run can put a bump in the curve that has nothing to do with k.
+
+## When no number is right
+
+Sometimes the scores disagree because your data doesn't have one true number of groups. Customers don't come in exactly five kinds. Then the better question is what the clusters are for. If a team can only run three campaigns, three clusters is a good answer, and no score will tell you that.
+
+And if K-means keeps cutting your data in odd places, k may not be the problem. It looks for round groups of a similar size. [The K-means sketch](/sketches/k-means) has a "Stretched clusters" button that shows what happens when they aren't.
+
+## What this test doesn't show
+
+These groups were round, equally big and in two dimensions, which suits all of these methods. The data with no groups was spread evenly over a rectangle, which is exactly what the gap statistic compares against, so it had an easy exam. Schubert's tests were harder, and it did worse there. Treat the table as a comparison on friendly data, not as a promise.

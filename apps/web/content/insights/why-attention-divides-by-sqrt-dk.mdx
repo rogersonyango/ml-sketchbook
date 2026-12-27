@@ -1,0 +1,87 @@
+import { SoftmaxScaling } from "@/components/insights/SoftmaxScaling";
+import { Table } from "@/components/insights/Table";
+
+{/* DRAFT. Leave draft: true in lib/insights.ts until you're happy with it. */}
+
+**The short answer:** the more numbers a query and a key have, the bigger their dot product tends to get. Big scores make softmax give almost all its weight to a single word, and then it nearly stops learning. Dividing by √dₖ brings the scores back to the same size, however many numbers there are.
+
+Here's the formula it comes from:
+
+<Formula note="Q holds the queries, K the keys and V the values. dₖ is how many numbers each query and key has.">Attention(Q, K, V) = softmax(Q Kᵀ / √dₖ) V</Formula>
+
+The rest of this post shows each step of that answer, starting with a slider.
+
+## See it happen
+
+<SoftmaxScaling />
+
+Drag the slider to the right. Without scaling, one key soon takes almost everything. Divided by √dₖ, the weights change but stay spread out. Divided by dₖ, they flatten until every key looks the same.
+
+## Why the scores grow
+
+A <Term id="dot-product">dot product</Term> multiplies two lists of numbers pair by pair and adds up the results. More pairs means more things to add.
+
+Suppose every number in the query and the key is random, with an average of 0 and a variance of 1. Each product then also averages 0 with a variance of 1. When you add independent things, their variances add too, so a sum of dₖ products has a variance of dₖ. The typical size of a score is the square root of that: √dₖ.
+
+With 64 numbers, a typical score is about 8. With 1,024, it's about 32. The average is still 0, so the scores aren't drifting upwards. They're spreading further apart.
+
+## What big scores do to softmax
+
+<Term id="softmax">Softmax</Term> turns scores into weights by raising e to each one, so what matters is the difference between them. A lead of 1 makes a weight about 2.7 times bigger. A lead of 8 makes it nearly 3,000 times bigger.
+
+This table averages 10,000 random draws, each with one query and eight keys. An even split would give each key 12.5%.
+
+<Table
+  head={["dₖ", "Top weight, no scaling", "Divided by √dₖ", "Divided by dₖ"]}
+  rows={[
+    ["4", "53%", "35%", "23%"],
+    ["16", "75%", "36%", "17%"],
+    ["64", "88%", "36%", "15%"],
+    ["256", "94%", "36%", "14%"],
+    ["1,024", "97%", "36%", "13%"],
+  ]}
+  caption="The average weight of the winning key. These vectors are random, so no key deserves to win by much."
+/>
+
+The original Transformer used dₖ = 64. At that size, without scaling, the winner took more than 99% of the weight in 38% of the draws. With scaling, that never happened.
+
+## Why that stops it learning
+
+A model learns by nudging its scores and seeing what changes. If a weight is w, nudging its own score moves it at the rate w(1 − w). That's largest when w is a half, and almost nothing when w is close to 0 or 1.
+
+So once softmax is sure, a small nudge does nothing. At dₖ = 64, the typical value of w(1 − w) for the top weight falls from 0.22 with scaling to 0.03 without it. At 1,024 it falls to less than a millionth.
+
+This is the reason given in [Attention Is All You Need](https://arxiv.org/abs/1706.03762), the paper that introduced the Transformer. The authors only say they *suspect* it's what goes wrong, and a footnote gives the variance argument above.
+
+## Why the square root, and not just dₖ?
+
+Because the typical size of a score is √dₖ, and dividing something by its typical size gives you 1.
+
+Dividing by dₖ goes too far. At dₖ = 64, it shrinks a typical score to about an eighth. The scores end up so close together that a good match and a bad one get nearly the same weight, which is the last column of the table. It gets worse as dₖ grows. Only the square root cancels the growth exactly.
+
+## Does it still hold in a trained model?
+
+Not exactly. The argument assumes the numbers are random with a variance of 1, which is roughly how a network starts out. Training changes that. If the queries and keys both become twice as large, their scores become four times as large, and √dₖ doesn't know about it. In the same test at dₖ = 64, the average top weight goes from 36% to 76%.
+
+That isn't necessarily a problem. A trained model should be able to look hard at one word when it needs to. The scaling is there so it doesn't *start* that way, before it has learned what to look at.
+
+<TryIt>open [the attention sketch](/sketches/attention) and press "Too sharp". It stretches the queries, so you can watch the scores grow and one word take over.</TryIt>
+
+## In code
+
+It's one division:
+
+```python
+import numpy as np
+
+def attention(Q, K, V):
+    scores = Q @ K.T / np.sqrt(K.shape[-1])       # the scaling
+    scores -= scores.max(axis=-1, keepdims=True)  # avoids overflow
+    weights = np.exp(scores)
+    weights /= weights.sum(axis=-1, keepdims=True)
+    return weights @ V
+```
+
+Those two steps are easy to mix up. Subtracting the largest score doesn't change the weights at all. It only stops the computer from overflowing. Dividing by √dₖ does change them, and that's the point.
+
+Every number here comes from [this notebook](https://github.com/rogersonyango/ml-sketchbook/blob/main/notebooks/insights/attention_scaling.ipynb), so you can run it again or try other sizes.
