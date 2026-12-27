@@ -1,9 +1,44 @@
-# ML Sketchbook
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
+    <img src="docs/images/logo-light.svg" alt="ML Sketchbook" height="77">
+  </picture>
+</h1>
 
 **Don't just learn. Experiment.**
 
 Interactive machine learning sketches. Each algorithm is a figure you can push around: drag the points, change the learning rate, step forward and back. The from-scratch code runs beside it, with the line doing the work lit up, and a NumPy notebook makes the same runs so you can check the maths yourself.
 
+![Gradient descent zig-zags down to the minimum. Then the step size is set too big, and every step overshoots further than the last.](docs/images/gradient-descent.gif)
+
+## The sketches
+
+<table>
+  <tr>
+    <td width="300"><img src="docs/images/gradient-descent.png" alt="A path zig-zagging down a valley to its lowest point" width="280"></td>
+    <td><strong>01 · Gradient descent</strong><br>Walk down a valley, then push the step size until it breaks.<br><br><a href="notebooks/01_gradient_descent.ipynb">Notebook</a> · <a href="packages/core/src/gradient-descent.ts">TypeScript</a></td>
+  </tr>
+  <tr>
+    <td width="300"><img src="docs/images/k-means.png" alt="Three clusters of points, each shaded with its own region" width="280"></td>
+    <td><strong>02 · K-means</strong><br>Drag the centres and watch them settle, or get stuck.<br><br><a href="notebooks/02_kmeans.ipynb">Notebook</a> · <a href="packages/core/src/kmeans.ts">TypeScript</a></td>
+  </tr>
+  <tr>
+    <td width="300"><img src="docs/images/pca.png" alt="A tilted cloud of points with a line along its long axis" width="280"></td>
+    <td><strong>03 · PCA</strong><br>Watch a direction swing round to the long axis of the data.<br><br><a href="notebooks/03_pca.ipynb">Notebook</a> · <a href="packages/core/src/pca.ts">TypeScript</a></td>
+  </tr>
+  <tr>
+    <td width="300"><img src="docs/images/decision-trees.png" alt="Two classes of points, divided into rectangular regions" width="280"></td>
+    <td><strong>04 · Decision trees</strong><br>Grow a tree a question at a time, then watch it overfit.<br><br><a href="notebooks/04_decision_trees.ipynb">Notebook</a> · <a href="packages/core/src/decision-tree.ts">TypeScript</a></td>
+  </tr>
+  <tr>
+    <td width="300"><img src="docs/images/attention.png" alt="Words drawn as arrows, with the query for “cat” pointing closest to “sat”" width="280"></td>
+    <td><strong>05 · Attention</strong><br>See where each word looks, and why transformers need positions.<br><br><a href="notebooks/05_attention.ipynb">Notebook</a> · <a href="packages/core/src/attention.ts">TypeScript</a></td>
+  </tr>
+</table>
+
+Each one comes with a short lesson: the intuition, the maths, a walk through the code and a quiz. Three paths run through them, depending on what you're after:
+
+![The route map: Foundations stops at all five sketches, Finding structure at K-means and PCA, and Towards transformers at gradient descent and attention.](docs/images/paths.png)
 
 ## Project layout
 
@@ -18,6 +53,7 @@ packages/core/     The algorithms, in TypeScript, as step generators
   test/            unit tests + parity tests against the notebooks
 notebooks/         NumPy implementations, one per sketch
 fixtures/          Runs exported by the notebooks, read by the parity tests
+docs/images/       The logo and pictures in this README
 ```
 
 ## Running it
@@ -39,13 +75,6 @@ pip install -r notebooks/requirements.txt
 npm run fixtures
 npm test
 ```
-
-## Deploying
-
-The site is a standard Next.js app: on Vercel, import the repository and set the root directory to `apps/web`.
-
-- **Social cards and SEO.** Every page gets a canonical link and a share card, and `/sitemap.xml` and `/robots.txt` are generated. They use `SITE_URL`, which on Vercel defaults to the project's production domain.
-- **Visit counts.** Turn on Web Analytics in the Vercel project. It counts page views without cookies, and only loads on Vercel.
 
 ## How a sketch is built
 
