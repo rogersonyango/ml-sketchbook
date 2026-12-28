@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { THEME_KEY, type Theme } from "@/lib/theme";
+
+const CHANGE = "ml-sketchbook:theme-change";
 
 function current(): Theme {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
@@ -10,23 +12,23 @@ function current(): Theme {
 function apply(theme: Theme) {
   if (theme === "light") document.documentElement.dataset.theme = "light";
   else delete document.documentElement.dataset.theme;
+  window.dispatchEvent(new Event(CHANGE));
+}
+
+function subscribe(onChange: () => void) {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === THEME_KEY) apply(e.newValue === "light" ? "light" : "dark");
+  };
+  window.addEventListener(CHANGE, onChange);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    window.removeEventListener(CHANGE, onChange);
+    window.removeEventListener("storage", onStorage);
+  };
 }
 
 export function ThemeToggle({ withLabel = false }: { withLabel?: boolean }) {
-  const [theme, setTheme] = useState<Theme | null>(null);
-
-  useEffect(() => {
-    setTheme(current());
-    const onStorage = (e: StorageEvent) => {
-      if (e.key !== THEME_KEY) return;
-      const t: Theme = e.newValue === "light" ? "light" : "dark";
-      apply(t);
-      setTheme(t);
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
-
+  const theme = useSyncExternalStore<Theme | null>(subscribe, current, () => null);
   const next: Theme = theme === "light" ? "dark" : "light";
   const label = `Switch to ${next} mode`;
 
@@ -37,7 +39,6 @@ export function ThemeToggle({ withLabel = false }: { withLabel?: boolean }) {
       title={label}
       onClick={() => {
         apply(next);
-        setTheme(next);
         try {
           window.localStorage.setItem(THEME_KEY, next);
         } catch {

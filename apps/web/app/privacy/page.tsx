@@ -27,8 +27,13 @@ export default function PrivacyPage() {
           <h2 className={h2}>With an account</h2>
           <p className={p}>
             When you sign in with GitHub or Google, we store the name, email address and profile picture they share, and your
-            progress, so it can follow you between devices. A cookie keeps you signed in. We don&apos;t ask for access to
-            anything else in your GitHub or Google account.
+            progress, so it can follow you between devices. We don&apos;t ask for access to anything else in your GitHub or
+            Google account.
+          </p>
+          <p className={p}>
+            A cookie keeps you signed in. For each sign-in we also keep your IP address, your browser&apos;s name and version,
+            and the access key GitHub or Google gives us, which is encrypted. The site doesn&apos;t use that key for anything
+            after you&apos;ve signed in.
           </p>
           <p className={p}>
             You can delete your account at any time from the progress page. That removes your account and all your saved

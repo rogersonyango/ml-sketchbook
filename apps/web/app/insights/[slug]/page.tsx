@@ -12,15 +12,17 @@ export function generateStaticParams() {
   return publishedPosts().map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const post = getPost(params.slug);
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const post = getPost((await params).slug);
   return post
     ? pageMetadata({ path: `/insights/${post.slug}`, title: post.searchTitle ?? post.title, description: post.summary, type: "article", index: !post.draft })
     : {};
 }
 
-export default async function PostPage({ params }: { params: { slug: string } }) {
-  const post = getPost(params.slug);
+export default async function PostPage({ params }: Props) {
+  const post = getPost((await params).slug);
   if (!post) notFound();
   const { default: Body } = await post.load();
   return (

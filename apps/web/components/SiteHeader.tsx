@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Logo } from "./Logo";
 import { SearchBox } from "./SearchBox";
 import { AccountButton } from "./AccountButton";
@@ -15,9 +15,9 @@ function isActive(pathname: string, href: string) {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => setMenuOpen(false), [pathname]);
+  // Remembers the page the menu was opened on, so it closes when the page changes.
+  const [menuPage, setMenuPage] = useState<string | null>(null);
+  const menuOpen = menuPage === pathname;
 
   return (
     <header className="relative z-40 border-b border-rule bg-ink/90 backdrop-blur">
@@ -51,7 +51,7 @@ export function SiteHeader() {
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMenuOpen((o) => !o)}
+          onClick={() => setMenuPage(menuOpen ? null : pathname)}
         >
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
             {menuOpen ? (
@@ -65,7 +65,7 @@ export function SiteHeader() {
 
       {menuOpen && (
         <div id="mobile-menu" className="border-t border-rule px-6 pb-5 pt-3 lg:hidden">
-          <SearchBox className="mb-3" onNavigate={() => setMenuOpen(false)} />
+          <SearchBox className="mb-3" onNavigate={() => setMenuPage(null)} />
           <nav aria-label="Main" className="flex flex-col">
             {nav.map((item) => (
               <Link

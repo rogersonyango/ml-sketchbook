@@ -17,5 +17,10 @@
   },
   "engines": {
     "node": "^20.19 || ^22.12 || >=24"
+  },
+  "overrides": {
+    "mysql2": "^3.27.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
   }
 }

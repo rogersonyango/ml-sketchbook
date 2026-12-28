@@ -12,11 +12,15 @@ interface PlayerOptions {
 
 export function usePlayer(length: number, { interval = 260, loop = false, autoplay = false, runKey }: PlayerOptions = {}) {
   const last = Math.max(0, length - 1);
-  const [index, setIndex] = useState(autoplay ? 0 : last);
+  const [position, setIndex] = useState(autoplay ? 0 : last);
+  // The run can get shorter while it plays (e.g. it now diverges sooner).
+  const index = Math.min(position, last);
   const [playing, setPlaying] = useState(autoplay);
   const replay = useRef(false);
   const lastRef = useRef(last);
-  lastRef.current = last;
+  useEffect(() => {
+    lastRef.current = last;
+  }, [last]);
 
   const mounted = useRef(false);
   useEffect(() => {
@@ -34,11 +38,6 @@ export function usePlayer(length: number, { interval = 260, loop = false, autopl
       setIndex(lastRef.current);
     }
   }, [runKey]);
-
-  // Keep the index valid when the run gets shorter (e.g. it now diverges sooner).
-  useEffect(() => {
-    setIndex((i) => Math.min(i, last));
-  }, [last]);
 
   useEffect(() => {
     if (!playing) return;

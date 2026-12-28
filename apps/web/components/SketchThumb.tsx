@@ -121,7 +121,7 @@ function Attention({ c }: { c: ThumbPalette }) {
   );
 }
 
-const pictures: Record<string, (props: { c: ThumbPalette }) => JSX.Element> = {
+const pictures: Record<string, (props: { c: ThumbPalette }) => React.JSX.Element> = {
   "gradient-descent": Descent,
   "k-means": KMeans,
   pca: PCA,

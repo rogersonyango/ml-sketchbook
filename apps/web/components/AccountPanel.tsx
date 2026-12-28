@@ -67,6 +67,8 @@ function SignedIn({ name, email }: { name: string; email: string }) {
       return;
     }
     progress.replaceLocal(emptyProgress);
+    // A full reload, so nothing from the deleted account stays in memory.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign("/");
   };
 

@@ -15,7 +15,8 @@ export const auth = betterAuth({
       : {}),
   },
   // Someone who signs in with GitHub one day and Google the next (same email) gets one account.
-  account: { accountLinking: { enabled: true, trustedProviders: ["github", "google"] } },
+  // Don't add trustedProviders: it skips the check that the email is verified, which would let accounts be taken over.
+  account: { accountLinking: { enabled: true }, encryptOAuthTokens: true },
   user: { deleteUser: { enabled: true } },
   plugins: [nextCookies()],
 });

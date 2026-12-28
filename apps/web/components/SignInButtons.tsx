@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { authClient } from "@/lib/auth-client";
 import type { ProviderId } from "@/lib/server/env";
 
@@ -26,17 +26,22 @@ function Icon({ provider }: { provider: ProviderId }) {
 
 // Same-site paths only, so a link can't send people elsewhere after signing in.
 function safeNext(): string {
-  const next = new URLSearchParams(window.location.search).get("next");
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/progress";
+  const { origin, search } = window.location;
+  const next = new URL(new URLSearchParams(search).get("next") ?? "/progress", origin);
+  return next.origin === origin ? next.pathname + next.search + next.hash : "/progress";
 }
+
+const noSubscription = () => () => {};
 
 export function SignInButtons({ providers }: { providers: ProviderId[] }) {
   const [busy, setBusy] = useState<ProviderId | null>(null);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    setError(new URLSearchParams(window.location.search).has("error"));
-  }, []);
+  const [failed, setFailed] = useState<boolean | null>(null);
+  const sentBackWithError = useSyncExternalStore(
+    noSubscription,
+    () => new URLSearchParams(window.location.search).has("error"),
+    () => false,
+  );
+  const error = failed ?? sentBackWithError;
 
   return (
     <div className="flex flex-col gap-3">
@@ -52,14 +57,14 @@ export function SignInButtons({ providers }: { providers: ProviderId[] }) {
           disabled={busy !== null}
           onClick={async () => {
             setBusy(p);
-            setError(false);
+            setFailed(false);
             const { error: err } = await authClient.signIn.social({
               provider: p,
               callbackURL: safeNext(),
               errorCallbackURL: "/sign-in?error=1",
             });
             if (err) {
-              setError(true);
+              setFailed(true);
               setBusy(null);
             }
           }}
