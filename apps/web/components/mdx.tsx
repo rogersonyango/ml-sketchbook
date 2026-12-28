@@ -26,10 +26,10 @@ export function Formula({ children, note }: { children: React.ReactNode; note?: 
 
 export function TryIt({ children }: { children: React.ReactNode }) {
   return (
-    <aside className="my-6 rounded-r-[10px] border-l-2 border-warn bg-well px-[18px] py-4 text-[15px] leading-[1.6] text-body">
+    <div className="my-6 rounded-r-[10px] border-l-2 border-warn bg-well px-[18px] py-4 text-[15px] leading-[1.6] text-body">
       <strong className="text-paper">Try it: </strong>
       {children}
-    </aside>
+    </div>
   );
 }
 

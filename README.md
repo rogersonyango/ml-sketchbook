@@ -43,7 +43,7 @@ Each one comes with a short lesson: the intuition, the maths, a walk through the
 ## Project layout
 
 ```
-apps/web/          Next.js 14 site (App Router, Tailwind, MDX)
+apps/web/          Next.js 16 site (App Router, Tailwind, MDX)
   app/             pages: home, sketches, paths, glossary, insights, resources, progress
   content/         lesson tabs (lessons/<sketch>/*.mdx) and Insights posts (insights/*.mdx)
   lib/             sketch, path, glossary and quiz data, the progress store, and server code (auth, database)

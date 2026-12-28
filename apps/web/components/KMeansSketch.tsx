@@ -122,7 +122,7 @@ export function KMeansSketch() {
         </div>
       </div>
 
-      <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
+      <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
         <div className="flex flex-col gap-3.5 rounded-xl border border-rule bg-ink p-[18px]">
           <fieldset className="m-0 flex gap-2 border-0 p-0">
             <legend className="mb-2 font-mono text-[13px] text-body">data</legend>
@@ -204,7 +204,7 @@ export function KMeansSketch() {
         </div>
 
         <CodeListing lines={KMEANS_LISTING} active={event.line} note={describe(event)} />
-      </aside>
+      </div>
     </div>
   );
 }

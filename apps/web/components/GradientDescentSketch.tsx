@@ -124,7 +124,7 @@ export function GradientDescentSketch() {
         </div>
       </div>
 
-      <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
+      <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
         <div className="flex flex-col gap-3.5 rounded-xl border border-rule bg-ink p-[18px]">
           <label htmlFor="eta" className="flex justify-between font-mono text-[13px] text-body">
             <span>learning rate η</span>
@@ -184,7 +184,7 @@ export function GradientDescentSketch() {
         </div>
 
         <CodeListing lines={DESCEND_LISTING} active={event.line} note={describe(event)} warn={event.phase === "diverged"} />
-      </aside>
+      </div>
     </div>
   );
 }

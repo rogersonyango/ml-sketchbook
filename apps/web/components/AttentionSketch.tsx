@@ -160,7 +160,7 @@ export function AttentionSketch() {
         </div>
       </div>
 
-      <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
+      <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
         <div className="flex flex-col gap-3.5 rounded-xl border border-rule bg-ink p-[18px]">
           <label htmlFor="wq-angle" className="flex justify-between font-mono text-[13px] text-body">
             <span>W_q rotation</span>
@@ -248,7 +248,7 @@ export function AttentionSketch() {
         </div>
 
         <CodeListing lines={ATTENTION_LISTING} active={event.line} note={describe(event.phase, run, tokens, focus)} />
-      </aside>
+      </div>
     </div>
   );
 }

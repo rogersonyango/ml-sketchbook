@@ -58,7 +58,7 @@ export function KMeansFigure({ points, events, index, init, onMoveStart, ariaLab
       ref={svgRef}
       viewBox={`0 0 ${W} ${H}`}
       className={`block h-auto w-full select-none ${onMoveStart ? "touch-none" : ""} ${dragging !== null ? "cursor-grabbing" : ""}`}
-      role="img"
+      role={onMoveStart ? "group" : "img"}
       aria-label={ariaLabel}
       onPointerMove={(e) => {
         if (dragging === null || !onMoveStart) return;

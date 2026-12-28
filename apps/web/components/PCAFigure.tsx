@@ -60,7 +60,7 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
       ref={svgRef}
       viewBox={`0 0 ${W} ${H}`}
       className={`block h-auto w-full select-none touch-none ${drag ? "cursor-grabbing" : ""}`}
-      role="img"
+      role="group"
       aria-label={ariaLabel}
       onPointerMove={(e) => {
         if (!drag) return;

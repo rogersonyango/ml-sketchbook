@@ -48,7 +48,7 @@
   --trace: 142 142 137;
   --paper: 20 20 22;
   --body: 58 59 63;
-  --muted: 101 102 107;
+  --muted: 96 97 102;
   --lime: 20 20 22;
   --blue: 62 110 155;
   --warn: 180 71 26;
@@ -98,6 +98,12 @@ input[type="range"] {
 :focus-visible {
   outline: 2px solid rgb(var(--lime));
   outline-offset: 2px;
+}
+
+p a.text-lime {
+  text-decoration-line: underline;
+  text-decoration-color: rgb(var(--lime) / 0.5);
+  text-underline-offset: 4px;
 }
 
 /* In light mode these links are the same colour as the text, so they need an underline. */

@@ -193,7 +193,9 @@ export function AttentionMatrix({ tokens, run, phase, focus, onFocus }: MatrixPr
       </caption>
       <thead>
         <tr>
-          <th className="w-[58px]" aria-label="query word" />
+          <th scope="col" className="w-[58px]">
+            <span className="sr-only">Query word</span>
+          </th>
           {tokens.map((t, j) => (
             <th key={j} scope="col" className="truncate pb-1 font-normal text-body">
               {t}
@@ -222,7 +224,9 @@ export function AttentionMatrix({ tokens, run, phase, focus, onFocus }: MatrixPr
               {row.map((s, j) => {
                 const masked = s === -Infinity && showMask;
                 const w = run.A[i][j];
-                const shade = showWeights ? w : showScores && s !== -Infinity ? (hi > lo ? (s - lo) / (hi - lo) : 0.5) * 0.6 : 0;
+                const strength = showWeights ? w : showScores && s !== -Infinity ? (hi > lo ? (s - lo) / (hi - lo) : 0.5) * 0.4 : 0;
+                // Skips the middle shades, where neither dark nor light text is readable.
+                const shade = showWeights && strength > 0.35 ? Math.max(strength, 0.6) : strength;
                 return (
                   <td
                     key={j}
@@ -233,7 +237,7 @@ export function AttentionMatrix({ tokens, run, phase, focus, onFocus }: MatrixPr
                         : showWeights
                           ? `rgb(var(--lime) / ${shade})`
                           : `rgb(var(--blue) / ${shade})`,
-                      color: shade > 0.45 ? "rgb(var(--on-accent))" : "rgb(var(--body))",
+                      color: shade >= 0.6 ? "rgb(var(--on-accent))" : "rgb(var(--paper))",
                     }}
                   >
                     {masked ? "" : showWeights ? Math.round(w * 100) : showScores && s !== -Infinity ? s.toFixed(1) : "·"}

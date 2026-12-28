@@ -164,9 +164,9 @@ export function TreeDiagram({ nodes, current, highlight, onHighlight }: DiagramP
           <g
             key={n.id}
             tabIndex={0}
-            role="button"
+            role="img"
             aria-label={label}
-            className="cursor-pointer outline-none"
+            className="outline-none"
             onMouseEnter={() => onHighlight(n.id)}
             onMouseLeave={() => onHighlight(null)}
             onFocus={() => onHighlight(n.id)}

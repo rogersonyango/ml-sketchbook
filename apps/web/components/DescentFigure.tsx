@@ -56,7 +56,7 @@ export function DescentFigure({ objective, events, index, eta, onMoveStart, labe
       ref={svgRef}
       viewBox={`0 0 ${W} ${H}`}
       className={`block h-auto w-full select-none touch-none ${dragging ? "cursor-grabbing" : ""}`}
-      role="img"
+      role={onMoveStart ? "group" : "img"}
       aria-label={ariaLabel}
       onPointerMove={(e) => {
         if (!dragging || !onMoveStart) return;
