@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-**Don't just learn. Experiment.**
+**Don't just learn. Experiment.** Try it at **[mlsketchbook.com](https://mlsketchbook.com)**.
 
 Interactive machine learning sketches. Each algorithm is a figure you can push around: drag the points, change the learning rate, step forward and back. The from-scratch code runs beside it, with the line doing the work lit up, and a NumPy notebook makes the same runs so you can check the maths yourself.
 

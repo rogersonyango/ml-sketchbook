@@ -41,7 +41,6 @@ const posts: Post[] = [
   {
     slug: "which-algorithms-need-feature-scaling",
     title: "Which ML algorithms need feature scaling?",
-    searchTitle: "Which ML algorithms need feature scaling? A tested list",
     date: "2026-12-28",
     summary: "k-NN, SVM, K-means and PCA do. Trees don't. Each one tested with and without scaling, with pictures of what changes.",
     draft: false,
