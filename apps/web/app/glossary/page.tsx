@@ -33,9 +33,9 @@ export default function GlossaryPage() {
               <div
                 key={t.id}
                 id={t.id}
-                className="scroll-mt-24 border-t border-rule py-5 target:rounded-lg target:border-transparent target:bg-well target:px-5"
+                className="border-t border-rule py-5 target:rounded-lg target:border-transparent target:bg-well target:px-5"
               >
-                {firstOfLetter && <span id={`letter-${letter}`} className="block scroll-mt-24" aria-hidden="true" />}
+                {firstOfLetter && <span id={`letter-${letter}`} className="block" aria-hidden="true" />}
                 <dt className="font-display text-[19px] font-semibold text-paper">{t.term}</dt>
                 <dd className="m-0 mt-1.5 text-[16px] leading-[1.65] text-body">{t.definition}</dd>
                 <dd className="m-0 mt-2 flex flex-wrap gap-x-3 text-[13px]">

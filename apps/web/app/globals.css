@@ -67,6 +67,11 @@
   --teal: 47 143 120;
 }
 
+/* Keeps jump links and focused controls clear of the sticky header. */
+html {
+  scroll-padding-top: 6rem;
+}
+
 body {
   @apply bg-ink text-paper font-sans antialiased;
 }

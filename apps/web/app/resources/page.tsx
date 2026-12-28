@@ -56,7 +56,7 @@ export default function ResourcesPage() {
     <>
       <PageHeader title="Resources" lede="The notebook behind every sketch, the glossary, and where to read next." />
       <Container className="pb-24 pt-12">
-        <section id="notebooks" className="scroll-mt-24">
+        <section id="notebooks">
           <h2 className={h2}>Notebooks</h2>
           <p className="mb-6 mt-0 max-w-[680px] text-[16px] leading-[1.6] text-body">
             Every sketch has a NumPy notebook that builds the same algorithm from scratch. Open one in Colab to run it in your
@@ -100,7 +100,7 @@ export default function ResourcesPage() {
           </p>
         </section>
 
-        <section id="reading" className="scroll-mt-24 pt-16">
+        <section id="reading" className="pt-16">
           <h2 className={h2}>Further reading</h2>
           <ul className="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-2">
             {reading.map((r) => (

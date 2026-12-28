@@ -12,7 +12,7 @@ export function PathList() {
       {paths.map((path) => {
         const done = doneCount(p, path.stops);
         return (
-          <section key={path.id} id={path.id} className="scroll-mt-24 rounded-2xl border border-rule p-6" aria-labelledby={`${path.id}-title`}>
+          <section key={path.id} id={path.id} className="rounded-2xl border border-rule p-6" aria-labelledby={`${path.id}-title`}>
             <span className="mb-3 block h-1.5 w-8 rounded-full" style={{ background: path.colour }} aria-hidden="true" />
             <h2 id={`${path.id}-title`} className="m-0 font-display text-[22px] font-semibold">
               {path.name}

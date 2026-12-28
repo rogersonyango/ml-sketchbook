@@ -20,7 +20,7 @@ export function SiteHeader() {
   const menuOpen = menuPage === pathname;
 
   return (
-    <header className="relative z-40 border-b border-rule bg-ink/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-rule bg-ink/90 backdrop-blur">
       <div className="mx-auto flex max-w-[1240px] items-center gap-6 px-6 py-4 sm:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-paper hover:text-paper">
           <Logo size={26} className="text-[18px]" />
@@ -64,7 +64,10 @@ export function SiteHeader() {
       </div>
 
       {menuOpen && (
-        <div id="mobile-menu" className="border-t border-rule px-6 pb-5 pt-3 lg:hidden">
+        <div
+          id="mobile-menu"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain border-y border-rule bg-ink px-6 pb-5 pt-3 lg:hidden"
+        >
           <SearchBox className="mb-3" onNavigate={() => setMenuPage(null)} />
           <nav aria-label="Main" className="flex flex-col">
             {nav.map((item) => (
