@@ -59,11 +59,6 @@ describe("attention pieces", () => {
   });
 });
 
-/**
- * The NumPy notebook (notebooks/05_attention.ipynb) writes every input and
- * intermediate result. Recompute each case here and compare scores, weights
- * and outputs entry by entry.
- */
 describe("attention parity with the NumPy notebook", () => {
   const close = (a: number, b: number) => expect(Math.abs(a - b)).toBeLessThan(1e-12);
   for (const c of fixtures.cases) {

@@ -1,11 +1,8 @@
-/** Glossary entries. Lessons link terms with <Term id="...">; the glossary page lists them all. */
 export interface GlossaryEntry {
   id: string;
   term: string;
-  /** How the term reads mid-sentence, when that isn't just the term with a lower-case first letter. */
   inline?: string;
   definition: string;
-  /** Sketch slugs where the term matters most. */
   sketches: string[];
 }
 
@@ -177,7 +174,6 @@ export const glossary: GlossaryEntry[] = [
   },
 ];
 
-/** The term as it reads in the middle of a sentence. */
 export function inlineTerm(t: GlossaryEntry): string {
   if (t.inline) return t.inline;
   const second = t.term[1] ?? "";

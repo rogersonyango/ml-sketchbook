@@ -1,8 +1,6 @@
 import { SoftmaxScaling } from "@/components/insights/SoftmaxScaling";
 import { Table } from "@/components/insights/Table";
 
-{/* DRAFT. Leave draft: true in lib/insights.ts until you're happy with it. */}
-
 **The short answer:** the more numbers a query and a key have, the bigger their dot product tends to get. Big scores make softmax give almost all its weight to a single word, and then it nearly stops learning. Dividing by √dₖ brings the scores back to the same size, however many numbers there are.
 
 Here's the formula it comes from:

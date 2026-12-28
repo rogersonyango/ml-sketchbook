@@ -9,7 +9,6 @@ import { fmt } from "@/lib/format";
 const ETA = 0.1;
 const STEPS = 40;
 
-/** The homepage figure: plays on a loop, and the start point can still be dragged. */
 export function HeroFigure() {
   const [theta0, setTheta0] = useState<Vec2>([-2.5, 0.9]);
   const events = useMemo(() => descentEvents(narrowValley, theta0, { eta: ETA, steps: STEPS }), [theta0]);

@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { search } from "@/lib/search";
 
-/** Site search over sketches, glossary terms, paths and pages. Press "/" to focus it. */
 export function SearchBox({ className = "", onNavigate }: { className?: string; onNavigate?: () => void }) {
   const router = useRouter();
   const [query, setQuery] = useState("");

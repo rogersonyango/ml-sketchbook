@@ -32,7 +32,6 @@ export const searchIndex: SearchItem[] = [
   ...pages,
 ];
 
-/** Title matches first, then matches anywhere in the text. */
 export function search(query: string, limit = 8): SearchItem[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];

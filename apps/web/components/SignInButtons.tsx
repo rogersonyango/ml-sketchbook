@@ -24,7 +24,7 @@ function Icon({ provider }: { provider: ProviderId }) {
   );
 }
 
-/** Only same-site paths are allowed as the place to land after signing in. */
+// Same-site paths only, so a link can't send people elsewhere after signing in.
 function safeNext(): string {
   const next = new URLSearchParams(window.location.search).get("next");
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/progress";

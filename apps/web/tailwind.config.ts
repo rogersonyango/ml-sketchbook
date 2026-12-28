@@ -1,14 +1,6 @@
 import type { Config } from "tailwindcss";
 
-/**
- * Brand tokens, as CSS variables so the light theme can swap them (values in app/globals.css).
- * Colour has a job here:
- *   lime  = the active thing (current θ, the path, the line of code running)
- *   blue  = the landscape and things you can drag
- *   warn  = divergence and "you broke it"
- *   mark  = the highlighter (light theme): the running line, the open tab
- * In light mode "lime" becomes ink: lime itself survives only as the highlighter.
- */
+// Values live in app/globals.css, so the light theme can swap them. In light mode, lime becomes ink.
 const config: Config = {
   content: ["./app/**/*.{ts,tsx,mdx}", "./components/**/*.{ts,tsx}", "./content/**/*.{ts,tsx,mdx}", "./mdx-components.tsx"],
   theme: {
@@ -31,7 +23,6 @@ const config: Config = {
         figbg: "rgb(var(--figbg) / <alpha-value>)",
         pink: "rgb(var(--pink) / <alpha-value>)",
         mark: "rgb(var(--mark) / <alpha-value>)",
-        /** The highlighter: a faint lime wash in dark mode, a marker-pen stroke in light. */
         markbg: "rgb(var(--mark) / var(--mark-a))",
       },
       fontFamily: {

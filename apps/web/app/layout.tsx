@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SiteFooter />
         {accounts.enabled && <ProgressSync />}
-        {/* Page-view counts. The script is served by Vercel, so it only loads on a Vercel deployment. */}
+        {/* The script is served by Vercel, so it only loads there. */}
         {process.env.VERCEL === "1" && <Analytics />}
         </AccountsProvider>
       </body>

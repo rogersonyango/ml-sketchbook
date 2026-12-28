@@ -1,16 +1,7 @@
-/**
- * The ML mark: a finished M beside an L that's still being drawn. The inked part of the L
- * runs from its foot up to the pen point; the rest of the stem is a trace.
- *
- * There are three drawings, because fine detail blurs when it's small:
- *  - large (64 px and up): guide lines and a dotted trace
- *  - standard (24 to 63 px): heavier strokes, no guides, a solid grey trace
- *  - small (under 24 px): square ends and no pen point, in app/icon.svg only
- */
+// There are three drawings, because fine detail blurs when it's small. The smallest is app/icon.svg.
 export type LogoPalette = {
   letter: string;
   inked: string;
-  /** The centre of the pen point. The same as `inked` on dark; lime on light. */
   pen: string;
   trace: string;
   guide: string;
@@ -24,7 +15,6 @@ const themed: LogoPalette = {
   guide: "rgb(var(--construct))",
 };
 
-/** Fixed colours, for images that can't read the site's CSS variables. */
 export const darkLogoPalette: LogoPalette = {
   letter: "#ECEAE4",
   inked: "#C3EE4F",
@@ -33,10 +23,7 @@ export const darkLogoPalette: LogoPalette = {
   guide: "#4A4C50",
 };
 
-/**
- * The SVG itself. The social-card renderer can't call components inside an SVG,
- * so this is a plain function that both the site and the cards call.
- */
+// A plain function, because the social-card renderer can't call components inside an SVG.
 export function logoSvg(size: number, c: LogoPalette = themed, large = size >= 64) {
   const line = { fill: "none", strokeWidth: large ? 4 : 4.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
@@ -67,7 +54,6 @@ export function logoSvg(size: number, c: LogoPalette = themed, large = size >= 6
   );
 }
 
-/** The mark with the name beside it. The mark already spells "ML", so only screen readers get those letters as text. */
 export function Logo({ size, className }: { size: number; className: string }) {
   return (
     <>

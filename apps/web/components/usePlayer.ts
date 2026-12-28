@@ -6,15 +6,10 @@ interface PlayerOptions {
   interval?: number;
   loop?: boolean;
   autoplay?: boolean;
-  /**
-   * Changes whenever the run itself changes (new η, new start, new preset).
-   * The player then jumps to the end, so you see the whole new path at once,
-   * unless `replayNext()` was called first, in which case it plays from 0.
-   */
+  // When this changes, the player jumps to the end, unless replayNext() was called first.
   runKey?: string;
 }
 
-/** Steps an index through `length` frames, like a video scrubber. */
 export function usePlayer(length: number, { interval = 260, loop = false, autoplay = false, runKey }: PlayerOptions = {}) {
   const last = Math.max(0, length - 1);
   const [index, setIndex] = useState(autoplay ? 0 : last);
@@ -79,7 +74,6 @@ export function usePlayer(length: number, { interval = 260, loop = false, autopl
       setIndex(0);
       setPlaying(true);
     },
-    /** Play the next run from the start instead of jumping to its end. */
     replayNext: () => {
       replay.current = true;
     },

@@ -5,16 +5,15 @@ import { seededRandom, softmaxRow } from "@ml-sketchbook/core";
 import { PostFigure } from "./figure";
 
 const KEYS = 8;
-const MAX_POWER = 10; // up to 2^10 = 1,024 dimensions
+const MAX_POWER = 10;
 const START_POWER = 6;
 
-/** Normal random numbers from uniform ones (Box–Muller). */
+// Box–Muller
 function normals(seed: number) {
   const rand = seededRandom(seed);
   return () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
 }
 
-/** Dot products of one random query with 8 random keys, using their first 1, 2, 4 … 1,024 numbers. */
 function scoresByPower(seed: number): number[][] {
   const next = normals(seed);
   const d = 2 ** MAX_POWER;
@@ -79,7 +78,6 @@ function Bars({ title, scores }: { title: string; scores: number[] }) {
   );
 }
 
-/** One query, eight keys, and a slider for the number of dimensions: softmax with and without scaling. */
 export function SoftmaxScaling() {
   const id = useId();
   const [power, setPower] = useState(START_POWER);

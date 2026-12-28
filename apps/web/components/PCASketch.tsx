@@ -23,7 +23,6 @@ const DATASETS: { key: PCADatasetName; label: string }[] = [
   { key: "unscaled", label: "Unscaled" },
 ];
 
-/** "Break it" presets replay the exact runs from the notebook. */
 const PRESETS = [
   {
     key: "outlier",

@@ -5,7 +5,6 @@ import { readJson, requireUser } from "@/lib/server/session";
 
 export const dynamic = "force-dynamic";
 
-/** Save one sketch's record, as the browser has it now. */
 export async function PUT(req: Request, { params }: { params: { slug: string } }) {
   const user = await requireUser(req);
   if ("response" in user) return user.response;

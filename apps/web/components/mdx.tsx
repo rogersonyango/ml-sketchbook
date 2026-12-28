@@ -2,7 +2,6 @@ import Link from "next/link";
 import * as core from "@ml-sketchbook/core";
 import { getTerm, inlineTerm } from "@/lib/glossary";
 
-/** A glossary term: underlined, with its definition on hover, linking to the glossary. */
 export function Term({ id, children }: { id: string; children?: React.ReactNode }) {
   const t = getTerm(id);
   return (
@@ -16,7 +15,6 @@ export function Term({ id, children }: { id: string; children?: React.ReactNode 
   );
 }
 
-/** A displayed formula. */
 export function Formula({ children, note }: { children: React.ReactNode; note?: React.ReactNode }) {
   return (
     <div className="my-6 rounded-[10px] bg-code px-5 py-4">
@@ -26,7 +24,6 @@ export function Formula({ children, note }: { children: React.ReactNode; note?: 
   );
 }
 
-/** "Try it": points at a control or preset in the sketch above. */
 export function TryIt({ children }: { children: React.ReactNode }) {
   return (
     <aside className="my-6 rounded-r-[10px] border-l-2 border-warn bg-well px-[18px] py-4 text-[15px] leading-[1.6] text-body">
@@ -44,7 +41,6 @@ const listings = {
   attention: core.ATTENTION_LISTING,
 } as const;
 
-/** One of the core listings, with chosen lines highlighted. Line numbers match the sketch's code panel. */
 export function Listing({ name, highlight = [] }: { name: keyof typeof listings; highlight?: number[] }) {
   const lines = listings[name];
   return (

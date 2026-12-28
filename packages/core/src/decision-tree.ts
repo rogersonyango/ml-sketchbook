@@ -1,9 +1,5 @@
 import type { Vec2 } from "./vec";
 
-/**
- * The listing shown next to the figure. Each node the tree visits points at
- * the line that decided its fate, so the page can light it up.
- */
 export const TREE_LISTING = [
   "function grow(node, depth) {",
   "  if (pure(node) || depth == max)",
@@ -16,16 +12,13 @@ export const TREE_LISTING = [
   "}",
 ] as const;
 
-/** 1-based line numbers into TREE_LISTING. */
 export const TREE_LINE = { leaf: 3, split: 4, noGain: 5 } as const;
 
-/** Points and their class (0 or 1). */
 export interface Labelled {
   X: Vec2[];
   y: number[];
 }
 
-/** An axis-aligned rectangle of the plane: the region a node is responsible for. */
 export interface Box {
   x0: number;
   x1: number;
@@ -40,13 +33,11 @@ export interface TreeNode {
   depth: number;
   parent: number | null;
   box: Box;
-  /** Indices into the training data that reach this node. */
   indices: number[];
   counts: [number, number];
   prediction: 0 | 1;
   status: "pending" | "split" | "leaf";
   reason?: NodeReason;
-  /** Points with X[feature] < threshold go left. */
   split?: { feature: 0 | 1; threshold: number; score: number };
   children?: [number, number];
 }
@@ -55,10 +46,8 @@ export type TreePhase = "start" | "split" | "leaf" | "done";
 
 export interface TreeEvent {
   phase: TreePhase;
-  /** The node this event decided. */
   nodeId: number | null;
   line: number | null;
-  /** The whole tree as it stands after this event. */
   nodes: TreeNode[];
 }
 
@@ -67,21 +56,16 @@ export interface TreeRun {
   events: TreeEvent[];
 }
 
-/** The region the figures draw: x ∈ [0, 10], y ∈ [0, 6]. */
 export const TREE_BOX: Box = { x0: 0, x1: 10, y0: 0, y1: 6 };
 
-/** 1 − Σ p², written exactly as the notebook writes it so results match to the last bit. */
+// Written exactly as in the notebook, so results match to the last bit.
 export function gini(c0: number, c1: number, n: number): number {
   const p0 = c0 / n;
   const p1 = c1 / n;
   return 1 - (p0 * p0 + p1 * p1);
 }
 
-/**
- * The purest single question for these points, or null if no question beats
- * not splitting. Features in order (x, then y), thresholds left to right,
- * strictly-better wins: ties go to the first candidate, as in the notebook.
- */
+// Only a strictly better split wins, so ties go to the first candidate, as in the notebook.
 export function bestSplit(X: readonly Vec2[], y: readonly number[], indices: readonly number[]) {
   const n = indices.length;
   const total = [0, 0];
@@ -113,11 +97,6 @@ export function bestSplit(X: readonly Vec2[], y: readonly number[], indices: rea
 
 const snapshot = (nodes: TreeNode[]) => nodes.map((n) => ({ ...n }));
 
-/**
- * Grow a CART classification tree, visiting nodes in the same order as the
- * recursive listing (depth first, left before right). Every visit becomes an
- * event the figure can step through.
- */
 export function growTree(data: Labelled, maxDepth: number): TreeRun {
   const { X, y } = data;
   const nodes: TreeNode[] = [];
@@ -179,7 +158,6 @@ export function growTree(data: Labelled, maxDepth: number): TreeRun {
   return { nodes, events };
 }
 
-/** Walk a (possibly partly grown) tree. A pending node predicts its majority class. */
 export function predict(nodes: readonly TreeNode[], p: Vec2): 0 | 1 {
   let node = nodes[0];
   while (node.status === "split" && node.split && node.children) {
@@ -197,7 +175,6 @@ export function accuracy(nodes: readonly TreeNode[], data: Labelled): number {
   return right / data.X.length;
 }
 
-/** The regions the tree's leaves (or still-pending nodes) cover. */
 export function frontier(nodes: readonly TreeNode[]): TreeNode[] {
   return nodes.filter((n) => n.status !== "split");
 }

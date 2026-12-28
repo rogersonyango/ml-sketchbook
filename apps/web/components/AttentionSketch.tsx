@@ -18,7 +18,6 @@ import { usePlayer } from "./usePlayer";
 const IDENTITY = attentionTokens.map((_, i) => i);
 const SHUFFLES = [[5, 2, 0, 4, 1, 3], [3, 0, 5, 1, 4, 2], [1, 4, 2, 5, 0, 3]];
 
-/** "Break it" presets replay the exact runs from the notebook. */
 const PRESETS = [
   {
     key: "default",
@@ -92,7 +91,6 @@ export function AttentionSketch() {
   const event = run.events[Math.min(player.index, run.events.length - 1)];
   const active = PRESETS.find((p) => p.key === preset);
 
-  // Each word's output in the original order vs now: the live proof that attention ignores order.
   const shuffled = order.some((v, i) => v !== i);
   const reference = useMemo(
     () => attention(embeddings, { degrees, scale, causal, positions }),

@@ -6,8 +6,6 @@ import type { AttentionPhase, AttentionRun, Vec2 } from "@ml-sketchbook/core";
 const pct = (w: number) => `${Math.round(w * 100)}%`;
 const after = (phase: AttentionPhase, ...phases: AttentionPhase[]) => phases.includes(phase);
 
-/* ─────────────── The sentence, with arcs from the focused word ─────────────── */
-
 interface SentenceProps {
   tokens: string[];
   run: AttentionRun;
@@ -68,8 +66,6 @@ export function SentenceArcs({ tokens, run, phase, focus, onFocus }: SentencePro
   );
 }
 
-/* ─────────────── The 2D plane: keys, the focused query, the output ─────────────── */
-
 const PW = 560;
 const PH = 420;
 const PX = 70;
@@ -81,7 +77,6 @@ interface PlaneProps {
   run: AttentionRun;
   phase: AttentionPhase;
   focus: number;
-  /** Called with the new position of word j's vector, in the plane's coordinates. */
   onMove?: (j: number, to: Vec2) => void;
 }
 
@@ -177,8 +172,6 @@ export function VectorPlane({ tokens, run, phase, focus, onMove }: PlaneProps) {
     </svg>
   );
 }
-
-/* ─────────────── The full matrix: every word against every word ─────────────── */
 
 interface MatrixProps {
   tokens: string[];

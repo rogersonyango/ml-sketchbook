@@ -2,10 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Colours are RGB channels, so Tailwind's opacity modifiers work (bg-lime/10).
- * Dark is the default; <html data-theme="light"> switches to the Highlighter palette.
- */
+/* RGB channels, so Tailwind's opacity modifiers work (bg-lime/10). */
 :root {
   color-scheme: dark;
   --ink: 19 20 22;
@@ -25,11 +22,9 @@
   --warn: 232 135 91;
   --pink: 227 139 168;
   --figbg: 18 19 21;
-  /* Text on a full-strength accent fill. */
   --on-accent: 19 20 22;
   --mark: 195 238 79;
   --mark-a: 0.1;
-  /* K-means clusters. */
   --cat1: 195 238 79;
   --cat2: 121 175 211;
   --cat3: 227 139 168;
@@ -40,7 +35,6 @@
   --teal: 95 194 168;
 }
 
-/* Highlighter: nearly black and white; lime only as a marker pen. */
 [data-theme="light"] {
   color-scheme: light;
   --ink: 238 238 234;
@@ -77,7 +71,6 @@ body {
   @apply bg-ink text-paper font-sans antialiased;
 }
 
-/* The construction grid: the "sketch" is the geometry underneath everything. */
 .bg-grid {
   background-color: rgb(var(--ink));
   background-image: linear-gradient(rgb(var(--grid)) 1px, transparent 1px),
@@ -85,12 +78,11 @@ body {
   background-size: 48px 48px;
 }
 
-/* A key word: lime in dark mode, underlined with the highlighter in light. */
 [data-theme="light"] .hl {
   background: linear-gradient(transparent 58%, rgb(var(--mark)) 58%, rgb(var(--mark)) 92%, transparent 92%);
 }
 
-/* Labels drawn inside SVG figures get a halo so lines never run through them. */
+/* A halo, so lines never run through SVG labels. */
 .svg-label {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   paint-order: stroke;
@@ -108,7 +100,7 @@ input[type="range"] {
   outline-offset: 2px;
 }
 
-/* In light mode an accent link is ink like the text around it, so it gets a highlighter underline. */
+/* In light mode these links are the same colour as the text, so they need an underline. */
 [data-theme="light"] a.text-lime {
   text-decoration-line: underline;
   text-decoration-color: rgb(var(--mark));

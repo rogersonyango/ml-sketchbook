@@ -6,15 +6,11 @@ import type { Labelled, TreeNode, Vec2 } from "@ml-sketchbook/core";
 export const CLASS_COLOURS = ["rgb(var(--blue))", "rgb(var(--lime))"] as const;
 const FEATURE = ["x", "y"] as const;
 
-/* ───────────────────────── The plot ───────────────────────── */
-
-/** The plot shows x ∈ [0, 10], y ∈ [0, 6] at equal scale. */
 const W = 640;
 const H = 384;
 const PX = 64;
 const toPx = ([x, y]: Vec2): [number, number] => [x * PX, H - y * PX];
 
-/** A class-0 point is a circle and a class-1 point a square, so they differ in shape as well as colour. */
 function Mark({ p, cls, hollow = false }: { p: Vec2; cls: number; hollow?: boolean }) {
   const [x, y] = toPx(p);
   const colour = CLASS_COLOURS[cls];
@@ -97,8 +93,6 @@ export function TreePlot({ nodes, current, highlight, train, test, onAdd, onRemo
   );
 }
 
-/* ─────────────────────── The tree diagram ─────────────────────── */
-
 interface DiagramProps {
   nodes: TreeNode[];
   current: number | null;
@@ -106,7 +100,6 @@ interface DiagramProps {
   onHighlight: (id: number | null) => void;
 }
 
-/** Leaves and pending nodes sit side by side in visit order; each parent sits above the middle of its children. */
 function layout(nodes: TreeNode[]) {
   const pos = new Map<number, { x: number; y: number }>();
   let slot = 0;

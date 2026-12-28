@@ -5,7 +5,6 @@ import { doneCount, isDone, useProgress } from "@/lib/progress";
 import { paths } from "@/lib/paths";
 import { getSketch } from "@/lib/site";
 
-/** Every path with its stops in order, and how far this browser has got along it. */
 export function PathList() {
   const p = useProgress();
   return (

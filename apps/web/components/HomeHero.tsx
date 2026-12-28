@@ -9,10 +9,6 @@ import { mainPath } from "@/lib/paths";
 import { getSketch, site } from "@/lib/site";
 import { tabLabel } from "@/lib/lesson-tabs";
 
-/**
- * First visit: the interactive gradient descent hero.
- * Once this browser has progress: a welcome back with the lesson to continue.
- */
 export function HomeHero() {
   const p = useProgress();
   if (!hasStarted(p)) return <FirstVisitHero />;

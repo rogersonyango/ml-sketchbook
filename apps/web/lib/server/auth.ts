@@ -16,7 +16,6 @@ export const auth = betterAuth({
   },
   // Someone who signs in with GitHub one day and Google the next (same email) gets one account.
   account: { accountLinking: { enabled: true, trustedProviders: ["github", "google"] } },
-  // Lets people delete their own account from the progress page.
   user: { deleteUser: { enabled: true } },
   plugins: [nextCookies()],
 });

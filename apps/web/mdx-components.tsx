@@ -3,7 +3,7 @@ import Link from "next/link";
 import { KMeansOutcomes } from "@/components/KMeansOutcomes";
 import { Formula, Listing, Term, TryIt } from "@/components/mdx";
 
-/** How lesson and post MDX renders. Required by @next/mdx in the App Router. */
+// Required by @next/mdx.
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     h2: (props) => <h2 className="mb-3 mt-10 font-display text-[24px] font-semibold tracking-[-0.015em] text-paper first:mt-0" {...props} />,

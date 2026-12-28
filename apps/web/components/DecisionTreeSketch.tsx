@@ -27,7 +27,6 @@ const DATASETS: { key: TreeDatasetName; label: string }[] = [
   { key: "diagonal", label: "Diagonal" },
 ];
 
-/** "Break it" presets replay the exact runs from the notebook. */
 const PRESETS = [
   {
     key: "too-shallow",

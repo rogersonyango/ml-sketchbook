@@ -1,4 +1,3 @@
-/** The tabs under every sketch, in order. The id doubles as the URL hash (#maths). */
 export const lessonTabs = [
   { id: "intuition", label: "Intuition" },
   { id: "maths", label: "The maths" },

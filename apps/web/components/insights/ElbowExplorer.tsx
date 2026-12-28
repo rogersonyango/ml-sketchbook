@@ -13,7 +13,6 @@ interface Dataset {
   silhouette: (number | null)[];
   ch: (number | null)[];
   gap: number[];
-  /** What the gap statistic's usual rule picks: the first k that's within one standard error of the next. */
   gapRule: number;
 }
 const data = json.datasets as unknown as Record<Name, Dataset>;
@@ -32,7 +31,6 @@ const colour = (j: number) => `rgb(var(--cat${(j % 6) + 1}))`;
 
 const best = (scores: (number | null)[]) => scores.reduce<number>((b, s, i) => (s !== null && (scores[b] === null || s > scores[b]!) ? i : b), 0) + 1;
 
-/** One score against k. The chosen k has a ring; the score's own favourite, if it has one, is filled in. */
 function Curve({
   title,
   values,
@@ -46,7 +44,7 @@ function Curve({
   k: number;
   pick?: number;
   format: (v: number) => string;
-  /** The vertical axis must cover at least this much, so a flat curve looks flat. */
+  // Sets a minimum span, so a flat curve looks flat.
   range?: [number, number];
 }) {
   const known = values.filter((v): v is number => v !== null);
@@ -76,7 +74,6 @@ function Curve({
   );
 }
 
-/** Pick a dataset and a k: the clusters K-means finds, and what each score makes of them. */
 export function ElbowExplorer() {
   const id = useId();
   const [name, setName] = useState<Name>("overlapping");

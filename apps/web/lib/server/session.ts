@@ -3,7 +3,6 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { accountsEnabled } from "./env";
 
-/** The signed-in user's id, or a response to return instead (accounts off, not signed in, or a cross-site request). */
 export async function requireUser(req: Request): Promise<{ userId: string } | { response: NextResponse }> {
   if (!accountsEnabled()) return { response: NextResponse.json({ error: "Accounts are not set up" }, { status: 404 }) };
 

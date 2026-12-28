@@ -8,7 +8,6 @@ import { doneCount, hasStarted, isDone, upNext, useProgress } from "@/lib/progre
 import { tabLabel } from "@/lib/lesson-tabs";
 import { getSketch, sketches } from "@/lib/site";
 
-/** The preset that breaks each sketch, for "Break something you've finished". */
 const breakers: Record<string, string> = {
   "gradient-descent": "push the step size past 0.125 with “Step too big”",
   "k-means": "start all three centres in a row with “Bad start”",
@@ -17,7 +16,6 @@ const breakers: Record<string, string> = {
   attention: "blur the two “the”s with “Position-blind”",
 };
 
-/** "Your sketchbook": progress saved in this browser. */
 export function ProgressView() {
   const p = useProgress();
 

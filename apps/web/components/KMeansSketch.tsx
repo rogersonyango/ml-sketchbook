@@ -21,7 +21,6 @@ const DATASETS: { key: DatasetName; label: string }[] = [
   { key: "stretched", label: "Stretched" },
 ];
 
-/** "Break it" presets replay the exact runs from the notebook. */
 const PRESETS = [
   {
     key: "bad-start",

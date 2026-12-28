@@ -3,17 +3,15 @@
 import { useRef, useState } from "react";
 import type { Matrix2, PCAEvent, PCARun, Vec2 } from "@ml-sketchbook/core";
 
-/** The figure shows x ∈ [−5, 5], y ∈ [−3, 3] at equal scale. */
 const W = 640;
 const H = 384;
 const PX = 64;
-const ARROW = 2.6; // length of v, in data units
+const ARROW = 2.6;
 
 const toPx = ([x, y]: Vec2): [number, number] => [W / 2 + x * PX, H / 2 - y * PX];
 const toData = (px: number, py: number): Vec2 => [(px - W / 2) / PX, (H / 2 - py) / PX];
 const clamp = ([x, y]: Vec2): Vec2 => [Math.min(4.8, Math.max(-4.8, x)), Math.min(2.8, Math.max(-2.8, y))];
 
-/** Axes and radii of the 2-standard-deviation ellipse of a covariance matrix. */
 function ellipse(C: Matrix2) {
   const [[a, b], [, d]] = C;
   const tr = a + d;
@@ -28,7 +26,6 @@ interface Props {
   run: PCARun;
   index: number;
   standardise: boolean;
-  /** The starting direction v₀ (unit vector). Its handle can be dragged. */
   start: Vec2;
   onMovePoint?: (i: number, to: Vec2) => void;
   onMoveStart?: (angleDeg: number) => void;
@@ -41,7 +38,6 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
   const event: PCAEvent = run.events[index];
   const before = event.phase === "start";
 
-  // Raw view: points where they are, origin at their mean. Standardised view: the rescaled points, origin at 0.
   const shown: readonly Vec2[] = before || !standardise ? run.points : run.X;
   const origin: Vec2 = before ? [0, 0] : standardise ? [0, 0] : run.mean;
   const [ox, oy] = toPx(origin);
@@ -168,7 +164,6 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
         </g>
       )}
 
-      {/* Where v starts: a ring you can drag round, at any point in the run. */}
       {!before && onMoveStart && (
         <g
           role="slider"
@@ -201,7 +196,6 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
   );
 }
 
-/** The data squashed onto v: one number per point. */
 export function ScoreStrip({ scores, ariaLabel }: { scores: readonly number[]; ariaLabel: string }) {
   const max = Math.max(1e-9, ...scores.map(Math.abs));
   const half = (W - 40) / 2;

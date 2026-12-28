@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import type { DescentEvent, Objective, Vec2 } from "@ml-sketchbook/core";
 
-/** The figure shows x ∈ [−3, 3], y ∈ [−1.5, 1.5] at equal scale. */
 const W = 640;
 const H = 320;
 const X_MIN = -3;
@@ -22,11 +21,9 @@ const clampDomain = ([x, y]: Vec2): Vec2 => [
 interface Props {
   objective: Objective;
   events: DescentEvent[];
-  /** How far through `events` we are. */
   index: number;
   eta: number;
   onMoveStart?: (theta0: Vec2) => void;
-  /** Draw text labels inside the figure. */
   labels?: boolean;
   ariaLabel: string;
 }

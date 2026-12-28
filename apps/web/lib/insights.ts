@@ -1,15 +1,10 @@
 import type { MDXContent } from "mdx/types";
 
-/**
- * Insights posts. Each one is an MDX file in content/insights.
- * Drafts show up in `npm run dev` so you can preview them, and are left out of production builds.
- */
+// Drafts show in development and are left out of production builds.
 export interface Post {
   slug: string;
   title: string;
-  /** Title for search results, when people search in different words from the headline. */
   searchTitle?: string;
-  /** ISO date, e.g. "2027-01-15". */
   date: string;
   summary: string;
   draft?: boolean;

@@ -6,7 +6,6 @@ import { SketchThumb } from "./SketchThumb";
 import { isDone, useProgress } from "@/lib/progress";
 import { sketches, topics, type Topic } from "@/lib/site";
 
-/** Cards for every sketch, with topic filters. Finished sketches get a tick once this browser has progress. */
 export function SketchGrid({ suggestCard = true }: { suggestCard?: boolean }) {
   const [topic, setTopic] = useState<Topic | "All">("All");
   const p = useProgress();

@@ -12,13 +12,11 @@ function apply(theme: Theme) {
   else delete document.documentElement.dataset.theme;
 }
 
-/** Sun/moon button that switches between the dark and light (Highlighter) palettes. */
 export function ThemeToggle({ withLabel = false }: { withLabel?: boolean }) {
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
     setTheme(current());
-    // Keep other open tabs in step.
     const onStorage = (e: StorageEvent) => {
       if (e.key !== THEME_KEY) return;
       const t: Theme = e.newValue === "light" ? "light" : "dark";
@@ -48,7 +46,6 @@ export function ThemeToggle({ withLabel = false }: { withLabel?: boolean }) {
       }}
       className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-2.5 rounded-lg border border-edge text-paper hover:border-construct ${withLabel ? "w-full px-4 text-[15px]" : ""}`}
     >
-      {/* Before mount the theme is unknown; the icon box keeps its size either way. */}
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className={theme === null ? "opacity-0" : ""}>
         {theme === "light" ? (
           <path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" strokeWidth="1.5" />

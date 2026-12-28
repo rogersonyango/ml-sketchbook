@@ -20,7 +20,7 @@ const DEFAULT_START: Vec2 = [-2.5, 0.9];
 const OBJECTIVES = { narrow: narrowValley, narrower: narrowerValley } as const;
 type ObjectiveKey = keyof typeof OBJECTIVES;
 
-/** η above 1 / (largest curvature coefficient) makes each zig-zag bigger than the last. */
+// Above 1 / (largest curvature coefficient), each zig-zag is bigger than the last.
 const LIMITS: Record<ObjectiveKey, { value: number; text: string }> = {
   narrow: { value: 1 / 8, text: "1/8 = 0.125" },
   narrower: { value: 1 / 20, text: "1/20 = 0.05" },
@@ -31,7 +31,6 @@ const PRESETS: { label: string; detail: string; objective: ObjectiveKey; eta: nu
   { label: "Step too small", detail: "η 0.01 · crawls", objective: "narrow", eta: 0.01 },
   { label: "Narrower valley", detail: "x² + 20y²", objective: "narrower", eta: 0.04 },
 ];
-
 
 function describe(event: DescentEvent): string {
   switch (event.phase) {

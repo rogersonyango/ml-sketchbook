@@ -12,10 +12,8 @@ import { JsonLd, absolute } from "@/lib/seo";
 
 interface Props {
   slug: string;
-  /** Title shown on the page, when it differs from the short name (e.g. "Principal component analysis"). */
   title?: string;
   lede: React.ReactNode;
-  /** The interactive sketch: figure, controls and code. */
   sketch: React.ReactNode;
   intuition: React.ReactNode;
   maths: React.ReactNode;
@@ -24,7 +22,6 @@ interface Props {
 
 const sideHeading = "mb-2.5 mt-0 font-mono text-[12px] font-normal uppercase tracking-[0.08em] text-muted";
 
-/** The Lab lesson: the sketch first, then the lesson in tabs, with paths, terms and what's next beside it. */
 export function LessonLayout({ slug, title, lede, sketch, intuition, maths, code }: Props) {
   const s = getSketch(slug);
   const next = nextSketch(slug);

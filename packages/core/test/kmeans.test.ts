@@ -59,10 +59,6 @@ describe("k-means pieces", () => {
   });
 });
 
-/**
- * The NumPy notebook (notebooks/02_kmeans.ipynb) writes these runs. Replay
- * each in TypeScript and check every pass: same labels, same centroids.
- */
 describe("k-means parity with the NumPy notebook", () => {
   for (const c of fixtures.cases) {
     it(`${c.name}: k = ${c.k} on ${c.dataset}, ${c.passes.length} passes`, () => {

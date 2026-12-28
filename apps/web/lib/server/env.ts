@@ -1,7 +1,4 @@
-/**
- * Accounts are optional. A copy of the site with no database or sign-in keys (a fork, or a
- * contributor's laptop) still works fully, with progress kept in the browser.
- */
+// Accounts are optional. Without these variables, progress stays in the browser.
 export type ProviderId = "github" | "google";
 
 export function enabledProviders(): ProviderId[] {

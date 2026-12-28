@@ -49,11 +49,6 @@ describe("pca pieces", () => {
   });
 });
 
-/**
- * The NumPy notebook (notebooks/03_pca.ipynb) writes these runs. Replay each
- * in TypeScript and check the covariance, every direction v takes, and the
- * final projection.
- */
 describe("pca parity with the NumPy notebook", () => {
   for (const c of fixtures.cases) {
     it(`${c.name}: ${c.path.length - 1} steps${c.standardise ? ", standardised" : ""}`, () => {

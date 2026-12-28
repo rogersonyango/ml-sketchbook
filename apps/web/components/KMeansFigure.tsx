@@ -3,16 +3,12 @@
 import { useRef, useState } from "react";
 import { nearest, type KMeansEvent, type Vec2 } from "@ml-sketchbook/core";
 
-/** The figure shows x ∈ [0, 10], y ∈ [0, 6] at equal scale. */
 const W = 640;
 const H = 384;
 const PX = W / 10;
-const CELL = 16; // px; size of the shaded "territory" cells
+const CELL = 16;
 
-/**
- * Cluster colours: told apart by lightness as well as hue, so they still read
- * for most colour-blind viewers. The number on each centroid is the backup.
- */
+// These differ in lightness as well as hue, so they still read for most colour-blind viewers.
 export const CLUSTER_COLOURS = [1, 2, 3, 4, 5, 6].map((i) => `rgb(var(--cat${i}))`);
 const UNASSIGNED = "rgb(var(--muted))";
 
@@ -23,7 +19,6 @@ interface Props {
   points: readonly Vec2[];
   events: KMeansEvent[];
   index: number;
-  /** Starting centroids. Each one can be dragged. */
   init: readonly Vec2[];
   onMoveStart?: (j: number, to: Vec2) => void;
   ariaLabel: string;
@@ -35,7 +30,6 @@ export function KMeansFigure({ points, events, index, init, onMoveStart, ariaLab
   const event = events[index];
   const labels = event.labels;
 
-  // Where each centroid has been so far, for the faint trails.
   const trails = init.map((_, j) =>
     events
       .slice(0, index + 1)
@@ -43,7 +37,6 @@ export function KMeansFigure({ points, events, index, init, onMoveStart, ariaLab
       .map((e) => e.centroids[j]),
   );
 
-  // Shade each cell of the plane by its nearest centroid: the "territory" each one claims.
   const territory: { x: number; y: number; j: number }[] = [];
   if (labels) {
     for (let y = 0; y < H; y += CELL) {
@@ -127,7 +120,6 @@ export function KMeansFigure({ points, events, index, init, onMoveStart, ariaLab
         })}
       </g>
 
-      {/* Starting positions: hollow rings you can drag, wherever the run has got to. */}
       {init.map((c, j) => {
         const [x, y] = toPx(c);
         const atStart = index === 0;

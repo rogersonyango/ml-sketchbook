@@ -48,7 +48,6 @@ function WithSession({ block }: { block?: boolean }) {
   );
 }
 
-/** The lime button in the header: "Sign in", or the signed-in person's progress. Without accounts, just "Your progress". */
 export function AccountButton({ block = false }: { block?: boolean }) {
   const { enabled } = useAccounts();
   if (!enabled) {

@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { isDone, progress, useProgress } from "@/lib/progress";
 
-/** Records the visit, and offers the "Mark as done" toggle. */
 export function LessonActions({ slug }: { slug: string }) {
   const p = useProgress();
   const done = isDone(p, slug);

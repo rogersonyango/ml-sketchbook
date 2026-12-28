@@ -1,16 +1,11 @@
 interface Props {
   lines: readonly string[];
-  /** 1-based line to light up, or null. */
   active: number | null;
-  /** What that line just did, shown under the listing. */
   note: string;
-  /** Use the warning colour (the run broke). */
   warn?: boolean;
-  /** Shown in place of "line N" when no line is active. */
   idle?: string;
 }
 
-/** An algorithm's listing, with the line that produced the current step lit up and its result underneath. */
 export function CodeListing({ lines, active, note, warn = false, idle = "start" }: Props) {
   return (
     <div className="overflow-hidden rounded-xl border border-rule bg-code font-mono text-[12.5px]">

@@ -5,14 +5,12 @@ import { readJson, requireUser } from "@/lib/server/session";
 
 export const dynamic = "force-dynamic";
 
-/** The account's progress. */
 export async function GET(req: Request) {
   const user = await requireUser(req);
   if ("response" in user) return user.response;
   return NextResponse.json(await loadProgress(user.userId));
 }
 
-/** Merge this browser's progress into the account. Returns the merged result. */
 export async function POST(req: Request) {
   const user = await requireUser(req);
   if ("response" in user) return user.response;
@@ -21,7 +19,6 @@ export async function POST(req: Request) {
   return NextResponse.json(await mergeIntoAccount(user.userId, incoming));
 }
 
-/** Clear the account's progress. */
 export async function DELETE(req: Request) {
   const user = await requireUser(req);
   if ("response" in user) return user.response;

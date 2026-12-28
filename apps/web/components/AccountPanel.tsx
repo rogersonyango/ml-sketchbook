@@ -102,7 +102,6 @@ function WithSession() {
   return <LocalOnly canSignIn />;
 }
 
-/** Where progress is saved, with sign in / sign out / clear / delete. */
 export function AccountPanel() {
   const { enabled } = useAccounts();
   return enabled ? <WithSession /> : <LocalOnly canSignIn={false} />;

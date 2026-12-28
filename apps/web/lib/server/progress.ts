@@ -36,7 +36,7 @@ export async function loadProgress(userId: string): Promise<Progress> {
   return { v: 1, sketches, last: lastVisited(sketches) };
 }
 
-/** Write one sketch's record exactly as given (so un-marking "done" sticks). */
+// Overwrites instead of merging, so un-marking "done" sticks.
 export async function saveSketch(userId: string, slug: string, record: SketchProgress) {
   const data = toColumns(record);
   await prisma.sketchProgress.upsert({
@@ -46,7 +46,6 @@ export async function saveSketch(userId: string, slug: string, record: SketchPro
   });
 }
 
-/** Merge a browser's progress into the account's, save the result, and return it. */
 export async function mergeIntoAccount(userId: string, incoming: Progress): Promise<Progress> {
   const merged = mergeProgress(await loadProgress(userId), incoming);
   await prisma.$transaction(

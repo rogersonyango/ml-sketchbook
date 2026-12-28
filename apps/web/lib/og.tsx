@@ -5,7 +5,6 @@ import { darkLogoPalette, logoSvg } from "@/components/Logo";
 import { SketchPicture } from "@/components/SketchThumb";
 import { getSketch, site } from "./site";
 
-/** Social cards (Open Graph and X): 1200 × 630, drawn at build time. */
 export const ogSize = { width: 1200, height: 630 };
 
 // The cards are drawn at build time, from apps/web.
@@ -30,7 +29,6 @@ const paper = "#ECEAE4";
 const body = "#BDBAB2";
 const muted = "#8F8C85";
 
-/** Shows a sketch's picture on the right, or the large logo when there's no picture. */
 function Card({ eyebrow, title, subtitle, picture }: { eyebrow?: string; title: string[]; subtitle: string; picture?: string }) {
   return (
     <div
@@ -87,7 +85,7 @@ function Card({ eyebrow, title, subtitle, picture }: { eyebrow?: string; title: 
         )}
       </div>
       <div style={{ display: "flex", alignItems: "center" }}>
-        {/* The mark spells "ML", so the word beside it is only "Sketchbook". Without the small mark, the name is written out. */}
+        {/* The mark already spells "ML". */}
         {picture && <div style={{ display: "flex", marginRight: 15 }}>{logoSvg(44, darkLogoPalette)}</div>}
         <div style={{ fontFamily: "Geist", fontWeight: 700, fontSize: 30 }}>{picture ? "Sketchbook" : site.name}</div>
         {eyebrow && <div style={{ fontFamily: "Mono", fontSize: 20, color: muted, marginLeft: "auto" }}>{site.tagline}</div>}

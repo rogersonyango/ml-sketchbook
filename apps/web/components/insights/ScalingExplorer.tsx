@@ -21,7 +21,6 @@ const options: { value: Model; label: string }[] = [
   { value: "naive Bayes", label: "Naive Bayes" },
 ];
 
-/** The grid of predictions as one rectangle per run of equal cells in a row. */
 function runs(cells: string) {
   const out: { x: number; y: number; n: number; c: number }[] = [];
   for (let r = 0; r < rows; r++) {
@@ -66,7 +65,6 @@ function Plane({ title, cells, accuracy }: { title: string; cells: string; accur
   );
 }
 
-/** The regions a model assigns to each grower, fitted on raw and on scaled measurements. */
 export function ScalingExplorer() {
   const [model, setModel] = useState<Model>("k-nearest neighbours");
   const m = data.models[model];

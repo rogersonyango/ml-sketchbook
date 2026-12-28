@@ -9,10 +9,7 @@ export interface LessonPanel {
   content: React.ReactNode;
 }
 
-/**
- * Tabs under the sketch. Every panel is rendered on the server (so it's all indexable and works without JS);
- * the client just hides the inactive ones. The open tab is kept in the URL hash and in progress.
- */
+// Every panel is rendered on the server, so it's indexable and works without JS. The client only hides the inactive ones.
 export function LessonTabs({ slug, panels }: { slug: string; panels: LessonPanel[] }) {
   const [active, setActive] = useState(panels[0].id);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);

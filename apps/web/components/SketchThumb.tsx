@@ -1,5 +1,3 @@
-/** Small still pictures of each sketch, for cards and the welcome-back hero. Decorative: the card text carries the meaning. */
-
 export interface ThumbPalette {
   blue: string;
   lime: string;
@@ -8,7 +6,6 @@ export interface ThumbPalette {
   bg: string;
 }
 
-/** On the site: follows the light/dark theme. */
 const themed: ThumbPalette = {
   blue: "rgb(var(--blue))",
   lime: "rgb(var(--lime))",
@@ -17,7 +14,6 @@ const themed: ThumbPalette = {
   bg: "rgb(var(--figbg))",
 };
 
-/** On social cards, which are always dark and can't read CSS variables. */
 export const darkThumbPalette: ThumbPalette = { blue: "#79AFD3", lime: "#C3EE4F", pink: "#E38BA8", paper: "#ECEAE4", bg: "#121315" };
 
 function Descent({ c }: { c: ThumbPalette }) {
@@ -133,7 +129,6 @@ const pictures: Record<string, (props: { c: ThumbPalette }) => JSX.Element> = {
   attention: Attention,
 };
 
-/** The bare drawing at a fixed size, for places without CSS (social cards). */
 export function SketchPicture({
   slug,
   width,

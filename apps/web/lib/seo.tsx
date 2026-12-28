@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "./site";
 
-/**
- * The site's public address, for canonical URLs, the sitemap and social cards.
- * Set SITE_URL in production; on Vercel it falls back to the project's production domain.
- */
+// Set SITE_URL in production. On Vercel it falls back to the project's production domain.
 export const siteUrl = (
   process.env.SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined) ??
@@ -14,7 +11,6 @@ export const siteUrl = (
 
 export const absolute = (path: string) => `${siteUrl}${path === "/" ? "" : path}`;
 
-/** Title, description, canonical URL and social tags for one page. */
 export function pageMetadata({
   path,
   title,
@@ -25,12 +21,10 @@ export function pageMetadata({
   imageAlt = `${site.name}: ${site.tagline}`,
 }: {
   path: string;
-  /** Short title: the template adds " · ML Sketchbook" in the browser tab. Omit for the home page. */
   title?: string;
   description: string;
   index?: boolean;
   type?: "website" | "article";
-  /** The page's social card: the site card unless the route has its own opengraph-image. */
   image?: string;
   imageAlt?: string;
 }): Metadata {
@@ -46,7 +40,6 @@ export function pageMetadata({
   };
 }
 
-/** Structured data for search engines, as a JSON-LD script tag. */
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }

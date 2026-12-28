@@ -1,4 +1,3 @@
-/** Everything that links to the repository goes through here. */
 const repoUrl = "https://github.com/rogersonyango/ml-sketchbook";
 
 export const site = {
@@ -23,15 +22,10 @@ export interface SketchEntry {
   title: string;
   slug: string;
   topic: Topic;
-  /** One line for cards. */
   blurb: string;
-  /** How to make it fail, finishing the sentence "Break it by…". */
   breakIt: string;
-  /** Meta description and the line under the lesson title. */
   description: string;
-  /** Notebook file name under /notebooks. */
   notebook: string;
-  /** Source file path from the repo root. */
   source: string;
 }
 
@@ -110,7 +104,6 @@ export function prevSketch(slug: string): SketchEntry | undefined {
   return i > 0 ? sketches[i - 1] : undefined;
 }
 
-/** Main navigation, in order. */
 export const nav = [
   { href: "/sketches", label: "Sketches" },
   { href: "/paths", label: "Paths" },

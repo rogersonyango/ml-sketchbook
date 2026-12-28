@@ -1,4 +1,3 @@
-/** Numbers for readouts: short, no "-0.00", tiny values in scientific notation. */
 export function fmt(n: number): string {
   if (!Number.isFinite(n)) return "∞";
   if (n === 0) return "0";

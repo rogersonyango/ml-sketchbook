@@ -8,7 +8,6 @@ import { sketches } from "@/lib/site";
 
 const ink = "rgb(var(--ink))";
 
-/** The route map: each learning path is a coloured line, each sketch a stop. Stops show this browser's progress. */
 export function RouteMap() {
   const router = useRouter();
   const p = useProgress();

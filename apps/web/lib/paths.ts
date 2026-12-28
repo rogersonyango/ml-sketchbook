@@ -1,18 +1,12 @@
-/** Learning paths: ordered routes through the sketches, drawn as lines on the route map. */
 export interface LearningPath {
   id: string;
   name: string;
-  /** One line for cards. */
   blurb: string;
-  /** A CSS colour; follows the light/dark theme. */
   colour: string;
-  /** Sketch slugs, in the order to take them. */
   stops: string[];
-  /** The line's shape on the route map, in map coordinates. */
   line: [number, number][];
 }
 
-/** Where each sketch sits on the route map (the map's viewBox is 0 110 1160 230). */
 export const stations: Record<string, [number, number]> = {
   "gradient-descent": [100, 190],
   "k-means": [300, 190],

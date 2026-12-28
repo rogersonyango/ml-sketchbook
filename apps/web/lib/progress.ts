@@ -7,18 +7,13 @@ import { sketches } from "./site";
 
 export type { Progress, SketchProgress } from "./progress-model";
 
-/**
- * Progress is kept in this browser's localStorage, so the site works fully without an account.
- * When someone is signed in, ProgressSync copies every change to their account as well.
- */
 const KEY = "ml-sketchbook:progress";
 const EVENT = "ml-sketchbook:progress";
 
-/** What changed, for anything listening (ProgressSync). */
 export type ProgressChange =
   | { kind: "sketch"; slug: string; record: SketchProgress }
   | { kind: "reset" }
-  /** Replaced wholesale from the account, or cleared on sign-out: nothing to send back. */
+  // From the account, or cleared on sign-out: nothing to send back.
   | { kind: "replaced" };
 
 let cachedRaw: string | null | undefined;
@@ -75,13 +70,10 @@ export const progress = {
       const { doneAt: _ignored, ...rest } = s;
       return done ? { ...rest, doneAt: Date.now() } : rest;
     }),
-  /** Clear everything (and, when signed in, the account's copy too). */
   reset: () => write(emptyProgress, { kind: "reset" }),
-  /** Replace this browser's copy without sending anything to the account. */
   replaceLocal: (p: Progress) => write(p, { kind: "replaced" }),
 };
 
-/** Listen for changes made in this tab. */
 export function onProgressChange(listener: (change: ProgressChange) => void) {
   const handler = (e: Event) => listener((e as CustomEvent<ProgressChange>).detail);
   window.addEventListener(EVENT, handler);
@@ -100,7 +92,7 @@ function subscribe(onChange: () => void) {
   };
 }
 
-/** Progress for this browser, or null while rendering on the server (and on the first client render). */
+// Null on the server and on the first client render.
 export function useProgress(): Progress | null {
   return useSyncExternalStore(subscribe, readProgress, () => null);
 }
@@ -113,10 +105,6 @@ export function hasStarted(p: Progress | null) {
   return Boolean(p && Object.keys(p.sketches).length > 0);
 }
 
-/**
- * The sketch to suggest next: the last one opened if it isn't done,
- * otherwise the first unfinished stop on the Foundations path.
- */
 export function upNext(p: Progress | null): string | undefined {
   if (!p) return undefined;
   if (p.last && !isDone(p, p.last) && sketches.some((s) => s.slug === p.last)) return p.last;

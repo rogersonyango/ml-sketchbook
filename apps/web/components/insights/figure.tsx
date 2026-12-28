@@ -1,4 +1,3 @@
-/** Shared pieces for the interactive figures in Insights posts. */
 export function PostFigure({ label, caption, children }: { label: string; caption: React.ReactNode; children: React.ReactNode }) {
   return (
     <figure className="mx-0 my-8" aria-label={label}>
@@ -8,7 +7,6 @@ export function PostFigure({ label, caption, children }: { label: string; captio
   );
 }
 
-/** A row of buttons where one is chosen. */
 export function Choices<T extends string>({
   label,
   options,

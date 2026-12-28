@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { progress } from "@/lib/progress";
 import type { QuizQuestion } from "@/lib/quizzes";
 
-/** A short quiz. Each answer is marked straight away with the reason; finishing it counts the sketch as done. */
 export function Quiz({ slug, questions }: { slug: string; questions: QuizQuestion[] }) {
   const [picked, setPicked] = useState<(number | null)[]>(() => questions.map(() => null));
   const [attempt, setAttempt] = useState(0);

@@ -1,25 +1,16 @@
-/**
- * The shape of progress, shared by the browser store and the server, plus the rules for merging
- * two copies of it (used when someone signs in with progress already in their browser).
- */
 import { lessonTabs } from "./lesson-tabs";
 import { sketches } from "./site";
 
 export interface SketchProgress {
-  /** When the lesson was last opened (ms since epoch). */
   visitedAt: number;
-  /** The lesson tab open most recently. */
   tab?: string;
-  /** Best quiz result. */
   quiz?: { correct: number; total: number };
-  /** When it was marked as done. */
   doneAt?: number;
 }
 
 export interface Progress {
   v: 1;
   sketches: Record<string, SketchProgress>;
-  /** The sketch opened most recently. */
   last?: string;
 }
 
@@ -42,10 +33,7 @@ function mergeOne(a: SketchProgress | undefined, b: SketchProgress | undefined):
   };
 }
 
-/**
- * Combine two copies: for each sketch keep the latest visit (and its tab), the best quiz score,
- * and "done" if either copy has it. Nothing is ever lost by merging.
- */
+// Nothing is lost by merging: latest visit, best score, and done if either copy says so.
 export function mergeProgress(a: Progress, b: Progress): Progress {
   const out: Record<string, SketchProgress> = {};
   for (const slug of new Set([...Object.keys(a.sketches), ...Object.keys(b.sketches)])) {
@@ -64,7 +52,6 @@ const MAX_TIME = 8.64e15;
 const isTime = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x) && x > 0 && x < MAX_TIME;
 const isCount = (x: unknown): x is number => Number.isInteger(x) && (x as number) >= 0 && (x as number) <= 100;
 
-/** Check one sketch's record from an untrusted source. Returns null if it isn't valid. */
 export function parseSketchProgress(x: unknown): SketchProgress | null {
   if (!x || typeof x !== "object") return null;
   const r = x as Record<string, unknown>;
@@ -86,7 +73,6 @@ export function parseSketchProgress(x: unknown): SketchProgress | null {
   return out;
 }
 
-/** Check a whole progress record from an untrusted source. Unknown sketches and bad entries are dropped. */
 export function parseProgress(x: unknown): Progress | null {
   if (!x || typeof x !== "object") return null;
   const r = x as Record<string, unknown>;

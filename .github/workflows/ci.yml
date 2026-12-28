@@ -23,10 +23,7 @@ jobs:
       - run: npm run build
 
   notebooks:
-    # Reruns every notebook and fails if the fixtures it writes no longer match
-    # the committed ones, so a notebook change can't slip in without updating
-    # them. Floats are compared with a tolerance: BLAS sums in a CPU-dependent
-    # order, so the last digit can differ between machines.
+    # Compared with a tolerance: the last digit of a float can differ between machines.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -1,7 +1,6 @@
 import { datasets, kmeansEvents, kmeansStarts, type Vec2 } from "@ml-sketchbook/core";
 import { KMeansFigure } from "./KMeansFigure";
 
-/** Two finished runs on the same data: one that found the three blobs, and one that got stuck. */
 const runs: { init: Vec2[]; title: string; label: string }[] = [
   {
     init: kmeansStarts["good-start"].init,

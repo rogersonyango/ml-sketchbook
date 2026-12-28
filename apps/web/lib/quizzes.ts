@@ -1,7 +1,6 @@
 export interface QuizQuestion {
   prompt: string;
   options: string[];
-  /** Index into options. */
   answer: number;
   explanation: string;
 }

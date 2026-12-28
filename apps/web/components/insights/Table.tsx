@@ -1,4 +1,3 @@
-/** A table for Insights posts. Scrolls sideways on narrow screens. */
 export function Table({ head, rows, caption }: { head: string[]; rows: React.ReactNode[][]; caption?: string }) {
   return (
     <figure className="mx-0 my-7">

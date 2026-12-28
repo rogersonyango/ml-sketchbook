@@ -64,11 +64,6 @@ describe("decision tree pieces", () => {
   });
 });
 
-/**
- * The NumPy notebook (notebooks/04_decision_trees.ipynb) logs every node it
- * visits. Grow the same trees here and check them node by node: same depth,
- * same class counts, same decision, same split to the last bit.
- */
 describe("decision tree parity with the NumPy notebook", () => {
   for (const c of fixtures.cases) {
     it(`${c.name}: ${c.nodes.length} nodes, max depth ${c.max_depth}`, () => {

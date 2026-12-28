@@ -1,9 +1,5 @@
 import type { Vec2 } from "./vec";
 
-/**
- * The listing shown next to the figure. Each event points at the line that
- * produced it, so the page can light it up as the figure moves.
- */
 export const PCA_LISTING = [
   "function* pca(points, v) {",
   "  X = points - mean(points)",
@@ -17,49 +13,37 @@ export const PCA_LISTING = [
   "}",
 ] as const;
 
-/** 1-based line numbers into PCA_LISTING. */
 export const PCA_LINE = { centre: 2, covariance: 3, init: 4, converged: 5, iterate: 6, project: 9 } as const;
 
-/** A symmetric 2×2 matrix [[a, b], [b, d]]. */
 export type Matrix2 = readonly [readonly [number, number], readonly [number, number]];
 
 export type PCAPhase = "start" | "centre" | "covariance" | "init" | "iterate" | "converged" | "max-iter" | "project";
 
 export interface PCAEvent {
   phase: PCAPhase;
-  /** Power-iteration steps taken so far. */
   step: number;
   line: number | null;
-  /** The current direction (unit length), once there is one. */
   v: Vec2 | null;
-  /** vᵀCv: how much variance lies along v. Equals the top eigenvalue at convergence. */
   lambda: number | null;
-  /** lambda / total variance. */
   explained: number | null;
 }
 
 export interface PCARun {
-  /** The original points. */
   points: readonly Vec2[];
   mean: Vec2;
-  /** Per-feature standard deviation used to rescale (1, 1 when not standardising). */
   scale: Vec2;
-  /** Centred (and maybe standardised) points. */
   X: Vec2[];
   C: Matrix2;
-  /** Every direction v took, starting with the normalised v₀. */
   path: Vec2[];
   converged: boolean;
-  /** Each point's position along the final v. */
   scores: number[];
   events: PCAEvent[];
 }
 
 export interface PCAOptions {
-  /** Divide each feature by its standard deviation after centring. */
   standardise?: boolean;
   maxIter?: number;
-  /** Stop once 1 − |v_new · v| drops below this. */
+  // Stop once 1 − |v_new · v| drops below this.
   tol?: number;
 }
 
@@ -80,7 +64,6 @@ export function mean2(points: readonly Vec2[]): Vec2 {
   return [x / points.length, y / points.length];
 }
 
-/** Sample covariance of already-centred points: XᵀX / (n − 1). */
 export function covariance(X: readonly Vec2[]): Matrix2 {
   let a = 0;
   let b = 0;
@@ -97,14 +80,8 @@ export function covariance(X: readonly Vec2[]): Matrix2 {
   ];
 }
 
-/** Unit vector at an angle in degrees, measured anticlockwise from the x-axis. */
 export const direction = (deg: number): Vec2 => [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
 
-/**
- * PCA's first component by power iteration. Returns the whole run, with an
- * event for each step the figure draws: centre, covariance, start, each
- * turn of v, and the final projection.
- */
 export function pca(points: readonly Vec2[], v0: Vec2, { standardise = false, maxIter = 60, tol = 1e-10 }: PCAOptions = {}): PCARun {
   const events: PCAEvent[] = [];
   const at = (e: Omit<PCAEvent, "lambda" | "explained"> & Partial<PCAEvent>) =>

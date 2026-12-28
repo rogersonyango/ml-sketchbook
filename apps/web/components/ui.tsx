@@ -4,7 +4,6 @@ export function Container({ children, className = "" }: { children: React.ReactN
   return <div className={`mx-auto max-w-[1240px] px-6 sm:px-8 ${className}`}>{children}</div>;
 }
 
-/** Title block at the top of inner pages. */
 export function PageHeader({ title, lede, children }: { title: string; lede?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <div className="border-b border-rule bg-grid">

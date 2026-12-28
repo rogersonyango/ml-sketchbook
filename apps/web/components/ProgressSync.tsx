@@ -16,11 +16,7 @@ async function postMerge(p: Progress): Promise<Progress | null> {
 
 const same = (a: Progress, b: Progress) => JSON.stringify(a.sketches) === JSON.stringify(b.sketches);
 
-/**
- * While someone is signed in: on page load, merge this browser's progress with their account's
- * (so nothing done before signing in is lost), then copy each change to the account as it happens.
- * Renders nothing.
- */
+// Merges on load, so nothing done before signing in is lost.
 export function ProgressSync() {
   const { data } = authClient.useSession();
   const userId = data?.user.id;

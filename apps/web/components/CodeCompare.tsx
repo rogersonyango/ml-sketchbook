@@ -1,7 +1,6 @@
 import { DESCEND_LISTING, LINE } from "@ml-sketchbook/core";
 import { sketches, site } from "@/lib/site";
 
-/** The notebook's version of the same loop, line for line. */
 const PYTHON = [
   "def descend(f, theta, eta, steps):",
   "    for t in range(steps):",
@@ -32,7 +31,6 @@ function Listing({ file, href, lines, active }: { file: string; href: string; li
   );
 }
 
-/** TypeScript next to NumPy: the strongest case for trusting the sketches. */
 export function CodeCompare() {
   const gd = sketches[0];
   return (
