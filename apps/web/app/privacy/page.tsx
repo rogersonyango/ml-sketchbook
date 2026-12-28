@@ -36,6 +36,10 @@ export default function PrivacyPage() {
             after you&apos;ve signed in.
           </p>
           <p className={p}>
+            This is only used to sign you in and save your progress. We don&apos;t sell it or share it with anyone else. It&apos;s
+            stored in a database run by Prisma, and the site is hosted by Vercel.
+          </p>
+          <p className={p}>
             You can delete your account at any time from the progress page. That removes your account and all your saved
             progress.
           </p>
