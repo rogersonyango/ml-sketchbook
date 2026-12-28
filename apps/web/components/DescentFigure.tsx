@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { DescentEvent, Objective, Vec2 } from "@ml-sketchbook/core";
+import { useTouchHandles } from "./useTouchHandles";
 
 const W = 640;
 const H = 320;
@@ -30,6 +31,7 @@ interface Props {
 
 export function DescentFigure({ objective, events, index, eta, onMoveStart, labels = true, ariaLabel }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
+  useTouchHandles(svgRef);
   const [dragging, setDragging] = useState(false);
 
   const shown = events.slice(0, index + 1);
@@ -55,7 +57,7 @@ export function DescentFigure({ objective, events, index, eta, onMoveStart, labe
     <svg
       ref={svgRef}
       viewBox={`0 0 ${W} ${H}`}
-      className={`block h-auto w-full select-none touch-none ${dragging ? "cursor-grabbing" : ""}`}
+      className={`block h-auto w-full select-none ${dragging ? "cursor-grabbing" : ""}`}
       role={onMoveStart ? "group" : "img"}
       aria-label={ariaLabel}
       onPointerMove={(e) => {
@@ -109,6 +111,7 @@ export function DescentFigure({ objective, events, index, eta, onMoveStart, labe
       {index > 0 && <circle cx={px} cy={py} r={7} fill="rgb(var(--ink))" stroke="rgb(var(--lime))" strokeWidth={3} />}
 
       <g
+        data-handle={onMoveStart ? "" : undefined}
         role={onMoveStart ? "slider" : undefined}
         aria-label={onMoveStart ? "Starting point θ₀. Drag to move." : undefined}
         aria-valuetext={`θ₀ = (${start[0].toFixed(2)}, ${start[1].toFixed(2)})`}
@@ -134,7 +137,7 @@ export function DescentFigure({ objective, events, index, eta, onMoveStart, labe
           onMoveStart(clampDomain([start[0] + d[0], start[1] + d[1]]));
         }}
       >
-        <circle cx={sx} cy={sy} r={22} fill="transparent" />
+        <circle cx={sx} cy={sy} r={22} fill="transparent" className="touch-target" />
         <circle cx={sx} cy={sy} r={7} fill="rgb(var(--ink))" stroke="rgb(var(--paper))" strokeWidth={2.5} />
       </g>
 

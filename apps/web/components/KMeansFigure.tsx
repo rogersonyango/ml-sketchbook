@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { nearest, type KMeansEvent, type Vec2 } from "@ml-sketchbook/core";
+import { useTouchHandles } from "./useTouchHandles";
 
 const W = 640;
 const H = 384;
@@ -26,6 +27,7 @@ interface Props {
 
 export function KMeansFigure({ points, events, index, init, onMoveStart, ariaLabel }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
+  useTouchHandles(svgRef);
   const [dragging, setDragging] = useState<number | null>(null);
   const event = events[index];
   const labels = event.labels;
@@ -57,7 +59,7 @@ export function KMeansFigure({ points, events, index, init, onMoveStart, ariaLab
     <svg
       ref={svgRef}
       viewBox={`0 0 ${W} ${H}`}
-      className={`block h-auto w-full select-none ${onMoveStart ? "touch-none" : ""} ${dragging !== null ? "cursor-grabbing" : ""}`}
+      className={`block h-auto w-full select-none ${dragging !== null ? "cursor-grabbing" : ""}`}
       role={onMoveStart ? "group" : "img"}
       aria-label={ariaLabel}
       onPointerMove={(e) => {
@@ -126,6 +128,7 @@ export function KMeansFigure({ points, events, index, init, onMoveStart, ariaLab
         return (
           <g
             key={j}
+            data-handle={onMoveStart ? "" : undefined}
             role={onMoveStart ? "slider" : undefined}
             aria-label={onMoveStart ? `Starting position of centroid ${j + 1}. Drag, or use the arrow keys.` : undefined}
             aria-valuetext={`(${c[0].toFixed(1)}, ${c[1].toFixed(1)})`}
@@ -145,7 +148,7 @@ export function KMeansFigure({ points, events, index, init, onMoveStart, ariaLab
               onMoveStart(j, clamp([c[0] + d[e.key][0], c[1] + d[e.key][1]]));
             }}
           >
-            <circle cx={x} cy={y} r={20} fill="transparent" />
+            <circle cx={x} cy={y} r={20} fill="transparent" className="touch-target" />
             {!atStart && <circle cx={x} cy={y} r={6} fill="rgb(var(--ink))" stroke="rgb(var(--paper))" strokeWidth={2} />}
           </g>
         );

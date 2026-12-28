@@ -113,3 +113,10 @@ p a.text-lime {
   text-decoration-thickness: 3px;
   text-underline-offset: 3px;
 }
+
+/* Draggable handles are small on a phone screen, so fingers get a larger area to hit. */
+@media (pointer: coarse) {
+  .touch-target {
+    r: 34px;
+  }
+}

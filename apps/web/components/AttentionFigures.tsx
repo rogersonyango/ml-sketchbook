@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { AttentionPhase, AttentionRun, Vec2 } from "@ml-sketchbook/core";
+import { useTouchHandles } from "./useTouchHandles";
 
 const pct = (w: number) => `${Math.round(w * 100)}%`;
 const after = (phase: AttentionPhase, ...phases: AttentionPhase[]) => phases.includes(phase);
@@ -82,6 +83,7 @@ interface PlaneProps {
 
 export function VectorPlane({ tokens, run, phase, focus, onMove }: PlaneProps) {
   const svgRef = useRef<SVGSVGElement>(null);
+  useTouchHandles(svgRef);
   const [drag, setDrag] = useState<number | null>(null);
   const [ox, oy] = toPx([0, 0]);
   const weights = after(phase, "softmax", "output") ? run.A[focus] : null;
@@ -93,7 +95,7 @@ export function VectorPlane({ tokens, run, phase, focus, onMove }: PlaneProps) {
     <svg
       ref={svgRef}
       viewBox={`0 0 ${PW} ${PH}`}
-      className={`block h-auto w-full select-none touch-none ${drag !== null ? "cursor-grabbing" : ""}`}
+      className={`block h-auto w-full select-none ${drag !== null ? "cursor-grabbing" : ""}`}
       role="img"
       aria-label={`Word vectors. The query for "${tokens[focus]}" is the arrow labelled query.${onMove ? " Drag any word's arrow tip to move it." : ""}`}
       onPointerMove={(e) => {
@@ -161,7 +163,8 @@ export function VectorPlane({ tokens, run, phase, focus, onMove }: PlaneProps) {
               cy={y}
               r={16}
               fill="transparent"
-              className="cursor-grab"
+              data-handle=""
+              className="touch-target cursor-grab"
               onPointerDown={(e) => {
                 svgRef.current?.setPointerCapture(e.pointerId);
                 setDrag(j);

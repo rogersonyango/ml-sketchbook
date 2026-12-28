@@ -42,7 +42,7 @@ export function TreePlot({ nodes, current, highlight, train, test, onAdd, onRemo
       className={`block h-auto w-full select-none ${onAdd ? "cursor-crosshair" : ""}`}
       role="img"
       aria-label={ariaLabel}
-      onPointerDown={(e) => {
+      onClick={(e) => {
         if (!onAdd || e.target !== e.currentTarget) return;
         const ctm = svgRef.current?.getScreenCTM();
         if (!ctm) return;
@@ -74,11 +74,7 @@ export function TreePlot({ nodes, current, highlight, train, test, onAdd, onRemo
         <g
           key={i}
           className={onRemove ? "cursor-pointer" : undefined}
-          onPointerDown={(e) => {
-            if (!onRemove) return;
-            e.stopPropagation();
-            onRemove(i);
-          }}
+          onClick={() => onRemove?.(i)}
         >
           <circle cx={toPx(p)[0]} cy={toPx(p)[1]} r={8} fill="transparent" />
           <Mark p={p} cls={train.y[i]} />

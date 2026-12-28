@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { Matrix2, PCAEvent, PCARun, Vec2 } from "@ml-sketchbook/core";
+import { useTouchHandles } from "./useTouchHandles";
 
 const W = 640;
 const H = 384;
@@ -34,6 +35,7 @@ interface Props {
 
 export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveStart, ariaLabel }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
+  useTouchHandles(svgRef);
   const [drag, setDrag] = useState<{ kind: "point"; i: number } | { kind: "start" } | null>(null);
   const event: PCAEvent = run.events[index];
   const before = event.phase === "start";
@@ -59,7 +61,7 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
     <svg
       ref={svgRef}
       viewBox={`0 0 ${W} ${H}`}
-      className={`block h-auto w-full select-none touch-none ${drag ? "cursor-grabbing" : ""}`}
+      className={`block h-auto w-full select-none ${drag ? "cursor-grabbing" : ""}`}
       role="group"
       aria-label={ariaLabel}
       onPointerMove={(e) => {
@@ -139,6 +141,7 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
         return (
           <g
             key={i}
+            data-handle={onMovePoint ? "" : undefined}
             className={onMovePoint ? "cursor-grab" : undefined}
             onPointerDown={(e) => {
               if (!onMovePoint) return;
@@ -166,6 +169,7 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
 
       {!before && onMoveStart && (
         <g
+          data-handle=""
           role="slider"
           aria-label="Starting direction of v. Drag it round, or use the arrow keys."
           aria-valuenow={Math.round((Math.atan2(start[1], start[0]) * 180) / Math.PI)}
@@ -185,7 +189,7 @@ export function PCAFigure({ run, index, standardise, start, onMovePoint, onMoveS
           }}
         >
           <line x1={ox} y1={oy} x2={tip(start)[0]} y2={tip(start)[1]} stroke="rgb(var(--paper))" strokeOpacity={0.35} strokeDasharray="3 4" />
-          <circle cx={tip(start)[0]} cy={tip(start)[1]} r={20} fill="transparent" />
+          <circle cx={tip(start)[0]} cy={tip(start)[1]} r={20} fill="transparent" className="touch-target" />
           <circle cx={tip(start)[0]} cy={tip(start)[1]} r={7} fill="rgb(var(--ink))" stroke="rgb(var(--paper))" strokeWidth={2.5} />
           <text x={tip(start)[0] + 12} y={tip(start)[1] - 10} fontSize={12} fill="rgb(var(--body))" className="svg-label">
             v₀ · drag
