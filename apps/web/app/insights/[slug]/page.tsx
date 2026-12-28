@@ -35,6 +35,7 @@ export default async function PostPage({ params }: Props) {
           description: post.summary,
           datePublished: post.date,
           url: absolute(`/insights/${post.slug}`),
+          image: absolute("/opengraph-image"),
           author: { "@type": "Person", name: "Rogers Onyango", url: "https://github.com/rogersonyango" },
           publisher: { "@type": "Organization", name: site.name, url: absolute("/") },
         }}

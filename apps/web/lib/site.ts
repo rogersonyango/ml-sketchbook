@@ -20,6 +20,7 @@ export const topics: Topic[] = ["Optimisation", "Unsupervised", "Supervised", "D
 export interface SketchEntry {
   number: string;
   title: string;
+  searchTitle: string;
   slug: string;
   topic: Topic;
   blurb: string;
@@ -33,6 +34,7 @@ export const sketches: SketchEntry[] = [
   {
     number: "01",
     title: "Gradient descent",
+    searchTitle: "Gradient descent: interactive visualisation",
     slug: "gradient-descent",
     topic: "Optimisation",
     blurb: "Walk down a valley, then push the step size until it breaks.",
@@ -44,6 +46,7 @@ export const sketches: SketchEntry[] = [
   {
     number: "02",
     title: "K-means",
+    searchTitle: "K-means clustering: interactive visualisation",
     slug: "k-means",
     topic: "Unsupervised",
     blurb: "Drag the centres and watch them settle, or get stuck.",
@@ -55,6 +58,7 @@ export const sketches: SketchEntry[] = [
   {
     number: "03",
     title: "PCA",
+    searchTitle: "PCA explained: interactive visualisation",
     slug: "pca",
     topic: "Unsupervised",
     blurb: "Watch a direction swing round to the long axis of the data.",
@@ -66,6 +70,7 @@ export const sketches: SketchEntry[] = [
   {
     number: "04",
     title: "Decision trees",
+    searchTitle: "Decision trees: interactive visualisation",
     slug: "decision-trees",
     topic: "Supervised",
     blurb: "Grow a tree a question at a time, then watch it overfit.",
@@ -77,6 +82,7 @@ export const sketches: SketchEntry[] = [
   {
     number: "05",
     title: "Attention",
+    searchTitle: "Attention explained: interactive visualisation",
     slug: "attention",
     topic: "Deep learning",
     blurb: "See where each word looks, and why transformers need positions.",

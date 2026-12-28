@@ -11,7 +11,7 @@ const sketch = getSketch("attention");
 
 export const metadata: Metadata = pageMetadata({
   path: `/sketches/${sketch.slug}`,
-  title: sketch.title,
+  title: sketch.searchTitle,
   description: sketch.description,
   type: "article",
   image: `/sketches/${sketch.slug}/opengraph-image`,

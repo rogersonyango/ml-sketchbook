@@ -6,7 +6,7 @@ import { Container, PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = pageMetadata({
   path: "/paths",
-  title: "Paths",
+  title: "Machine learning paths",
   description: "Three routes through the sketches, depending on where you want to end up.",
 });
 

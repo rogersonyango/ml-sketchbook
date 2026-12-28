@@ -7,7 +7,7 @@ import { getSketch } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/glossary",
-  title: "Glossary",
+  title: "Machine learning glossary",
   description: "Plain definitions of the machine learning terms used in the sketches.",
 });
 

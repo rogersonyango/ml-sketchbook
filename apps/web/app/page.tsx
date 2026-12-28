@@ -16,8 +16,9 @@ export default function Home() {
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: site.name,
+          alternateName: "MLSketchbook",
           description: site.description,
-          url: absolute("/"),
+          url: `${absolute("/")}/`,
         }}
       />
       <div className="bg-grid">
