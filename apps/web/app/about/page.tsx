@@ -36,7 +36,6 @@ export default function AboutPage() {
           </p>
           <h2 className={h2}>Who makes it</h2>
           <p className={p}>
-            ML Sketchbook is made by <a href="https://github.com/rogersonyango" className="text-lime hover:underline">Rogers Onyango</a>.
             It&apos;s open source under the MIT licence, and contributions are welcome.{" "}
             <Link href="/contribute" className="text-lime hover:underline">Here&apos;s how to help</Link>.
           </p>
